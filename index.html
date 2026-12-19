@@ -4524,6 +4524,32 @@ const EXP={
   'denathrius':"^He tricked the Maw Walker into trapping the Accuser, who later revealed his true allegiance.",
   'draka':"She first served the House of Eyes, where Margrave Akarek trained her as a spy.",
   'anima':"^Anima is the product of a soul's deeds in life. Great souls, good or evil, carry the most."
+ },
+ dragonflight:{
+  'red-dragonflight':"^Alexstrasza declared that the Aspects must regain their powers and that the flights must be made anew.",
+  'alexstrasza':"^She put aside her old quarrels with Wrathion, and sent him and Ebyssian to invite the Horde and the Alliance, warning that she would allow no fighting on the isles.",
+  'night-elves':"^Embittered by Teldrassil, many night elves joined the Primalists. The souls of those who died in the burning empowered Amirdrassil.",
+  'tyrande':"^She and Malfurion brought the seed to Merithra, and Tyrande planted it in the Emerald Dream for safety.",
+  'cenarius':"He came to Alexstrasza's aid when Fyrakk attacked her, and was at the gathering when Amirdrassil bloomed.",
+  'nozdormu':"^When Raszageth broke free on the Forbidden Reach, he confronted her and sent the waking dracthyr to warn the world.",
+  'infinite-dragonflight':"^Chrono-Lord Deios hid the disc holding Tyr's memories in another time, and the flight tried to corrupt the bronze Oathstone.",
+  'blue-dragonflight':"^Malygos had left blue dragons on the Forbidden Reach to watch over the dracthyr. They never learned that he had died.",
+  'kalecgos':"^He warned Khadgar of the Incarnates, then travelled alone to rekindle the Azure Oathstone.",
+  'wrathion':"^With Ebyssian he found the dracthyr on the Forbidden Reach. He still doubted whether he truly wanted to lead his flight.",
+  'valdrakken-accord':"Unlike the Wyrmrest Accord, it holds all five major flights and several minor ones, led by six Aspects, Vyranoth among them.",
+  'dragon-aspects':"^Even restored, the oathstones did not bring their powers back, and Raszageth mocked them for being abandoned by the titans.",
+  'primalists':"^Led by Kurog Grimtotem, they freed Raszageth from the Froststone Vault and struck the Barrens, Un'Goro and the Badlands before turning to the isles.",
+  'dragonscale-expedition':"^Alexstrasza allowed no armies, so the faction leaders sent the Explorers' League and the Reliquary instead, with only bodyguards.",
+  'dracthyr':"Their memories were blurred by the long sleep, and Raszageth's storm forced them to abandon the Reach.",
+  'djaradin':"When the isles woke, they found Neltharus deserted and claimed it, then drove the Obsidian Outcasts from their keep.",
+  'centaur-clans':"Isolated since the Sundering, the Maruuk were drawn into the war when the Primalists gave the Nokhud and their khan Balakar forbidden storm magic.",
+  'niffen':"They see poorly but find their way by smell, sensing even a person's emotions, and burrow away from danger.",
+  'merithra':"^Not all the greens were sure she should lead them. Her flight drove a Primalist army under Koroleth from the Emerald Gardens.",
+  'raszageth':"^Freed by Kurog Grimtotem from the Froststone Vault, she let Wrathion go so he could warn Alexstrasza.",
+  'fyrakk':"^Eager to avenge his sister, he was held back by Iridikron, who wanted to even the scales with the Aspects first.",
+  'iridikron':"^He used an artifact from the Forbidden Reach to take some of Galakrond's essence.",
+  'sarkareth':"^He would take orders only from the Earth-Warder himself, and joined Emberthal only until Neltharion could be found.",
+  'sabellian':"^In Outland he had cleansed his dragons of the Old Gods' corruption. Hearing the isles' call, he left Blade's Edge and helped Wrathion retake the Obsidian Citadel."
  }
 };
 for(const [v,m] of Object.entries(EXP))for(const [id,p] of Object.entries(m)){const x=E.find(y=>y.id===id);if(!x)continue;const pre=p.startsWith('^'),t=pre?p.slice(1):p;let k=-1,f=-1,ks=-1;x.bv.forEach((b,i)=>{if([].concat(b).includes(v)){k=i;if(f<0)f=i}if(b===v)ks=i});if(ks>=0)k=ks;if(k<0){if(!x.e.includes(v))x.e.push(v);const vi=VOLS.findIndex(o=>o.id===v);x.bv.forEach((b,i)=>{if([].concat(b).some(o=>VOLS.findIndex(q=>q.id===o)<=vi))k=i})}const at=pre&&f>=0?f:k+1;x.b.splice(at,0,t);x.bv.splice(at,0,v)}
