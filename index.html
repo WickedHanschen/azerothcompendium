@@ -4550,6 +4550,31 @@ const EXP={
   'iridikron':"^He used an artifact from the Forbidden Reach to take some of Galakrond's essence.",
   'sarkareth':"^He would take orders only from the Earth-Warder himself, and joined Emberthal only until Neltharion could be found.",
   'sabellian':"^In Outland he had cleansed his dragons of the Old Gods' corruption. Hearing the isles' call, he left Blade's Edge and helped Wrathion retake the Obsidian Citadel."
+ },
+ tww:{
+  'dalaran':"^Xal'atath, disguised as the dead archmage Drenden, persuaded the Council of Six to move the city to Khaz Algar. There she loosed the nerubians on it and drained its power into the Dark Heart.",
+  'kirin-tor':"While its mages held the streets with the Silver Covenant and the Sunreavers, Archmage Celindra teleported the citizens to safety from Krasus' Landing.",
+  'goblins':"^Gallywix brought the cartels to heel by kidnapping Sprinkle Noggenfogger and Fleet Master Seahorn.",
+  'khadgar':"^He agreed to move Dalaran to Khaz Algar, then confronted Xal'atath in the Violet Citadel and was defeated.",
+  'alleria-windrunner':"^Sensing something wrong, she searched for Khadgar and found Xal'atath under Drenden's guise. She led the evacuation as the nerubians poured in.",
+  'thrall':"^Hearing the Radiant Song, he sought out Anduin in Silithus and persuaded him to help.",
+  'nerubians':"^Xal'atath offered them a way to evolve chosen nerubians into Ascended through the Black Blood.",
+  'magni-bronzebeard':"^Bitter after his years as diamond, he had come to resent Azeroth. Still, he tried a ritual to speak to her, and collapsed.",
+  'ethereals':"^Nexus-Princess Ky'veza served Ansurek while plotting for another master, until the Severed Threads defeated her.",
+  'gallywix':"^He returned at the head of Darkfuse Enforcement, mining Black Blood in the Ringing Deeps, and struck a deal with Xal'atath to repair the Dark Heart.",
+  'anduin-wrynn':"^Still scarred by the Jailer's domination and unsure of the Light, he had wandered alone until Thrall found him in Silithus.",
+  'siren-isle':"^A goblin salvage team found its singing crystal, and the Arathi, the earthen and the Bilgewater formed a joint expedition to explore it.",
+  'karesh':"Ve'nari founded the K'aresh Trust to restore it with eco-domes, bringing ethereals and brokers together again.",
+  'council-of-dornogal':"^Stormward Baelgrim led the defence of Dornogal when the nerubians attacked it, and drove them out.",
+  'hallowfall-arathi':"^They are an expedition of the Arathi Empire, ruling from Mereldar and crossing the cavern by airship.",
+  'severed-threads':"^Widow Arak'nai founded them, hoping to free her daughter Ansurek from Xal'atath's influence.",
+  'earthen':"^The Council of Dornogal is made of four wards uplifted by the titans to keep the Edicts.",
+  'xalatath':"^Queen Neferess refused her offer. Her daughter Ansurek accepted it and stabbed her mother to take the throne.",
+  'ansurek':"^She stabbed her mother Neferess to take the throne. Her mother's old weaver, Widow Arak'nai, then conspired to free her from Xal'atath.",
+  'faerin-lothar':"^When the nerubians struck the Aegis Wall, she argued with General Steelstrike against abandoning the troops, and welcomed Anduin and the outsiders.",
+  'dimensius':"^Phase-Thief Azir took the Dark Heart from Gallywix to Manaforge Omega to raise him again.",
+  'beledar':"The Arathi call it the Emperor's Vision. Its dark periods can last from a few moments to several days.",
+  'black-blood':"^It is the blood of the Old Gods, dislodged when Sargeras stabbed Azeroth and spreading ever since."
  }
 };
 for(const [v,m] of Object.entries(EXP))for(const [id,p] of Object.entries(m)){const x=E.find(y=>y.id===id);if(!x)continue;const pre=p.startsWith('^'),t=pre?p.slice(1):p;let k=-1,f=-1,ks=-1;x.bv.forEach((b,i)=>{if([].concat(b).includes(v)){k=i;if(f<0)f=i}if(b===v)ks=i});if(ks>=0)k=ks;if(k<0){if(!x.e.includes(v))x.e.push(v);const vi=VOLS.findIndex(o=>o.id===v);x.bv.forEach((b,i)=>{if([].concat(b).some(o=>VOLS.findIndex(q=>q.id===o)<=vi))k=i})}const at=pre&&f>=0?f:k+1;x.b.splice(at,0,t);x.bv.splice(at,0,v)}
