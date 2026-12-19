@@ -4381,6 +4381,37 @@ const EXP={
   'lost-city-event':"^The Neferset had sworn themselves to Deathwing in exchange for a cure for the curse of flesh.",
   'baradin-hold':"^Long ago the Kirin Tor kept demons there. One, Occu'thar, devoured the other prisoners of the west wing and grew too large to escape.",
   'blackwing-descent':"At its heart lay the Vault of the Shadowflame, a pit of magma where Nefarian carried on his experiments in undeath."
+ },
+ mists:{
+  'kirin-tor':"^Before the Purge, Jaina refused Varian's demand to expel the blood elves, hoping Dalaran could stay a place where both factions worked together.",
+  'durotar':"^The rebels took back the Echo Isles, Sen'jin Village and Razor Hill from the Kor'kron. Garrosh brought in the Dragonmaw and their proto-drakes to defend Bladefist Bay.",
+  'darkspear-tribe':"^After the failed attempt on Vol'jin, the Kor'kron put the Echo Isles under martial law until Thrall and Horde loyalists freed them.",
+  'thrall':"^He had hoped to live quietly in Durotar with Aggra and their newborn son Durak, training young shaman.",
+  'theramore':"Only Jaina, Vereesa and a few Sentinels under Shandris, all outside the city, are known to have survived the blast. Some citizens were captured and tortured by Garrosh's Horde.",
+  'orgrimmar':"^Garrosh put the city under martial law, cutting supplies to its non-orc districts and guarding them as nests of rebels.",
+  'blood-elves':"^Lor'themar led Farstriders and Blood Knights to Pandaria, and the Reliquary searched the continent for old secrets. Garrosh's disregard for their welfare soured the alliance.",
+  'chen-stormstout':"^In Pandaria he broke up a fight between a shipwrecked orc and a human captain, and asked them what was truly worth fighting for.",
+  'voljin':"^At Domination Point he quarrelled with Garrosh, who sent him with the Kor'kron into a saurok cave to be murdered. He was stabbed there, but survived with Chen's help.",
+  'lorthemar-theron':"^Garrosh failed to warn him of the mogu in Kun-Lai, and Lor'themar came to see that the warchief doubted his loyalty.",
+  'taran-zhu':"He warned Xuen not to let the wanderers from beyond the mists into the Vale.",
+  'anduin-wrynn':"^His flagship ran aground on Pandaria after a battle with the Horde fleet, and he wandered inland alone. The Alliance searched for him under the code name White Pawn.",
+  'wrathion':"He made his base in the Tavern in the Mists. Believing a divided world could not stand against the Legion, he wanted one faction to win and rule the other.",
+  'shekzeer':"The Klaxxi judged her no longer fit to rule. She had already killed five of their elders.",
+  'malkorok':"^A Blackrock orc, he read that the mogu had ruled by fear, and Garrosh said he had much to learn from them.",
+  'varok-saurfang':"In the siege he came to Orgrimmar with Thrall to keep an old promise to Garrosh. Wounded by mantid, he urged Thrall to go on without him.",
+  'heart-of-yshaarj':"^Long ago the titan keeper Ra found the heart and sealed it in a vault below the Vale, leaving the mogu to guard it. A goblin dig during the war unearthed it.",
+  'divine-bell':"^The Thunder King's spellweavers cast it from flesh, star-fire and shadow. Its voice filled his warriors with hatred and his enemies with fear.",
+  'isle-of-thunder':"^Long ago it was the Thundering Mountain, where Lei Shen overthrew his own master. It sank beneath the waves during the Sundering.",
+  'timeless-isle':"^Pandaren once came here to be tested before the Celestials. Then the island vanished, coming and going through the ages.",
+  'korkron':"^Garrosh had granted the Blackrock clan amnesty, and Malkorok, a Blackrock orc, led his secret police.",
+  'zandalari':"^Once allies of the mogu, they landed in Kun-Lai with hired Blackmane gnolls and raided the region from an island to the north.",
+  'mantid':"They are no hive mind but thinking beings, who build towers and master weapons.",
+  'jinyu':"When the forest hozen sided with the Horde, the Pearlfin jinyu consulted their water spirits and pledged themselves to the Alliance.",
+  'hozen':"Few live past twenty; their elders are usually fourteen or fifteen years old.",
+  'sha':"Once the Heart of Y'Shaarj was drained in the siege of Orgrimmar, the sha began slowly to fade.",
+  'klaxxi':"When Garrosh found the Heart of Y'Shaarj, the Klaxxi sided with him, and their Paragons guarded his sanctum in the Underhold.",
+  'shado-pan':"Taran Zhu's warnings went unheeded. The sha rose, and the Sha of Fear drove the mantid swarm against the Serpent's Spine.",
+  'shaohao':"Later, Chen sent heroes with the old Seer Hao up Mount Neverest to follow the last emperor's path."
  }
 };
 for(const [v,m] of Object.entries(EXP))for(const [id,p] of Object.entries(m)){const x=E.find(y=>y.id===id);if(!x)continue;const pre=p.startsWith('^'),t=pre?p.slice(1):p;let k=-1,f=-1,ks=-1;x.bv.forEach((b,i)=>{if([].concat(b).includes(v)){k=i;if(f<0)f=i}if(b===v)ks=i});if(ks>=0)k=ks;if(k<0){if(!x.e.includes(v))x.e.push(v);const vi=VOLS.findIndex(o=>o.id===v);x.bv.forEach((b,i)=>{if([].concat(b).some(o=>VOLS.findIndex(q=>q.id===o)<=vi))k=i})}const at=pre&&f>=0?f:k+1;x.b.splice(at,0,t);x.bv.splice(at,0,v)}
