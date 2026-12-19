@@ -230,7 +230,7 @@ dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(3px)}
   <div>
    <div class="over">A lore companion to the world of Warcraft</div>
    <h1>The Azeroth Compendium</h1>
-   <p class="lead">Places, peoples, powers and the people who shaped them, gathered volume by volume, from the coming of the Horde to the March on Quel'Danas.</p>
+   <p class="lead">Places, peoples, powers and the people who shaped them, gathered volume by volume, from the coming of the Horde to the fall of Kith'ix.</p>
    <label class="find" for="hq">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="hq" type="search" placeholder="Search the codex: Lothar, Grim Batol, Demon Soul…" autocomplete="off">
@@ -338,7 +338,7 @@ const VOLS=[
  {id:'shadowlands',n:'XIV',t:'Beyond the Veil',g:'World of Warcraft: Shadowlands',y:'2020',tint:'30,40,54',col:'160,200,235',open:true,d:"The sky breaks open, and the heroes of Azeroth walk among the dead."},
  {id:'dragonflight',n:'XV',t:'Wings over the Isles',g:'World of Warcraft: Dragonflight',y:'2022',tint:'70,40,30',col:'255,170,110',open:true,d:"The dragons return to their ancient home, and the Primal Incarnates wake."},
  {id:'tww',n:'XVI',t:'The World Below',g:'World of Warcraft: The War Within',y:'2024',tint:'44,30,58',col:'200,160,255',open:true,d:"Dalaran falls, and the heroes of Azeroth go down into the world beneath the world."},
- {id:'midnight',n:'XVII',t:'The Sun Sets',g:'World of Warcraft: Midnight',y:'2026',tint:'40,26,60',col:'255,210,120',open:true,d:"The Void comes for the Sunwell, and every elven people marches to save it."},
+ {id:'midnight',n:'XVII',t:'The Sun Sets',g:'World of Warcraft: Midnight',y:'2026',tint:'40,26,60',col:'255,210,120',open:true,d:"The Void comes for the Sunwell, and every elven people marches to save it. Then an old Amani shame wakes on the Coiled Isle."},
  {id:'last-titan',n:'XVIII',t:'The Titan Stirs',g:'World of Warcraft: The Last Titan',y:'TBA',tint:'60,60,70',open:false}
 ];
 
@@ -3671,7 +3671,52 @@ E.push(
 {id:'march-on-queldanas',c:'event',n:"The March on Quel'Danas",k:'Raid',e:['midnight'],
  s:"The United Elves take back the Sunwell.",
  b:["The elven armies crossed the Shining Span, joined by Amani and haranir warriors. They fought the corrupted phoenix Belo'ren and killed L'ura at the Darkwell.","Xal'atath and much of the Host escaped beneath the surface of Azeroth."],
- r:['united-elves','lura','sunwell','arator','xalatath'],w:"March_on_Quel'Danas",inst:[["March on Quel'Danas",'Raid','Midnight',"March_on_Quel'Danas","Isle of Quel'Danas"]]}
+ r:['united-elves','lura','sunwell','arator','xalatath'],w:"March_on_Quel'Danas",inst:[["March on Quel'Danas",'Raid','Midnight',"March_on_Quel'Danas","Isle of Quel'Danas"]]},
+/* Patches 12.1 and 12.1.5: Curse of Ula'tek and The Promise of Tomorrow */
+{id:'coiled-isle',c:'place',n:'The Coiled Isle',k:"Isle of Atal'Utek",e:['midnight'],
+ s:"A fog-bound island east of Zul'Aman, where the Amani buried their great shame.",
+ b:["The temple of Atal'Utek on the Coiled Isle was built to mark the Amani victory over the C'Thrax general Kith'ix. The loa Pahk guards the strait, and venom seeping from the temple has warped the isles around it.","An ancient curse keeps the loa from setting foot there. When Zul'jan fled to the isle, Akil'zon lifted its fog so Zul'jarra could follow, and her forces camped at Tokka's Landing beside a stranded tortollan crew."],
+ r:['zuljan','zuljarra','ulatek','venomous-abyss','zulaman-mid'],w:'Coiled_Isle'},
+{id:'ulatek',c:'figure',n:"Ula'tek",k:'Serpent of the Amani',e:['midnight'],
+ s:"The serpent the Amani unleashed on Kith'ix, then had to imprison.",
+ b:["Ula'tek is a snake goddess, a nightmare born from the Rift of Aln. The Amani summoned her to fight Kith'ix in their war with the aqir, then had to seal her in the Vaults of Atal'Utek, the great shame of their empire.","Freed by Malacrass and Zul'jan, she was slain in the Venomous Abyss. Her death broke the power that had kept Kith'ix dead."],
+ r:['kithix','zuljan','malacrass','venomous-abyss','coiled-isle'],w:"Ula'tek"},
+{id:'zuljan',c:'figure',n:"Zul'jan",k:"Brother of Zul'jarra",e:['midnight'],
+ s:"Zul'jin's grandson, who wanted the old empire without the loa.",
+ b:["Zul'jan grew up resenting the loa, who had abandoned the Amani after Zul'jin's death. Led on by Malacrass, he used the Fang of Ula'tek to break the seal on the Coiled Isle, and cut his sister with it, cursing her without knowing.","At the Altar of Fangs he gave up the Fang to save Zul'jarra, but Malacrass dragged him away and twisted him into a serpent. Freed from the Hex Lord, he died in his sister's arms when Ula'tek fell."],
+ r:['zuljarra','malacrass','ulatek','fang-of-ulatek','zuljin'],w:"Zul'jan"},
+{id:'malacrass',c:'figure',n:'Hex Lord Malacrass',k:'Witch doctor of the Amani',e:['midnight'],
+ s:"The Hex Lord who led Zul'jan astray.",
+ b:["With Zul'jin's approval, Malacrass once stole the essence of the loa Akil'zon and sealed it in Zul'jan's father. He returned to lead Zul'jan into freeing Ula'tek, telling him the empire would rise on the bones of sacrifice.","When Zul'jan chose his sister, Malacrass took him beneath the Venomous Abyss and remade him. He tried to take Zul'jan's body for himself, and was struck down by the champions of Azeroth."],
+ r:['zuljan','ulatek','venomous-abyss','zuljin'],w:'Hex_Lord_Malacrass'},
+{id:'kithix',c:'figure',n:"Kith'ix",k:"C'Thrax general",e:['midnight'],
+ s:"The Old Gods' general the Amani buried beneath their isle.",
+ b:["Kith'ix was a C'Thraxxi general of the Black Empire. Loken freed him to hunt Tyr, and he barely survived the fight. Woken long after by trolls whom Xal'atath had led to him, he raised the aqir empire of Azj'Aqir against the trolls, until the Amani killed him with Ula'tek's help.","When Ula'tek fell, he stirred again. Lor'themar and Zul'jarra led a strike into his lair, and Liadrin gave her life to call down the Light that destroyed him."],
+ r:['ulatek','unbinding-of-kithix','aqir-invasions','liadrin','xalatath'],w:"Kith'ix"},
+{id:'fang-of-ulatek',c:'artifact',n:"The Fang of Ula'tek",k:'Cursed dagger',e:['midnight'],
+ s:"The dagger that sealed, and unsealed, Ula'tek's prison.",
+ b:["The ancient Amani sealed the Vaults of Atal'Utek with the Fang of Ula'tek, and only it could open them again. Zul'jan used it to free Ula'tek's brood, and its cut cursed Zul'jarra. Liadrin and Orweyna won it back and destroyed it at Tokka's Landing, curing her."],
+ r:['zuljan','zuljarra','altar-of-fangs','ulatek'],w:'Altar_of_Fangs'},
+{id:'altar-of-fangs',c:'event',n:'The Altar of Fangs',k:'Dungeon',e:['midnight'],
+ s:"Liadrin and Orweyna chase Zul'jan for the Fang.",
+ b:["Liadrin and Orweyna followed Zul'jan to the Altar of Fangs, where he was empowering the dagger. Beaten, he gave it up to save his sister, but Malacrass came through a portal and dragged him away."],
+ r:['zuljan','fang-of-ulatek','liadrin','malacrass'],w:'Altar_of_Fangs',inst:[['Altar of Fangs','Dungeon','Midnight','Altar_of_Fangs','Coiled Isle']]},
+{id:'venomous-abyss',c:'event',n:'The Venomous Abyss',k:'Raid',e:['midnight'],
+ s:"Zul'jarra's champions descend to stop Ula'tek.",
+ b:["Cured, Zul'jarra led her allies into the Venomous Abyss. They freed Zul'jan from Malacrass and killed Ula'tek, and Zul'jan, losing the serpent's blessing, died in his sister's arms."],
+ r:['ulatek','zuljan','malacrass','zuljarra','coiled-isle'],w:'Venomous_Abyss',inst:[['The Venomous Abyss','Raid','Midnight','Venomous_Abyss','Coiled Isle']]},
+{id:'aqir-invasions',c:'event',n:'The Aqir Invasions',k:'Invasion',e:['midnight'],
+ s:"Kith'ix's swarms wake beneath Quel'Thalas.",
+ b:["As Kith'ix stirred, aqir that had slept beneath Quel'Thalas since the fall of Azj'Aqir swarmed into Eversong and Zul'Aman. The attacks forced Lor'themar and Zul'jarra into an uneasy alliance, though some elves were quick to blame the Amani."],
+ r:['kithix','quelthalas','zulaman','lorthemar-theron','zuljarra'],w:'Aqir_Invasions'},
+{id:'unbinding-of-kithix',c:'event',n:"The Unbinding of Kith'ix",k:'Raid',e:['midnight'],
+ s:"Elves and Amani strike at the C'Thrax together.",
+ b:["Lor'themar, Zul'jarra, Liadrin, Arator, Halduron and the champions of Azeroth reached Kith'ix's lair beneath the Vaults as he broke the last of Ula'tek's seals. Liadrin called on the Light one last time, and they destroyed him at the cost of her life."],
+ r:['kithix','liadrin','zuljarra','lorthemar-theron','arator'],w:"The_Unbinding_of_Kith'ix",inst:[["The Unbinding of Kith'ix",'Raid','Midnight',"The_Unbinding_of_Kith'ix",'Coiled Isle']]},
+{id:'labyrinth-of-kindojan',c:'place',n:"The Labyrinth of Kindo'jan",k:'Amani tomb',e:['midnight'],
+ s:"An Amani funeral complex, reopened after centuries.",
+ b:["This ancient Amani funeral complex in Eversong was sealed for centuries. Now reopened, it draws looters and the Vilebranch hunting for relics, while the spirits buried there defend it."],
+ r:['forest-trolls','zulaman','eversong-woods'],w:"Labyrinth_of_Kindo'jan"}
 );
 
 {const X=(id,ty,n,inst,where,w,s,b,r)=>E.push({id,c:'event',n,k:ty,e:['midnight'],s,b:[b],r,w,inst:[[inst,ty,'Midnight',w,where]]});const D='Dungeon';
@@ -3704,6 +3749,19 @@ Object.entries({
  'naaru':"L'ura was torn from Alleria and died at the Darkwell.",
  'turalyon':"His son Arator led the assault on the Sunwell.",
  'dimensius':"Xal'atath consumed his power with the Dark Heart."
+}).forEach(([id,p])=>{const x=E.find(y=>y.id===id);if(!x||!p)return;tagP(x,p,'midnight')});
+/* Patches 12.1 and 12.1.5 */
+Object.entries({
+ 'liadrin':"She stayed by Zul'jarra when Zul'jan's curse struck her, and won back the Fang to cure her. Against Kith'ix she called on the Light one final time, and gave her life to destroy him.",
+ 'zuljarra':"Zul'jan's dagger cursed her, but she would not give up on him. Cured, she led her allies into the Venomous Abyss and held her brother as he died.",
+ 'lorthemar-theron':"He at first refused to send aid to the Coiled Isle. When the aqir rose, he and Zul'jarra formed an uneasy alliance and led the strike on Kith'ix together.",
+ 'arator':"He joined the strike on Kith'ix's lair beneath the Vaults of Atal'Utek.",
+ 'forest-trolls':"When Zul'jan freed Ula'tek, her brood struck the Witherbark. After the serpent's fall, the Amani fought beside the blood elves against Kith'ix.",
+ 'zuljin':"His grandson Zul'jan tried to build the empire Zul'jin had dreamed of, and died for it.",
+ 'zulaman':"Ula'tek's brood spilled onto the Skybridge, where Zul'jarra and the loa drove them back. Akil'zon then lifted the fog from the Coiled Isle.",
+ 'quelthalas':"When Kith'ix stirred, aqir woke beneath it, and Blood Knights and Farstriders fought them across Eversong.",
+ 'twilights-blade':"The Blade had long worked to uncover Kith'ix's tomb, and awaited his return.",
+ 'xalatath':"Long ago, as a dagger, she had led the troll Zan'do to wake Kith'ix."
 }).forEach(([id,p])=>{const x=E.find(y=>y.id===id);if(!x||!p)return;tagP(x,p,'midnight')});
 
 /* ---------- Dungeons and raids linked to events ---------- */
@@ -3751,7 +3809,7 @@ const CHRON={
  shadowlands:[['Icecrown','The Helm breaks',"Sylvanas tears open the sky.",'shattering-of-the-helm'],['Oribos','The Arbiter falls silent',"Every soul is sent to the Maw.",'arbiter'],['Revendreth','Castle Nathria',"Denathrius falls, but the anima is gone.",'castle-nathria'],['The Maw','The Sanctum',"Sylvanas turns on the Jailer.",'sanctum-of-domination'],['Zereth Mortis','The Sepulcher',"The Jailer falls at the machine of creation.",'sepulcher-of-the-first-ones']],
  dragonflight:[['Forbidden Reach','The dracthyr wake',"Neltharion's hidden creations rise.",'dracthyr'],['Valdrakken','The return',"The Aspects regain their powers.",'return-of-the-dragons'],['Thaldraszus','The Vault',"Raszageth falls.",'vault-of-the-incarnates'],['Zaralek Cavern','Aberrus',"Neltharion's secrets come to light.",'aberrus'],['Thaldraszus','Dawn of the Infinite',"The past is saved from Iridikron.",'dawn-of-the-infinite'],['Emerald Dream','Amirdrassil',"Fyrakk falls, and a new World Tree takes root.",'fall-of-fyrakk']],
  tww:[['Dalaran','The city falls',"Xal'atath destroys Dalaran.",'fall-of-dalaran'],['Isle of Dorn','Dornogal',"The earthen take in the survivors.",'dornogal'],['Azj-Kahet','Nerub-ar Palace',"Ansurek falls, and Xal'atath takes the Black Blood.",'nerub-ar-palace'],['Undermine','The Chrome King',"Gallywix is overthrown.",'liberation-of-undermine'],["K'aresh",'Manaforge Omega',"Dimensius is defeated.",'manaforge-omega']],
- midnight:[["K'aresh",'The Host gathers',"Xal'atath takes the power of Dimensius.",'war-of-light-and-shadow'],['Voidstorm','The Voidspire',"Averzian and Salhadaar fall.",'voidspire'],['Harandar','The Dreamrift',"The Shul'ka hunt an undreamt god.",'dreamrift'],["Quel'Danas",'The Darkwell',"L'ura turns the Sunwell to shadow.",'lura'],["Quel'Danas",'The March',"The United Elves retake the Sunwell.",'march-on-queldanas']],
+ midnight:[["K'aresh",'The Host gathers',"Xal'atath takes the power of Dimensius.",'war-of-light-and-shadow'],['Voidstorm','The Voidspire',"Averzian and Salhadaar fall.",'voidspire'],['Harandar','The Dreamrift',"The Shul'ka hunt an undreamt god.",'dreamrift'],["Quel'Danas",'The Darkwell',"L'ura turns the Sunwell to shadow.",'lura'],["Quel'Danas",'The March',"The United Elves retake the Sunwell.",'march-on-queldanas'],['Coiled Isle','The serpent wakes',"Zul'jan breaks Ula'tek's seal.",'ulatek'],['Coiled Isle','The Venomous Abyss',"Ula'tek falls, and Zul'jan with her.",'venomous-abyss'],['Coiled Isle',"Kith'ix unbound","Liadrin gives her life to end the C'Thrax.",'unbinding-of-kithix']],
  forever:[['~7,000 years ago','The Veiled One rebels',"Eldre'Thalas rises against Tortheldrin.",'shalnan-rebellion'],['Exile','Into the sky',"Wind spirits lift Zephras Isle into Skywall.",'zephras-isle'],['Year 25','The timeline branches',"After Forsaken Kingdom, history takes another path.",'forsaken'],['Year 25','The Skyborne return',"Their island failing, the hidden people come home.",'skyborne']]
 };
 
