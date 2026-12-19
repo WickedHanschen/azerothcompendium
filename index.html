@@ -4495,6 +4495,35 @@ const EXP={
   'honorbound':"Under Nathanos's orders they carried out spying, raids and assassinations across Kul Tiras.",
   'seventh-legion':"^Its soldiers guarded Talanji, Zul and Saurfang in the Stormwind Stockade until a Horde strike team freed the trolls.",
   'order-of-embers':"^Lucille Waycrest refounded the order, thought by many a legend, when her own house sided with Gorak Tul."
+ },
+ shadowlands:{
+  'nerzhul':"The Jailer called him a weak-willed orc and a failure. The last remnant of his soul, bound in spiked shadowsteel, was faced in the Sanctum of Domination.",
+  'uther':"^In Bastion he joined the Forsworn, rebel kyrian who fought to keep their memories. His mentor Devos had kept the pact with the Jailer from him.",
+  'thrall':"^The Mawsworn captured him and dragged him into the Maw, where he hid with Jaina until Darion Mograine and the Ebon Blade found them.",
+  'arthas':"The Jailer kept what remained of his soul in a crystal and set it in Kingsmourne, the blade that dominated Anduin. Facing Anduin, Jaina sensed a familiar presence.",
+  'jaina-proudmoore':"There she hid from the Mawsworn with the wounded Thrall, and had almost given up when Darion Mograine and the Ebon Blade reached them.",
+  'kelthuzad':"^The Arbiter sent his soul to Maldraxxus, though the broker Ta'lora suspected her judgement had been tampered with.",
+  'tyrande':"^As the Night Warrior she ambushed Nathanos Blightcaller at Marris Stead and killed him when he would not say where Sylvanas was.",
+  'bolvar-fordragon':"^Even with the Helm's power and the Scourge he had gathered at Icecrown, he could not stop Sylvanas.",
+  'knights-of-the-ebon-blade':"^Once the veil was torn, Bolvar became their Highlord, and they helped the Alliance and the Horde against the unbound Scourge.",
+  'frostmourne':"^It had been forged in Torghast by the Runecarver, forced by the Jailer to make it along with the Helm.",
+  'bastion':"Long ago the Paragon Agthia gave her life to drive back an invasion from the Void.",
+  'maldraxxus':"The mightiest warlike souls are remade by its necromancers into undead soldiers; the weaker become fuel for its weapons.",
+  'ardenweald':"Its great trees draw in anima, which the night fae use to restore spirits slumbering in wildseeds before they are reborn.",
+  'revendreth':"Redeemed souls may choose to serve another realm, or become venthyr themselves.",
+  'the-maw':"No one had ever escaped the Maw, and those who went there were never heard from again.",
+  'korthia':"^Hidden in the In-Between, it was dragged into the Maw by the Jailer's chains.",
+  'kyrian':"Odyn, looking into the Shadowlands, was inspired by the kyrian to create the val'kyr.",
+  'necrolords':"Every necrolord bears a portion of the Primus's power.",
+  'night-fae':"Long ago, Cenarius recovered in Ardenweald before returning to Azeroth.",
+  'venthyr':"^Denathrius made the first venthyr in his own likeness, starting with Renathal. Later ones were made from redeemed souls.",
+  'mawsworn':"They begin as empty suits of armour forged at Zovaal's Cauldron, then filled with the broken shades of the damned.",
+  'first-ones':"^Some in the Shadowlands believe the cosmos began with six forces: Light, Shadow, Order, Disorder, Life and Death.",
+  'automa':"^They come as builders, protectors and casters, with the small, wilful jiro among them.",
+  'arbiter':"^She was made to replace Zovaal, the first judge of souls. After the Legion's defeat, the corrupted soul of Argus struck her dormant.",
+  'denathrius':"^He tricked the Maw Walker into trapping the Accuser, who later revealed his true allegiance.",
+  'draka':"She first served the House of Eyes, where Margrave Akarek trained her as a spy.",
+  'anima':"^Anima is the product of a soul's deeds in life. Great souls, good or evil, carry the most."
  }
 };
 for(const [v,m] of Object.entries(EXP))for(const [id,p] of Object.entries(m)){const x=E.find(y=>y.id===id);if(!x)continue;const pre=p.startsWith('^'),t=pre?p.slice(1):p;let k=-1,f=-1,ks=-1;x.bv.forEach((b,i)=>{if([].concat(b).includes(v)){k=i;if(f<0)f=i}if(b===v)ks=i});if(ks>=0)k=ks;if(k<0){if(!x.e.includes(v))x.e.push(v);const vi=VOLS.findIndex(o=>o.id===v);x.bv.forEach((b,i)=>{if([].concat(b).some(o=>VOLS.findIndex(q=>q.id===o)<=vi))k=i})}const at=pre&&f>=0?f:k+1;x.b.splice(at,0,t);x.bv.splice(at,0,v)}

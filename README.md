@@ -44,7 +44,7 @@ Every section and entry has its own link, for example `#codex`, `#timeline` or `
 
 ## Work in progress
 
-Entries are being expanded one volume at a time, with one more paragraph for each game the entry appears in. Volumes I to XIII and both alternate timelines are done. Volumes XIV to XVII are still to do.
+Entries are being expanded one volume at a time, with one more paragraph for each game the entry appears in. Volumes I to XIV and both alternate timelines are done. Volumes XV to XVII are still to do.
 
 ## Running it locally
 
