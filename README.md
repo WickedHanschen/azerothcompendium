@@ -39,7 +39,7 @@ Know who they were before your character walks in.
 
 ### Volumes
 
-A prologue, **The Ages Before**, comes first. It tells the history before the games, one age at a time, starting with **Age I · The Shaping of the World**: the titans, the Old Gods, the birth of the Burning Legion and the Ordering of Azeroth. More ages will follow.
+A prologue, **The Ages Before**, comes first. It tells the history before the games one age at a time, from the titans and the Old Gods to the first mortal empires, and on toward the coming of the Horde.
 
 | Volume | Title | Game |
 |---|---|---|
