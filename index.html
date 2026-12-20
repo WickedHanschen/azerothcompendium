@@ -91,7 +91,7 @@ h1{margin:.8rem 0 1rem;font:800 clamp(2.3rem,5.4vw,4rem)/1.06 var(--display);let
 .tabs button[aria-pressed=true]{background:linear-gradient(#f6d98a,#e0a93a);color:#2a1a05;border-color:#f2cd6a}
 .tabs button span{opacity:.7;margin-left:.3rem}
 .tabs button.inst-tab{color:var(--gold-2);border-color:rgba(232,185,74,.45)}
-.tabs button.inst-tab[aria-pressed=true]{color:#2a1a05}
+.tabs button.inst-tab[aria-pressed=true]{color:#2a1a05}.itys{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.4rem;padding:.2rem 0 0 .2rem}.tabs .itys button{min-height:34px;padding:.4rem .8rem;font-size:.82rem}.tabs .ity.raid{color:#f08a63;border-color:rgba(217,100,63,.5)}.tabs .ity.delve{color:#8fbcf0;border-color:rgba(111,168,230,.5)}.tabs .ity.dungeon{color:var(--gold-2);border-color:rgba(232,185,74,.45)}.tabs .ity.raid[aria-pressed=true]{background:#d9643f;color:#fff;border-color:#d9643f}.tabs .ity.delve[aria-pressed=true]{background:#6fa8e6;color:#0c1420;border-color:#6fa8e6}.tabs .ity.dungeon[aria-pressed=true]{color:#2a1a05}
 .bar select,.bar .q{min-height:40px;border-radius:10px;border:1px solid rgba(232,185,74,.25);background:var(--bg-3);color:var(--ink);font:400 16px/1 var(--sans);padding:0 .7rem}
 .bar .q{flex:1 1 200px}
 .count{font:500 .85rem/1 var(--sans);color:var(--muted);margin-left:auto}
@@ -4749,7 +4749,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const byId=Object.fromEntries(E.map(x=>[x.id,x]));
 const volById=Object.fromEntries(VOLS.map(v=>[v.id,v]));
 const icon=c=>`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CATS[c].i}</svg></span>`;
-const st=Object.assign({cat:'all',era:'all',q:''},window.claude?.hot?.data||{});
+const st=Object.assign({cat:'all',era:'all',q:'',ity:'all'},window.claude?.hot?.data||{});
 
 $('stats').innerHTML=[[E.length,'entries'],[VOLS.filter(v=>v.open).length,'volumes'],[Object.keys(REG).length,'maps']].map(([n,l])=>`<span class="chip"><b>${n}</b> ${esc(l)}</span>`).join('');
 
@@ -4772,9 +4772,9 @@ const drawVols=()=>{$('vols').innerHTML=VOLS.map(v=>v.open
 
 $('era').innerHTML=`<option value="all">All volumes</option>`+VOLS.filter(v=>v.open).map(v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`).join('');
 
-const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML=[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons, raids & delves',pool.filter(x=>x.inst).length]].map(([k,l,n])=>`<button type="button" data-c="${k}"${k==='inst'?' class="inst-tab"':''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')};
+const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML=[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons, raids & delves',pool.filter(x=>x.inst).length]].map(([k,l,n])=>`<button type="button" data-c="${k}"${k==='inst'?' class="inst-tab"':''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')+(st.cat==='inst'?`<div class="itys" role="group" aria-label="Instance type">`+[['all','All',pool.filter(x=>x.inst).length],...['Dungeon','Raid','Delve'].map(t=>[t,`${PLAY[t]} ${t}s`,pool.filter(x=>x.inst&&x.inst.some(i=>i[1]===t)).length])].map(([t,l,n])=>`<button type="button" data-t="${t}" class="ity ${t.toLowerCase()}" aria-pressed="${st.ity===t}">${esc(l)}<span>${n}</span></button>`).join('')+'</div>':'')};
 
-const match=x=>{const q=st.q.trim().toLowerCase();return(st.cat==='all'||x.c===st.cat||(st.cat==='inst'&&x.inst))&&(st.era==='all'||x.e.includes(st.era))&&(!q||(x.n+' '+x.k+' '+x.s+' '+x.b.join(' ')+' '+(x.inst||[]).map(i=>i[0]).join(' ')).toLowerCase().includes(q))};
+const match=x=>{const q=st.q.trim().toLowerCase();return(st.cat==='all'||x.c===st.cat||(st.cat==='inst'&&x.inst&&(st.ity==='all'||x.inst.some(i=>i[1]===st.ity))))&&(st.era==='all'||x.e.includes(st.era))&&(!q||(x.n+' '+x.k+' '+x.s+' '+x.b.join(' ')+' '+(x.inst||[]).map(i=>i[0]).join(' ')).toLowerCase().includes(q))};
 let lim=36;
 const drawGrid=()=>{const list=E.filter(match);$('more').innerHTML=list.length>lim?`<button type="button" class="btn" id="morebtn">Show more · ${list.length-lim} left</button>`:'';$('count').textContent=`${list.length} of ${E.length} entries`;
  $('grid').innerHTML=list.length?list.slice(0,lim).map(x=>`<a class="card ${x.c}" href="#${x.id}"><div class="top">${icon(x.c)}<div><div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div><h3>${esc(x.n)}</h3></div></div><p>${esc(x.s)}</p><div class="eras">${x.inst?[...new Set(x.inst.map(i=>i[1]))].map(t=>`<span class="era play ${t.toLowerCase()}">${PLAY[t]||'⚔'} ${t}</span>`).join(''):''}${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${volById[e].alt?volById[e].n+' '+volById[e].lab:'Vol. '+volById[e].n}</span>`).join('')}</div></a>`).join(''):`<p class="empty">No entries match. Try another word or volume.</p>`};
@@ -4840,7 +4840,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 addEventListener('hashchange',route);
 
 /* Controls */
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){st.ity=b.dataset.t}else{st.cat=b.dataset.c;st.ity='all'}render()});
 $('vols').addEventListener('click',e=>{const b=e.target.closest('button.vol');if(!b)return;st.era=st.era===b.dataset.v?'all':b.dataset.v;render();go('codex')});
 $('era').addEventListener('change',e=>{st.era=e.target.value;render()});
 $('q').addEventListener('input',e=>{lim=36;st.q=e.target.value;$('hq').value=st.q;drawGrid();window.claude?.hot?.snapshot?.(()=>st)});
