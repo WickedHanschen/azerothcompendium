@@ -200,7 +200,7 @@ dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(3px)}
 .inst a{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;align-items:center;padding:.65rem .85rem;border-radius:12px;border:1px solid rgba(232,185,74,.22);background:rgba(232,185,74,.04);text-decoration:none;color:var(--ink)}
 .inst a:hover{border-color:var(--gold)}
 .inst .ty{grid-row:span 2;font:700 .66rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.35rem .5rem;border-radius:6px;color:#1a1208;background:var(--gold)}
-.inst .ty.raid{background:#d9643f;color:#fff}.inst .ty.delve{background:#6fa8e6;color:#0c1420}
+.inst .ty.raid{background:#d9643f;color:#fff}.inst .ty.delve{background:#6fa8e6;color:#0c1420}.inst .ty.pr.alliance{background:#3f6fd9;color:#fff}.inst .ty.pr.horde{background:#b8322a;color:#fff}.era.race{color:var(--ink);border-color:rgba(232,185,74,.45)}.tabs button.pr-tab{color:var(--gold-2);border-color:rgba(232,185,74,.45)}.tabs button.pr-tab[aria-pressed=true]{color:#2a1a05}
 .inst b{font:600 .92rem/1.2 var(--sans)}
 .inst small{font:400 .8rem/1.3 var(--sans);color:var(--muted)}
 .era.play{color:var(--gold-2);border-color:rgba(232,185,74,.45)}.era.play.raid{color:#f08a63;border-color:rgba(217,100,63,.6);background:rgba(217,100,63,.1)}.era.play.delve{color:#8fbcf0;border-color:rgba(111,168,230,.55);background:rgba(111,168,230,.08)}
@@ -3795,6 +3795,51 @@ Object.entries({
  'harandar':"Its fungarians nurtured the fungal giant Rotmire in Sporefall."
 }).forEach(([id,p])=>{const x=E.find(y=>y.id===id);if(!x||!p)return;tagP(x,p,'midnight')});
 
+/* ---------- Playable races without an entry of their own ---------- */
+E.push(
+{id:'undead',c:'people',n:'Undead',k:'The Forsaken',e:['throne','wow','cata','bfa','shadowlands','dragonflight'],
+ s:"The free-willed dead of Lordaeron, who broke away from the Scourge.",
+ b:["When the Lich King's grip weakened after the Third War, many undead of Lordaeron broke free of his will and their memories returned. Sylvanas Windrunner rallied them, and they called themselves the Forsaken.",
+  "The Forsaken built the Undercity beneath the ruins of Lordaeron's capital. Hunted by humans who wanted every undead destroyed, they joined the Horde in an alliance of convenience brokered by the tauren.",
+  "As their numbers dwindled, Sylvanas made a pact with the val'kyr, who could raise new Forsaken from the dead. Some of the newly risen accepted their fate. Others, like Lilian Voss, recoiled in horror.",
+  "Sylvanas blighted the Undercity rather than let the Alliance take it, and her people became refugees. When Forsaken at the Gathering tried to defect to the Alliance, she slaughtered them.",
+  "The Forsaken returned to Lordaeron and cleansed its capital of the plague. Lilian Voss declared that they should be led by a council rather than a single ruler, and the Desolate Council was formed.",
+  "The Desolate Council drove the Scarlet Crusade back in Silverpine, and the Forsaken helped the Gilneans retake their kingdom. Sylvanas herself sent word that the council was her people's rightful future."],
+ r:['forsaken','sylvanas','undercity','scourge','gilneas','humans'],w:'Forsaken'},
+{id:'trolls',c:'people',n:'Trolls',k:'Trollkind',e:['second','third','wow','cata','bfa','midnight'],
+ s:"One of Azeroth's oldest races, spread across every land.",
+ b:["Trolls are among the oldest races of Azeroth. They worship the Wild Gods as loa and can regrow lost limbs. Their tribes built the great empires of the Zandalari, the Gurubashi, the Amani and the Drakkari.",
+  "The Darkspear tribe, driven out of Stranglethorn by rival tribes, befriended Thrall's orcs and sailed with them to Kalimdor.",
+  "A traitor had seized the isles the Darkspear meant to call home, so they lived alongside the orcs in Durotar instead.",
+  "At long last the Darkspear reclaimed their isles, which became their home and their capital.",
+  "The Zandalari Empire, the oldest of the troll nations, joined the Horde.",
+  "Murals in the haranir's homeland show that the trolls descend from haranir who stayed on the surface of the world."],
+ r:['darkspear-tribe','voljin','zandalari','forest-trolls','gurubashi','drakkari','blood-trolls','haranir'],w:'Troll'},
+{id:'dark-iron-dwarves',c:'people',n:'Dark Iron Dwarves',k:'Dark dwarves',e:['wow','bfa'],
+ s:"Fiery dwarves of the Shadowforge, long servants of Ragnaros.",
+ b:["The Dark Irons are known for fiery tempers, skilled sorcery and brutal, treacherous politics. Some believe the influence of Ragnaros made them cruel. Anyone found guilty among them pays the blood price in the Ring of the Law, fighting beasts from across Azeroth.",
+  "United under their queen regent, Moira Thaurissan, the Dark Iron clan at last joined the Alliance. Some took up the Holy Light, and Moira herself became a priestess of the Conclave."],
+ r:['dark-iron-clan','dwarves','moira-thaurissan','ragnaros','blackrock-depths'],w:'Dark_Iron_dwarf'},
+{id:'kul-tirans',c:'people',n:'Kul Tirans',k:'Sea-born humans',e:['second','bfa'],
+ s:"The brawny seafaring humans of Kul Tiras.",
+ b:["Kul Tiras was founded by Arathorian sailors who discovered the island. Its people are brawnier than their mainland cousins, and their navy was the greatest of the human kingdoms. In the Second War, Daelin Proudmoore commanded all the Alliance's fleets.",
+  "After years of silence, Kul Tiras had splintered and fallen prey to enemies within and without. With the Alliance's help its regions were reunited, and under Jaina Proudmoore the kingdom rejoined the Alliance."],
+ r:['kul-tiras','humans','daelin-proudmoore','jaina-proudmoore','boralus'],w:'Kul_Tiras_(kingdom)'},
+{id:'highmountain-tauren',c:'people',n:'Highmountain Tauren',k:'Antlered tauren',e:['legion','bfa'],
+ s:"The antlered tauren tribes of the Broken Isles.",
+ b:["They descend from the tauren of Huln Highmountain, who fought the Legion in the War of the Ancients and were blessed by Cenarius with antlers. When the drogbar stole the Hammer of Khaz'goroth and killed their high chieftain, Mayla Highmountain reunited the tribes.",
+  "Mayla accepted Baine's invitation to Thunder Bluff, and the Highmountain tauren joined the Horde. At home, their spiritwalkers held back the Old God forces of Uul'gyneth."],
+ r:['tauren','highmountain','highmountain-tribe','mayla-highmountain'],w:'Highmountain_tauren'}
+);
+
+/* Playable races: [faction, core or allied, added in, wiki page] */
+const PR={humans:['Alliance','Core','World of Warcraft','Human_(playable)'],dwarves:['Alliance','Core','World of Warcraft','Dwarf_(playable)'],'night-elves':['Alliance','Core','World of Warcraft','Night_elf_(playable)'],gnomes:['Alliance','Core','World of Warcraft','Gnome_(playable)'],draenei:['Alliance','Core','The Burning Crusade','Draenei_(playable)'],worgen:['Alliance','Core','Cataclysm','Worgen_(playable)'],
+ orcs:['Horde','Core','World of Warcraft','Orc_(playable)'],undead:['Horde','Core','World of Warcraft','Undead_(playable)'],tauren:['Horde','Core','World of Warcraft','Tauren_(playable)'],trolls:['Horde','Core','World of Warcraft','Troll_(playable)'],'blood-elves':['Horde','Core','The Burning Crusade','Blood_elf_(playable)'],goblins:['Horde','Core','Cataclysm','Goblin_(playable)'],
+ pandaren:['Both','Core','Mists of Pandaria','Pandaren_(playable)'],dracthyr:['Both','Core','Dragonflight','Dracthyr_(playable)'],skyborne:['Both','Core','World of Warcraft: Forever','Skyborne_(playable)'],
+ 'void-elves':['Alliance','Allied','Legion','Void_elf_(playable)'],'lightforged-draenei':['Alliance','Allied','Legion','Lightforged_(playable)'],'dark-iron-dwarves':['Alliance','Allied','Battle for Azeroth','Dark_Iron_dwarf_(playable)'],'kul-tirans':['Alliance','Allied','Battle for Azeroth','Kul_Tiran_(playable)'],mechagnomes:['Alliance','Allied','Battle for Azeroth','Mechagnome_(playable)'],
+ nightborne:['Horde','Allied','Legion','Nightborne_(playable)'],'highmountain-tauren':['Horde','Allied','Legion','Highmountain_(playable)'],maghar:['Horde','Allied','Battle for Azeroth',"Mag'har_(playable)"],zandalari:['Horde','Allied','Battle for Azeroth','Zandalari_(playable)'],vulpera:['Horde','Allied','Battle for Azeroth','Vulpera_(playable)'],
+ earthen:['Both','Allied','The War Within','Earthen_(playable)'],haranir:['Both','Allied','Midnight','Haranir_(playable)']};
+for(const [id,v] of Object.entries(PR)){const x=E.find(y=>y.id===id);if(x)x.pr=v}
 /* ---------- Delves of The War Within and Midnight ---------- */
 {const V=(vol,exp)=>(id,n,where,w,s,b,r)=>E.push({id,c:'event',n,k:'Delve',e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Delve',exp,w,where]]});
 const T=V('tww','The War Within'),M=V('midnight','Midnight');
@@ -3883,6 +3928,7 @@ const CHRON={
 /* ---------- Which volume each paragraph belongs to ---------- */
 /* BV: entries whose opening paragraphs span several volumes, one volume id per opening paragraph */
 const BV={
+ 'undead':['throne','wow','cata','bfa','shadowlands','dragonflight'],'trolls':['second','third','wow','cata','bfa','midnight'],'dark-iron-dwarves':['wow','bfa'],'kul-tirans':['second','bfa'],'highmountain-tauren':['legion','bfa'],
  'janalai':['outland','wrath','cata','midnight','midnight'],
  'naigtal':['legion','midnight','midnight'],'val':['legion','midnight','midnight'],
  'stormwind-city':['first','first'],'black-morass':['first',['first','second']],'dark-portal':['first',['second','draenor']],
@@ -4772,12 +4818,12 @@ const drawVols=()=>{$('vols').innerHTML=VOLS.map(v=>v.open
 
 $('era').innerHTML=`<option value="all">All volumes</option>`+VOLS.filter(v=>v.open).map(v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`).join('');
 
-const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML=[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons, raids & delves',pool.filter(x=>x.inst).length]].map(([k,l,n])=>`<button type="button" data-c="${k}"${k==='inst'?' class="inst-tab"':''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')+(st.cat==='inst'?`<div class="itys" role="group" aria-label="Instance type">`+[['all','All',pool.filter(x=>x.inst).length],...['Dungeon','Raid','Delve'].map(t=>[t,`${PLAY[t]} ${t}s`,pool.filter(x=>x.inst&&x.inst.some(i=>i[1]===t)).length])].map(([t,l,n])=>`<button type="button" data-t="${t}" class="ity ${t.toLowerCase()}" aria-pressed="${st.ity===t}">${esc(l)}<span>${n}</span></button>`).join('')+'</div>':'')};
+const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML=[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons, raids & delves',pool.filter(x=>x.inst).length],['pr','♟ Playable races',pool.filter(x=>x.pr).length]].map(([k,l,n])=>`<button type="button" data-c="${k}"${k==='inst'?' class="inst-tab"':k==='pr'?' class="pr-tab"':''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')+(st.cat==='inst'?`<div class="itys" role="group" aria-label="Instance type">`+[['all','All',pool.filter(x=>x.inst).length],...['Dungeon','Raid','Delve'].map(t=>[t,`${PLAY[t]} ${t}s`,pool.filter(x=>x.inst&&x.inst.some(i=>i[1]===t)).length])].map(([t,l,n])=>`<button type="button" data-t="${t}" class="ity ${t.toLowerCase()}" aria-pressed="${st.ity===t}">${esc(l)}<span>${n}</span></button>`).join('')+'</div>':'')};
 
-const match=x=>{const q=st.q.trim().toLowerCase();return(st.cat==='all'||x.c===st.cat||(st.cat==='inst'&&x.inst&&(st.ity==='all'||x.inst.some(i=>i[1]===st.ity))))&&(st.era==='all'||x.e.includes(st.era))&&(!q||(x.n+' '+x.k+' '+x.s+' '+x.b.join(' ')+' '+(x.inst||[]).map(i=>i[0]).join(' ')).toLowerCase().includes(q))};
+const match=x=>{const q=st.q.trim().toLowerCase();return(st.cat==='all'||x.c===st.cat||(st.cat==='pr'&&x.pr)||(st.cat==='inst'&&x.inst&&(st.ity==='all'||x.inst.some(i=>i[1]===st.ity))))&&(st.era==='all'||x.e.includes(st.era))&&(!q||(x.n+' '+x.k+' '+x.s+' '+x.b.join(' ')+' '+(x.inst||[]).map(i=>i[0]).join(' ')).toLowerCase().includes(q))};
 let lim=36;
 const drawGrid=()=>{const list=E.filter(match);$('more').innerHTML=list.length>lim?`<button type="button" class="btn" id="morebtn">Show more · ${list.length-lim} left</button>`:'';$('count').textContent=`${list.length} of ${E.length} entries`;
- $('grid').innerHTML=list.length?list.slice(0,lim).map(x=>`<a class="card ${x.c}" href="#${x.id}"><div class="top">${icon(x.c)}<div><div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div><h3>${esc(x.n)}</h3></div></div><p>${esc(x.s)}</p><div class="eras">${x.inst?[...new Set(x.inst.map(i=>i[1]))].map(t=>`<span class="era play ${t.toLowerCase()}">${PLAY[t]||'⚔'} ${t}</span>`).join(''):''}${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${volById[e].alt?volById[e].n+' '+volById[e].lab:'Vol. '+volById[e].n}</span>`).join('')}</div></a>`).join(''):`<p class="empty">No entries match. Try another word or volume.</p>`};
+ $('grid').innerHTML=list.length?list.slice(0,lim).map(x=>`<a class="card ${x.c}" href="#${x.id}"><div class="top">${icon(x.c)}<div><div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div><h3>${esc(x.n)}</h3></div></div><p>${esc(x.s)}</p><div class="eras">${x.pr?`<span class="era race">♟ ${x.pr[0]=='Both'?'Alliance & Horde':x.pr[0]}</span>`:''}${x.inst?[...new Set(x.inst.map(i=>i[1]))].map(t=>`<span class="era play ${t.toLowerCase()}">${PLAY[t]||'⚔'} ${t}</span>`).join(''):''}${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${volById[e].alt?volById[e].n+' '+volById[e].lab:'Vol. '+volById[e].n}</span>`).join('')}</div></a>`).join(''):`<p class="empty">No entries match. Try another word or volume.</p>`};
 
 const render=()=>{lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();drawTabs();drawGrid();window.claude?.hot?.snapshot?.(()=>st)};
 
@@ -4823,7 +4869,7 @@ const byVol=x=>{const gs=[];x.b.forEach((p,i)=>{const vs=[].concat(x.bv[i]||x.e[
 const dlg=$('dlg');
 const open=id=>{const x=byId[id];if(!x)return false;
  $('dbody').className='dlg '+x.c;
- $('dbody').innerHTML=`<div class="top">${icon(x.c)}<div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div></div><h2 id="dname">${esc(x.n)}</h2><p class="sum">${esc(x.s)}</p>${x.e.length===1&&volById[x.e[0]].alt?`<p class="altnote"${av(volById[x.e[0]])}>${volById[x.e[0]].n} This entry belongs only to ${volById[x.e[0]].note}.</p>`:''}<div class="txt">${byVol(x)}</div>${x.inst?`<h4>Play it in World of Warcraft</h4><div class="inst">${x.inst.map(([n,t,v,w,d])=>`<a href="${W}${encodeURI(w)}" target="_blank" rel="noopener"><span class="ty${t==='Raid'?' raid':t==='Delve'?' delve':''}">${t}</span><b>${esc(n)}</b><small>${esc(v)} · ${esc(d)}</small></a>`).join('')}</div>`:''}<h4>Appears in</h4><div class="rel">${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${vl(volById[e])} · ${esc(volById[e].t)}</span>`).join('')}</div>${x.r.length?`<h4>Related entries</h4><div class="rel">${x.r.filter(r=>byId[r]).map(r=>`<a href="#${r}">${esc(byId[r].n)}</a>`).join('')}</div>`:''}<a class="btn wiki" href="${W}${encodeURI(x.w)}">Read more on Warcraft Wiki</a>`;
+ $('dbody').innerHTML=`<div class="top">${icon(x.c)}<div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div></div><h2 id="dname">${esc(x.n)}</h2><p class="sum">${esc(x.s)}</p>${x.e.length===1&&volById[x.e[0]].alt?`<p class="altnote"${av(volById[x.e[0]])}>${volById[x.e[0]].n} This entry belongs only to ${volById[x.e[0]].note}.</p>`:''}<div class="txt">${byVol(x)}</div>${x.pr?`<h4>Play as them in World of Warcraft</h4><div class="inst"><a href="${W}${encodeURI(x.pr[3])}" target="_blank" rel="noopener"><span class="ty pr ${x.pr[0].toLowerCase()}">${x.pr[0]}</span><b>${esc(x.pr[1])} race</b><small>Playable since ${esc(x.pr[2])}</small></a></div>`:''}${x.inst?`<h4>Play it in World of Warcraft</h4><div class="inst">${x.inst.map(([n,t,v,w,d])=>`<a href="${W}${encodeURI(w)}" target="_blank" rel="noopener"><span class="ty${t==='Raid'?' raid':t==='Delve'?' delve':''}">${t}</span><b>${esc(n)}</b><small>${esc(v)} · ${esc(d)}</small></a>`).join('')}</div>`:''}<h4>Appears in</h4><div class="rel">${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${vl(volById[e])} · ${esc(volById[e].t)}</span>`).join('')}</div>${x.r.length?`<h4>Related entries</h4><div class="rel">${x.r.filter(r=>byId[r]).map(r=>`<a href="#${r}">${esc(byId[r].n)}</a>`).join('')}</div>`:''}<a class="btn wiki" href="${W}${encodeURI(x.w)}">Read more on Warcraft Wiki</a>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('dbody').scrollTop=0;return true};
 const VIEWS={'':'home',top:'home',volumes:'home',codex:'codex',timeline:'timeline',about:'about'};
 let cur=null;
