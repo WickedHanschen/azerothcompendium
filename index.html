@@ -3971,7 +3971,7 @@ G('isle-of-conquest-battle','wrath','Wrath of the Lich King',"The Isle of Conque
  "A small island near Icecrown, fought over with siege engines and gunships.",
  ["Close to Icecrown, a rocky island holds docks, a cobalt quarry, an oil refinery, a siege workshop and a gunship hangar. Both factions want it as a base for the war against the Lich King, and they bring siege vehicles and airships to take it."],
  ['northrend','assault-on-icecrown','icecrown-citadel'])
-G('battle-for-wintergrasp','wrath','Wrath of the Lich King',"The Battle for Wintergrasp","Battle for Wintergrasp","Between Sholazar Basin and Dragonblight","Wintergrasp",
+G('battle-for-wintergrasp','wrath','Wrath of the Lich King',"The Battle for Wintergrasp","Battle for Wintergrasp","Northrend · epic battleground since Battle for Azeroth","Battle_for_Wintergrasp",
  "A titan fortress in Northrend, and the vault of relics it guards.",
  ["Wintergrasp was once a great lake; as it shrank, it left open a titan complex whose fortress guards the Vault of Archavon, full of titan relics. Since the war against the Lich King the Alliance and the Horde have fought for the vault, and after the war against the Jailer the Bronzebeard brothers reported that the fighting was still going on. It was the first zone made entirely for PvP, and later also became an epic battleground."],
  ['northrend','titan-forged','muradin'])
@@ -4007,22 +4007,33 @@ G('slayers-rise-battle','midnight','Midnight',"Slayer's Rise","Slayer's Rise","V
  "A war between two domanaar warlords in the Voidstorm, with the Alliance and the Horde caught in the middle.",
  ["In the Voidstorm, the domanaar warlords Ziadan and Vidious are at war for control of the land. Rogue members of the Alliance and the Horde began fighting there too, and each faction now stands with one of the two warlords. In this battle of forty against forty, each side tries to turn the tide at the Path of Predation, besiege the enemy forces and slay the warlord who leads them.","Riftwarden Captain Theremen, who was there when the fighting began, introduces adventurers to the battleground. Beyond it, Slayer's Rise is also open land with a keep for each faction, a neutral hub with a duelling terrace, and the way into the Voidscar Arena dungeon."],
  ['voidstorm','domanaar','void-elves'])
+G('southshore-vs-tarren-mill','wow','Warlords of Draenor',"Southshore vs Tarren Mill","Southshore vs Tarren Mill","Hillsbrad Foothills · anniversary event","Southshore_vs_Tarren_Mill",
+ "The old open-world feud of Hillsbrad, remade as a battle of forty against forty.",
+ ["In the early days of World of Warcraft, the Alliance town of Southshore and the Horde town of Tarren Mill fought an endless tug-of-war across Hillsbrad Foothills. For the game's tenth anniversary that struggle became a battleground of forty against forty with no goal but to kill the enemy. Honourable kills raised a player's rank, making them stronger and a more valuable target. It was available only for a limited time."],
+ ['hillsbrad-foothills'])
+G('darkspear-islands-battle','forever','World of Warcraft: Forever',"The Darkspear Islands","Darkspear Islands","Darkspear Islands","Darkspear_Islands_(battleground)",
+ "Darkspear raiders and Theramore's expeditionary force fight over the islands.",
+ ["In the Forever timeline, the Darkspear Raiders and the Theramore Expeditionary Force fight for control of the Darkspear Islands. It is a battle of fifteen against fifteen, laid out much like the Eye of the Storm."],
+ ['darkspear-tribe','theramore'])
 E.push({id:'blades-edge-mountains',c:'place',n:"Blade's Edge Mountains",k:'Land of spikes',e:['outland'],
  s:"The jagged highlands of Outland, ruled by gronn and ogres.",
  b:["When Draenor shattered, Frostfire Ridge and Gorgrond were fused into one land of barren plateaus and knife-sharp spikes. It is the homeland of the ogres, still ruled with an iron fist by the gronn, and arakkoa of the old Apexis civilization still live there. North of Thunderlord Stronghold the ogres keep an arena, the Circle of Blood."],
  r:['ogres','gorgrond','frostfire-ridge','arakkoa','nagrand'],w:"Blade's_Edge_Mountains"});
 const A=(id,n,exp,w,where)=>{const x=E.find(y=>y.id===id);if(x)(x.inst=x.inst||[]).push([n,'Arena',exp,w,where])};
-const x=E.find(y=>y.id==='ashran');if(x)(x.inst=x.inst||[]).push(['Ashran','Battleground','Warlords of Draenor','Ashran','Alternate Draenor · epic battleground']);
+const B=(id,n,exp,w,where)=>{const x=E.find(y=>y.id===id);if(x)(x.inst=x.inst||[]).push([n,'Battleground',exp,w,where])};
+B('ashran','Ashran','Warlords of Draenor','Ashran','Alternate Draenor · epic battleground since Battle for Azeroth');
+B('tol-barad','Tol Barad','Cataclysm','Tol_Barad',"PvP zone · Baradin's Wardens against Hellscream's Reach");
+B('battle-for-alterac-valley',"Korrak's Revenge",'Battle for Azeroth',"Korrak's_Revenge",'The classic valley · anniversary event');
 A('nagrand','Ring of Trials','The Burning Crusade','Ring_of_Trials','An old orc proving ground in Nagrand');
 A('blades-edge-mountains','Circle of Blood','The Burning Crusade','Circle_of_Blood_Arena',"The ogres' arena");
-A('undercity','Ruins of Lordaeron','The Burning Crusade','Ruins_of_Lordaeron',"Lordaeron's ruined capital");
+A('undercity','Ruins of Lordaeron','The Burning Crusade','Ruins_of_Lordaeron_(arena)',"Lordaeron's ruined capital");
 A('dalaran','Dalaran Arena','Wrath of the Lich King','Dalaran_Arena','The sewers under Dalaran');
 A('orgrimmar','Ring of Valor','Wrath of the Lich King','Ring_of_Valor','Valley of Honor · no longer an arena');
 A('uldum',"Tol'viron Arena",'Mists of Pandaria',"Tol'viron_Arena",'The Ruins of Ammon');
 A('kun-lai-summit',"Tiger's Peak",'Mists of Pandaria',"Tiger's_Peak",'The Shado-Pan training grounds');
 A('valsharah',"Ashamane's Fall",'Legion',"Ashamane's_Fall",'The shrine where the Wild God died');
 A('valsharah','Black Rook Hold Arena','Legion','Black_Rook_Hold_Arena','Before Black Rook Hold');
-A('boralus','Hook Point','Battle for Azeroth','Hook_Point','A market of Boralus');
+A('boralus','Hook Point','Battle for Azeroth','Hook_Point_(arena)','The Ashvane Company Yards');
 A('zuldazar','The Mugambala','Battle for Azeroth','Mugambala','Training ground of the Rastari');
 A('mechagon-island','The Robodrome','Battle for Azeroth','Robodrome','At the gates of Mechagon City');
 A('bastion','Empyrean Domain','Shadowlands','Empyrean_Domain','Sparring grounds of the kyrian');
