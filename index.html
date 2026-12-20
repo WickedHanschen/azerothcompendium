@@ -203,7 +203,7 @@ dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(3px)}
 .inst .ty.raid{background:#d9643f;color:#fff}.inst .ty.delve{background:#6fa8e6;color:#0c1420}
 .inst b{font:600 .92rem/1.2 var(--sans)}
 .inst small{font:400 .8rem/1.3 var(--sans);color:var(--muted)}
-.era.play{color:var(--gold-2);border-color:rgba(232,185,74,.45)}
+.era.play{color:var(--gold-2);border-color:rgba(232,185,74,.45)}.era.play.raid{color:#f08a63;border-color:rgba(217,100,63,.6);background:rgba(217,100,63,.1)}.era.play.delve{color:#8fbcf0;border-color:rgba(111,168,230,.55);background:rgba(111,168,230,.08)}
 .rel a:hover{border-color:var(--gold);color:var(--gold-2)}
 .x{position:absolute;top:.8rem;right:.8rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--soft);background:rgba(0,0,0,.35);color:var(--muted);font:400 1.4rem/1 var(--sans);cursor:pointer}
 .x:hover{color:#fff;border-color:var(--gold)}
@@ -4744,6 +4744,7 @@ E.forEach(x=>{const vi=b=>VOLS.findIndex(o=>o.id===[].concat(b)[0]);const z=x.b.
 
 /* ---------- Rendering ---------- */
 const $=id=>document.getElementById(id);
+const PLAY={Dungeon:'⚔',Raid:'♜',Delve:'⛏︎'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=Object.fromEntries(E.map(x=>[x.id,x]));
 const volById=Object.fromEntries(VOLS.map(v=>[v.id,v]));
@@ -4776,7 +4777,7 @@ const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era))
 const match=x=>{const q=st.q.trim().toLowerCase();return(st.cat==='all'||x.c===st.cat||(st.cat==='inst'&&x.inst))&&(st.era==='all'||x.e.includes(st.era))&&(!q||(x.n+' '+x.k+' '+x.s+' '+x.b.join(' ')+' '+(x.inst||[]).map(i=>i[0]).join(' ')).toLowerCase().includes(q))};
 let lim=36;
 const drawGrid=()=>{const list=E.filter(match);$('more').innerHTML=list.length>lim?`<button type="button" class="btn" id="morebtn">Show more · ${list.length-lim} left</button>`:'';$('count').textContent=`${list.length} of ${E.length} entries`;
- $('grid').innerHTML=list.length?list.slice(0,lim).map(x=>`<a class="card ${x.c}" href="#${x.id}"><div class="top">${icon(x.c)}<div><div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div><h3>${esc(x.n)}</h3></div></div><p>${esc(x.s)}</p><div class="eras">${x.inst?`<span class="era play">⚔ ${[...new Set(x.inst.map(i=>i[1]))].join(' · ')}</span>`:''}${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${volById[e].alt?volById[e].n+' '+volById[e].lab:'Vol. '+volById[e].n}</span>`).join('')}</div></a>`).join(''):`<p class="empty">No entries match. Try another word or volume.</p>`};
+ $('grid').innerHTML=list.length?list.slice(0,lim).map(x=>`<a class="card ${x.c}" href="#${x.id}"><div class="top">${icon(x.c)}<div><div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div><h3>${esc(x.n)}</h3></div></div><p>${esc(x.s)}</p><div class="eras">${x.inst?[...new Set(x.inst.map(i=>i[1]))].map(t=>`<span class="era play ${t.toLowerCase()}">${PLAY[t]||'⚔'} ${t}</span>`).join(''):''}${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${volById[e].alt?volById[e].n+' '+volById[e].lab:'Vol. '+volById[e].n}</span>`).join('')}</div></a>`).join(''):`<p class="empty">No entries match. Try another word or volume.</p>`};
 
 const render=()=>{lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();drawTabs();drawGrid();window.claude?.hot?.snapshot?.(()=>st)};
 
