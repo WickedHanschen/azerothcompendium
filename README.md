@@ -1,17 +1,46 @@
-# The Azeroth Compendium
+<p align="center">
+  <img src="docs/banner.png" alt="The Azeroth Compendium: a lore companion to the world of Warcraft" width="100%">
+</p>
 
-![The Azeroth Compendium: a lore companion to the world of Warcraft](assets/banner.png)
+<h1 align="center">The Azeroth Compendium</h1>
+<h3 align="center">A lore companion to the world of Warcraft.</h3>
 
-A fan-made compendium of Warcraft lore, arranged in volumes, one for each game or expansion.
+<p align="center">
+  <a href="https://wickedhanschen.github.io/azerothcompendium/"><b>Read the Compendium</b></a> ·
+  <a href="../../issues/new">Report a mistake</a>
+</p>
 
-**Read it here:** https://wickedhanschen.github.io/azerothcompendium/
+<p align="center">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-gold">
+  <img alt="Website" src="https://img.shields.io/badge/website-GitHub%20Pages-blue">
+  <img alt="Desktop and mobile" src="https://img.shields.io/badge/works%20on-desktop%20%7C%20mobile-blueviolet">
+  <img alt="Checked on Warcraft Wiki" src="https://img.shields.io/badge/checked%20on-Warcraft%20Wiki-orange">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
+  <img alt="Vibecoded" src="https://img.shields.io/badge/vibecoded-claude-orange?logo=claude&logoColor=orange">
+</p>
 
-## What's inside
+---
 
-One volume for each game and expansion, from the first Warcraft to the latest World of Warcraft expansion, plus companion volumes for the alternate timelines. The site shows the current number of entries, volumes and maps on its front page, so this file doesn't repeat them.
+Know who they were before your character walks in.
+
+**The Azeroth Compendium** gathers the places, peoples, powers and people of Warcraft, volume by volume: one volume for each game and expansion, from the coming of the Horde to the latest World of Warcraft expansion. Every entry tells you what happened in each game it appears in, so you can read the story as it stood at any point, or all of it at once.
+
+## Why you'll like it
+
+- **Read it in order.** Each volume covers one game or expansion, so you can follow Azeroth's history one age at a time.
+- **Or jump straight in.** Search the codex for a name, a place or an artifact and open its entry.
+- **Know what happened when.** Inside an entry the text is split by volume, so you can see exactly what changed in each game.
+- **Everything is linked.** Entries lead to related entries, to the dungeons, raids and delves tied to them, and to Warcraft Wiki for the full detail.
+- **Checked, not guessed.** Every paragraph is written after reading the matching Warcraft Wiki article.
+- **Works anywhere.** Desktop, tablet or phone. On iPhone it can sit on your home screen like an app.
+- **Nothing to install.** One page, no accounts, no tracking.
+
+## Features
+
+### Volumes
 
 | Volume | Title | Game |
-| --- | --- | --- |
+|---|---|---|
 | I | The First War | Warcraft: Orcs & Humans |
 | II | The Second War | Warcraft II: Tides of Darkness |
 | III | The Invasion of Draenor | Warcraft II: Beyond the Dark Portal |
@@ -30,40 +59,104 @@ One volume for each game and expansion, from the first Warcraft to the latest Wo
 | XVI | The World Below | The War Within |
 | XVII | The Sun Sets | Midnight |
 
-Companion volumes cover the alternate timelines:
+Two companion volumes follow the alternate timelines:
 
-- **∞ Forever · The Endless Year.** World of Warcraft: Forever.
-- **◐ Draenor · The Iron Tide.** Warlords of Draenor.
+| Volume | Title | Game |
+|---|---|---|
+| ∞ Forever | The Endless Year | World of Warcraft: Forever |
+| ◐ Draenor | The Iron Tide | Warlords of Draenor |
 
-## How it's organised
+Open a volume to read its story and see only its entries. The front page always shows how many entries, volumes and maps there are, so they aren't counted here.
 
-- **Volumes.** The front page lists every volume, next to a map you can switch between regions. Open a volume to read its story and see its entries.
-- **Codex.** Every entry, with search and filters. Filter by volume or by category: places, factions, peoples, classes (with their specializations and hero talents), professions, figures, artifacts and events. Two more filters cut across the categories: dungeons, raids and delves (each can be shown on its own), and the playable races. Inside an entry, the text is grouped by volume, so you can see what happened in each game, and links lead to related entries, the instances tied to it and its Warcraft Wiki page.
-- **Timeline.** The main history runs volume by volume, and the alternate timelines branch off it. Dates are counted from the opening of the Dark Portal.
-- **About.** How to read the compendium, and where the material comes from.
+### The codex
 
-Every section and entry has its own link, for example `#codex`, `#timeline` or `#arthas`.
+Every entry, with search and filters.
 
-## On phones
+| Filter | What it shows |
+|---|---|
+| **Categories** | Places, factions, peoples, classes (with every specialization and hero talent tree), professions, figures, artifacts and events |
+| **Dungeons, raids & delves** | Every entry tied to an instance, with a second filter for dungeons, raids or delves |
+| **Playable races** | Every race you can play, with its faction, whether it is a core or allied race, and when it became playable |
+| **Volume** | Only what happens in one game or expansion |
 
-The site works on phones as well as on desktop. On a phone:
+Each entry opens in full: a short summary, the text grouped by volume, the volumes it appears in, related entries, the instances tied to it, and a link to its Warcraft Wiki page.
 
-- the menu and the codex filters become rows you can swipe sideways;
-- entries open as a sheet from the bottom of the screen;
-- on iPhone, *Add to Home Screen* installs it with its own icon, under the name *Azeroth Companion*.
+### Maps
 
-## Adding to it
+A map for each region, from the Eastern Kingdoms to the newest lands. Every place on a map opens its entry.
 
-New volumes, entries and patches are added over time. Every paragraph is written after reading the matching Warcraft Wiki article. Counts on the site are worked out from the entries themselves, so nothing else needs updating when something is added.
+### Timeline
 
-## Running it locally
+The main history runs down the page, volume by volume, and the alternate timelines branch off it. Open a volume to read its key moments. Dates are counted from the opening of the Dark Portal.
 
-The whole site is one file, `index.html`, with no build step and no dependencies. Open it in a browser, or serve the folder with any static server. GitHub Pages publishes it straight from the `main` branch. `apple-touch-icon.png` is the home-screen icon for iPhone, and `assets/banner.png` is the banner at the top of this file.
+### Links to everything
 
-## Sources
+Every section and entry has its own address, for example `#codex`, `#timeline` or `#arthas`, so you can bookmark or share it.
 
-The lore was researched on [Warcraft Wiki](https://warcraft.wiki.gg/) and rewritten as short summaries. Each entry links to its page on the wiki for the full detail.
+## Screenshots
 
-## Disclaimer
+| An entry | A map |
+|---|---|
+| ![Thrall's entry, with the text grouped by volume](docs/screenshots/entry.png) | ![The map of the Eastern Kingdoms](docs/screenshots/map.png) |
 
-This is an unofficial fan project and is not affiliated with or endorsed by Blizzard Entertainment. Warcraft, World of Warcraft and related names are trademarks of Blizzard Entertainment, Inc.
+## Quick start
+
+1. Open **[the Compendium](https://wickedhanschen.github.io/azerothcompendium/)**.
+2. Search for a name, or pick a volume to start reading.
+3. Click a place on the map, or any entry in the codex, to open it.
+
+### On your phone
+
+The menu and the codex filters become rows you can swipe sideways, and entries open as a sheet from the bottom. On iPhone, tap **Share → Add to Home Screen**: it gets its own icon, under the name *Azeroth Companion*.
+
+## FAQ
+
+**Where does the lore come from?**
+From [Warcraft Wiki](https://warcraft.wiki.gg/). Every paragraph is written after reading the matching article and rewritten as a short summary; each entry links to its page for the full detail.
+
+**Does it cover the latest patch?**
+It grows with the game: new volumes, entries and patches are added over time.
+
+**I found a mistake.**
+Please [open an issue](../../issues/new) with the entry's name and, if you can, the Warcraft Wiki page that says otherwise.
+
+**Does it collect anything about me?**
+No. There are no accounts, cookies or analytics. The page loads its fonts from Google Fonts, and the Warcraft Wiki links open the wiki.
+
+## Wishlist
+
+Ideas, not promises. Open an issue if one of them matters to you:
+
+- More maps
+- Localisation
+
+## Contributing
+
+Corrections and ideas are welcome via [Issues](../../issues/new). Pull requests too: the whole site is one file, `index.html`, with no build step. Open it in a browser, or serve the folder with any static server; GitHub Pages publishes it straight from the `main` branch.
+
+When suggesting a change to the lore, please link the Warcraft Wiki page it comes from.
+
+<details>
+<summary><b>Project layout</b></summary>
+
+| Path | What's in it |
+|---|---|
+| `index.html` | The whole site: entries, maps, timeline, styles and script |
+| `apple-touch-icon.png` | The home-screen icon for iPhone |
+| `docs/banner.png` | The banner at the top of this file |
+| `docs/screenshots/` | The screenshots above |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+</details>
+
+## Credits & License
+
+Made for the people who want to know the world their characters live in.
+
+- Lore researched on [Warcraft Wiki](https://warcraft.wiki.gg/) and rewritten in my own words.
+- Fonts: [Cinzel](https://fonts.google.com/specimen/Cinzel), [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) and [Inter](https://fonts.google.com/specimen/Inter), under the SIL Open Font License 1.1.
+- The code of this site was written by [Claude](https://claude.ai), Anthropic's AI, following my ideas and directions.
+
+Released under the [MIT License](LICENSE). The banner artwork was created for this project and is covered by the same license.
+
+<sub>Unofficial fan project, not affiliated with or endorsed by Blizzard Entertainment. Warcraft, World of Warcraft and related names are trademarks of Blizzard Entertainment, Inc.</sub>
