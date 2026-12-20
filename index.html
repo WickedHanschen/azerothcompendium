@@ -261,7 +261,7 @@ dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:
   <div>
    <div class="over">A lore companion to the world of Warcraft</div>
    <h1>The Azeroth Compendium</h1>
-   <p class="lead">Places, peoples, powers and the people who shaped them, gathered volume by volume, from the coming of the Horde to the fall of Kith'ix.</p>
+   <p class="lead">Places, peoples, powers and the people who shaped them, gathered volume by volume, from the shaping of the world to the present day.</p>
    <label class="find" for="hq">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="hq" type="search" placeholder="Search the codex: Lothar, Grim Batol, Demon Soul…" autocomplete="off">
@@ -308,7 +308,7 @@ dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:
 <div class="view" data-view="timeline">
 
  <div class="rule" id="timeline"><h2>The timeline</h2></div>
- <p class="intro">The main history runs down the left, volume by volume. Alternate timelines branch off to the right: one splits away and never comes back, the other is reached by travelling into the past, and sends its villain back into ours. Open a volume to read its key moments. Dates are counted from the opening of the Dark Portal, and early ones are approximate.</p>
+ <p class="intro">The main history runs down the left, volume by volume. Alternate timelines branch off to the right: one splits away and never comes back, the other is reached by travelling into the past, and sends its villain back into ours. Open a volume to read its key moments. Dates are counted from the opening of the Dark Portal (BDP means years before it), and early ones are approximate.</p>
  <div class="tl-legend" aria-hidden="true"><span><i></i>Main timeline</span><span><i class="d"></i>Alternate timeline</span><span><i class="t"></i>Crossing between timelines</span></div>
  <div class="tl" id="tl"><svg class="tl-lines" id="tlsvg" aria-hidden="true"></svg><div class="tl-grid" id="tlgrid"></div></div>
 
@@ -318,7 +318,7 @@ dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:
  <section class="about">
   <div>
    <h3>What this is</h3>
-   <p>A companion to the lore of Azeroth, told one game at a time. Each volume is a game or expansion with its own title, from the coming of the Horde in Warcraft: Orcs &amp; Humans to the fall of night over Quel'Thalas in Midnight, with the next one already waiting.</p>
+   <p>A companion to the lore of Azeroth, told one game at a time. Each volume is a game or expansion with its own title, from the coming of the Horde in Warcraft: Orcs &amp; Humans to the fall of night over Quel'Thalas in Midnight, with the next one already waiting. Before them, a prologue tells the ages before the games, beginning with the titans and the Old Gods.</p>
    <p class="abstats" id="abstats"></p>
    <h3>How to read it</h3>
    <ul class="howto">
@@ -351,6 +351,7 @@ const W='https://warcraft.wiki.gg/wiki/';
 
 /* ---------- Volumes: add new ages here ---------- */
 const VOLS=[
+ {id:'age1',n:'I',lab:'Age I',pro:true,t:'The Shaping of the World',g:'The Ages Before',y:'Primordial era',tint:'26,36,58',col:'168,200,236',open:true,d:"Titans and Old Gods, the birth of the Burning Legion, the Ordering of Azeroth and the first Dragon Aspects."},
  {id:'first',n:'I',t:'The First War',g:'Warcraft: Orcs & Humans',y:'1994',tint:'64,44,24',col:'204,154,98',open:true,d:"The orcs cross the Dark Portal and the kingdom of Stormwind falls."},
  {id:'second',n:'II',t:'The Second War',g:'Warcraft II: Tides of Darkness',y:'1995',tint:'20,40,82',col:'98,152,232',open:true,d:"The Alliance of Lordaeron rises and drives the Horde back through the continent."},
  {id:'draenor',n:'III',t:'The Invasion of Draenor',g:'Warcraft II: Beyond the Dark Portal',y:'1996',tint:'52,22,66',col:'190,104,226',open:true,d:"Ner'zhul's new Horde, the Alliance Expedition and the shattering of Draenor."},
@@ -3998,6 +3999,7 @@ for(const [id,l] of Object.entries(INST)){const x=E.find(y=>y.id===id);if(x)x.in
 {const VORD=VOLS.map(v=>v.id);E.forEach(x=>x.e.sort((a,b)=>VORD.indexOf(a)-VORD.indexOf(b)))}
 /* ---------- Chronicle ---------- */
 const CHRON={
+ age1:[['Before time','The Pantheon gathers',"Aman'Thul wakes his siblings, and the titans bring order to the cosmos.",'pantheon'],['Before time','Sargeras turns',"He cleaves a corrupted world in two and raises the Burning Legion.",'sargeras'],['Unknown age','The Black Empire',"The Old Gods fall on Azeroth and enslave its elements.",'black-empire'],['Unknown age','The Ordering',"The titan-forged break the empire and chain the Old Gods.",'ordering-of-azeroth'],['c. 20,285 BDP','The first Aspects',"Galakrond falls, and five dragons receive the titans' power.",'dragon-aspects'],['c. 20,055 BDP','The Pantheon falls',"Sargeras slays the titans at Nihilam, and Loken betrays the keepers.",'keepers'],['c. 20,000 BDP','War of the Scaleborn',"The Primal Incarnates rise against the Aspects and are imprisoned.",'primal-incarnates']],
  first:[['Year 0','The Portal opens',"The Horde arrives in the Black Morass.",'dark-portal'],['Years 1–3','Raids on Stormwind',"Blackhand's raiders surround Elwynn.",'elwynn-forest'],['Year 3','First siege fails',"Lothar strikes from the sea.",'stormwind-city'],['Late in the war','The Guardian falls',"Medivh dies, and Doomhammer kills Blackhand.",'medivh'],['Year 5','Stormwind burns',"Llane is assassinated and the city is razed.",'llane-wrynn']],
  second:[['After the fall','The Alliance is born',"The Council of Seven Nations votes.",'council-of-seven-nations'],['Year 6','Khaz Modan invaded',"Ironforge and Gnomeregan hold.",'ironforge'],['Mid-war','Betrayals',"Alterac opens the passes and Gul'dan deserts.",'aiden-perenolde'],['End of war','Blackrock Spire',"Lothar falls, Turalyon wins and the Portal is destroyed.",'battle-of-blackrock-spire'],['Aftermath','Camps and Grim Batol',"The orcs are interned, and the dragonqueen is freed.",'internment-camps']],
  draenor:[['Two years later','The rift reopens',"Gorefiend raids Azeroth for relics.",'teron-gorefiend'],['Invasion','The Expedition crosses',"The Sons of Lothar march on Draenor.",'invasion-of-draenor'],['The end','Draenor shatters',"Khadgar seals the Portal from the far side.",'outland']],
@@ -4151,6 +4153,64 @@ P('cooking',"Cooking",'Secondary profession',['wow'],'Cooking',"Cooks of meals a
 P('fishing',"Fishing",'Secondary profession',['wow','legion'],'Fishing',"Anglers of Azeroth's waters.",["Fishers relax and feed themselves from the bounty of Azeroth's lakes and seas, and even its lava. Patience can bring up anything from flotsam to rare treasures and mounts. Nat Pagle leads the Anglers, a faction of fishers.","During the Legion's invasion, fishers could earn their own artifact, the Underlight Angler, by catching the rare fish of the Broken Isles and joining Nat Pagle on a trip to the Gloaming Reef."],['cooking','broken-shore']);
 P('first-aid',"First Aid",'Former secondary profession',['wow','bfa'],'First_Aid',"Physicians of bandages and antidotes.",["Physicians saved lives with bandages made from cloth and anti-venoms made from venom sacs, getting wounded heroes back into the fight alongside magical healing.","First Aid was retired: making bandages passed to tailors, and its remedies to alchemists."],['tailoring','alchemy']);
 }
+/* ---------- Prologue · Age I: The Shaping of the World ---------- */
+E.push(
+{id:'void-lords',c:'figure',n:'The Void Lords',k:'Masters of the Void',e:['age1'],
+ s:"Beings of pure shadow outside reality, who made the Old Gods.",
+ b:["The void lords want to twist reality into endless torment and, in the end, devour every scrap of matter and energy. Only the strongest can enter the physical universe, and only weakly and for a short time.","Envious of the titans, they tried and failed to corrupt one. Instead they pooled their power into the Old Gods and hurled them across the cosmos, hoping some would strike a world where a titan still slept as a world-soul."],
+ r:['old-gods','xalatath','sargeras'],w:'Void_lord'},
+{id:'black-empire',c:'faction',n:'The Black Empire',k:'Realm of the Old Gods',e:['age1'],
+ s:"The empire the Old Gods built over primordial Azeroth.",
+ b:["Two races grew from the matter that seeped from the Old Gods: the n'raqi, or faceless ones, and the insectoid aqir. The n'raqi drove the aqir to raise citadels and temple cities around their masters. The greatest stood around Y'Shaarj, near the centre of the largest continent. Living buildings full of void energy and vast sacrifices marked its lands.","For the first time the four Elemental Lords fought side by side, but the swarms wore them down and they were enslaved. Twilight fell over the world until the titan-forged came, Y'Shaarj was torn away and the other Old Gods were chained."],
+ r:['old-gods','yshaarj','nzoth','ordering-of-azeroth','titan-forged'],w:'Black_Empire'},
+{id:'titan-forged',c:'people',n:'The Titan-forged',k:'Servants of the titans',e:['age1'],
+ s:"Beings of stone and metal made to fight the Old Gods in the titans' place.",
+ b:["The titans were too vast to fight on Azeroth without harming its world-soul. Under Khaz'goroth they shaped servants from the world's own crust: the metal aesir, who commanded storms, and the stone vanir, who held sway over the earth. The Old Gods were caught off guard. The titan-forged sealed the Elemental Lords away, wiped out most of the aqir and chained the three surviving Old Gods.","Later generations came from the Forge of Wills in Ulduar. The first attempt produced the savage stone troggs; the next, the earthen. Mechagnomes, tol'vir, mogu and vrykul joined them, and each helped order the world until the curse of flesh began to change them."],
+ r:['keepers','ulduar','earthen','curse-of-flesh','vrykul','mogu'],w:'Titan-forged'},
+{id:'keepers',c:'faction',n:'The Keepers',k:'Leaders of the titan-forged',e:['age1'],
+ s:"Nine titan-forged given the likeness and power of the titans themselves.",
+ b:["Archaedas, Loken, Thorim, Freya, Mimiron, Hodir, Tyr, Ra and Odyn led the titan-forged against the Black Empire and imprisoned the Old Gods. They stilled the bleeding of the world-soul, which formed the Well of Eternity, made Ulduar their base, and built the forges that created new races. Odyn ruled them as Prime Designate.","When the Pantheon died, its spirits crashed into the keepers, leaving only broken memories, and their calls to the titans went unanswered. Yogg-Saron used the silence to break Loken. Odyn was trapped in the Halls of Valor, Freya, Hodir and Mimiron were lulled into complacency, and Thorim withdrew in grief. Tyr and Archaedas fled south with the Discs of Norgannon. Far away, Ra learned the titans were dead and shut himself in the Mogu'shan Vaults."],
+ r:['titan-forged','ulduar','tyr','loken','odyn','pantheon'],w:'Keeper'},
+{id:'ordering-of-azeroth',c:'event',n:'The Ordering of Azeroth',k:"The titans' war and reshaping",e:['age1'],
+ s:"The war against the Black Empire, and the reshaping of the world that followed.",
+ b:["Hunting demons after Sargeras had left, Aggramar heard the dreams of a world-soul mightier than any the Pantheon had found, already in the grip of the Old Gods. He and Eonar convinced the others to save it. The titan-forged broke the Black Empire. When Aman'Thul tore Y'Shaarj from the surface, the world's arcane lifeblood poured from the wound. The other Old Gods were too deeply rooted to kill without killing the world, so they were imprisoned instead.","With the Old Gods gone, the elementals were banished to the Elemental Plane and nature grew calm. The keepers reshaped the land, built Ulduar and set the earthen to carve mountains and the deep places of the world. At Uldir the titans studied the Old Gods' hunger, and by mistake created G'huun. Before they left, they made Odyn Prime Designate and later raised the Dragon Aspects to watch over the world."],
+ r:['black-empire','titan-forged','keepers','pantheon','old-gods','ghuun'],w:'Ordering_of_Azeroth'},
+{id:'tyr',c:'figure',n:'Tyr',k:'Keeper',e:['age1'],
+ s:"The keeper who raised the first Aspects and died to protect the Discs of Norgannon.",
+ b:["Tyr fought Galakrond with five proto-dragons and convinced the other keepers to raise them as the Dragon Aspects. He long distrusted Loken, so he was ready when Loken turned. Hiding in the Storm Peaks with Archaedas and Ironaya, he led the earthen against the Winterskorn vrykul and then stole the Discs of Norgannon, the true record of the world.","Loken sent the C'Thraxxi Zakajz and Kith'ix after him. Tyr held them off for six days and nights in a quiet glade in the south, then poured out all his life in a blast of arcane and holy light that killed Zakajz and drove Kith'ix away. Ironaya named the place Tyr's Fall, Tirisfal in the vrykul tongue, and laid his silver hand on his tomb."],
+ r:['keepers','loken','dragon-aspects','galakrond','kithix','paladins'],w:'Tyr'},
+{id:'loken',c:'figure',n:'Loken',k:'Keeper',e:['age1'],
+ s:"The keeper Yogg-Saron broke, who turned on his own kin.",
+ b:["The silence of the dead Pantheon troubled Loken most of all, and Yogg-Saron fed his despair. Loken fell in love with Sif, the wife of his brother Thorim, and killed her when she left him. A false spirit of Sif, made by the Old God, told him to blame the frost giants and to build an army at the Forge of Wills.","That army brought the curse of flesh, and Loken saw he had been used. To hide his crimes he took Yogg-Saron's power: Helya trapped Odyn in the Halls of Valor, Mimiron's death was staged as an accident, and Freya and Hodir were defeated. Loken then ruled Ulduar alone and hid the truth behind a false record, the Tribunal of Ages."],
+ r:['keepers','yogg-saron','ulduar','curse-of-flesh','tyr','helya'],w:'Loken'},
+{id:'curse-of-flesh',c:'event',n:'The Curse of Flesh',k:"Yogg-Saron's plague",e:['age1'],
+ s:"The curse that turned the titans' servants from stone and metal into flesh.",
+ b:["After the Pantheon died, Yogg-Saron tainted the Forge of Wills in Ulduar. Every titan-forged it made would be born mortal, and the curse spread back to older generations too. Earthen, mechagnomes, tol'vir, mogu and vrykul slowly turned to flesh. The vrykul began to bear small, weak children, whose descendants became humans."],
+ r:['yogg-saron','loken','titan-forged','earthen','vrykul','humans'],w:'Curse_of_Flesh'}
+);
+const PRO={
+ age1:{
+  'pantheon':["Legend says the first titan to wake was Aman'Thul. Alone, he searched the Great Dark Beyond, woke other world-souls and formed the Pantheon of Order with them. The titans shaped and brought life to countless worlds while searching for more of their kind.","They sent Sargeras to hunt the demons and condemned him when he killed a corrupted world-soul. When Aggramar found Azeroth in the grip of the Old Gods, Eonar persuaded the Pantheon to save it, and the titans forged servants to fight in their place. They met the Legion at Nihilam, where Sargeras killed Aggramar with a single blow and then the rest. Norgannon wove a shroud around their spirits, which fled to Azeroth."],
+  'sargeras':["Sargeras was the Pantheon's greatest warrior, sent to purge the demons that clawed their way out of the Twisting Nether. He locked them away on the prison world of Mardum. Then he found a world-soul almost wholly corrupted by the Old Gods, learned of the void lords' plan and cleaved the planet in two, killing the titan inside.","The Pantheon rebuked him. Sargeras came to believe that only a lifeless universe could be saved from the Void. He shattered Mardum, was twisted by fel in the act, and founded the Burning Legion. At Nihilam he slew the whole Pantheon, starting with his old student Aggramar."],
+  'burning-legion':["Sargeras built the Legion from the demons he had once imprisoned on Mardum, and began the Burning Crusade to purge all of creation before the void lords could claim it. Its first great victory came at Nihilam, where the Pantheon itself fell."],
+  'old-gods':["The void lords made the Old Gods to corrupt titans before they woke. Y'Shaarj, C'Thun, Yogg-Saron and N'Zoth slammed into Azeroth and sent their tendrils toward its world-soul. The n'raqi and aqir grew from their bodies and built the Black Empire for them.","When the titan-forged came, Aman'Thul ripped Y'Shaarj from the world. The other three had burrowed too deep to kill without destroying Azeroth, so they were chained where they lay."],
+  'yshaarj':["Y'Shaarj was the mightiest of the Old Gods, and the Black Empire's greatest temple city was raised around it. As the titan-forged closed in, Aman'Thul reached down and tore it from the world, crushing hundreds of his own servants. The world-soul's arcane lifeblood poured from the wound."],
+  'cthun':["C'Thun was one of the four Old Gods of the Black Empire. Chained in Silithus after the Ordering, it was watched by the servants of Keeper Ra, who expanded its prison into the fortress of Ahn'Qiraj."],
+  'yogg-saron':["Yogg-Saron unleashed its C'Thraxxi generals against the titan-forged, but it was imprisoned where it lay, deep beneath Ulduar. When the Pantheon died, it tainted the Forge of Wills with the curse of flesh and broke Keeper Loken, turning the keepers against one another."],
+  'nzoth':["N'Zoth raised Ny'alotha, the great city of the Black Empire. When Xal'atath betrayed him, the other Old Gods sent him reinforcements. In the end the titan-forged chained N'Zoth beneath the earth like the others."],
+  'xalatath':["In the days of the Black Empire, she struck at N'Zoth by surprise just as he finished Ny'alotha. The Old Gods joined forces against her and sealed her inside a blade, which the empire's dark priests later used as a sacrificial dagger. Before she was bound, she whispered an offer of power to N'Zoth."],
+  'galakrond':["Galakrond was once an ordinary proto-dragon, until he drank from the Wellspring of Eternity on the Dragon Isles, which Yogg-Saron had corrupted. He grew huge and endlessly hungry, devoured his own kind and raised them as the Not-living. Keeper Tyr and five proto-dragons brought him down, about twenty thousand years before the Dark Portal."],
+  'dragon-aspects':["After Galakrond fell, Tyr convinced the keepers to raise the five proto-dragons who had helped him, though Odyn objected. Through the keepers, the Pantheon gave each a share of its power. Aman'Thul gave Nozdormu time, Eonar blessed Alexstrasza with life and Ysera with the wilds, Norgannon made Malygos guardian of magic, and Khaz'goroth gave Neltharion the earth.","Many proto-dragons saw the change as unnatural. Their revolt became the War of the Scaleborn, a century of fighting that ended with the Primal Incarnates imprisoned."],
+  'primal-incarnates':["Fyrakk first rallied the proto-dragons who rejected the Aspects into the Primalists. Iridikron later took command and empowered himself and three others. In the War of the Scaleborn Neltharion used the Old Gods' whispers to imprison Raszageth, and Fyrakk and Vyranoth were sealed in the Vault of the Incarnates. At Harrowsdeep, Neltharion called on the Void to capture Iridikron."],
+  'ulduar':["The keepers built Ulduar as their bastion during the Ordering. Its Forge of Wills shaped new titan-forged from Azeroth's own essence, first the stone troggs and then the earthen. Odyn had a whole section of it torn away and lifted into the sky to become the Halls of Valor."],
+  'odyn':["Odyn was made Prime Designate for his courage and leadership. He did not trust the proto-dragons, so he built his own army from the vrykul, and had Helya tear part of Ulduar into the sky to house it. Later, Loken turned Helya against him and she trapped him there."],
+  'earthen':["The earthen were the keepers' second attempt at servants from the Forge of Wills, after the stone troggs. They carved mountains and the deep places of the world. In time the curse of flesh began to turn them to flesh."],
+  'ragnaros':["On primordial Azeroth, the Firelord tried to boil the seas, melt mountains and choke the skies with ash. The Old Gods enslaved him, and the titan-forged sealed him in the Elemental Plane."],
+  'alakir':["On primordial Azeroth, the Windlord sent his minions to spy on his rivals and sow distrust among them. The Old Gods enslaved him, and the titan-forged sealed him in the Elemental Plane."],
+  'therazane':["On primordial Azeroth, the Stonemother hid behind mountain ranges and struck only when her rivals were worn out. The Old Gods enslaved her, and the titan-forged sealed her in the Elemental Plane."]
+ }
+};
+
 E.forEach(x=>{const base=x.e.filter(v=>!(x.added||[]).includes(v)),pv=x.pv||{},m=BV[x.id];
  x.bv=x.b.map((p,i)=>{if(pv[i])return pv[i];const a=VOLS.find(v=>v.alt&&p.startsWith(v.pre));if(a)return a.id;if(m&&m[i])return m[i];
   return base[0]})});
@@ -4994,6 +5054,7 @@ const EXP={
  }
 };
 for(const [v,m] of Object.entries(EXP))for(const [id,p] of Object.entries(m)){const x=E.find(y=>y.id===id);if(!x)continue;const pre=p.startsWith('^'),t=pre?p.slice(1):p;let k=-1,f=-1,ks=-1;x.bv.forEach((b,i)=>{if([].concat(b).includes(v)){k=i;if(f<0)f=i}if(b===v)ks=i});if(ks>=0)k=ks;if(k<0){if(!x.e.includes(v))x.e.push(v);const vi=VOLS.findIndex(o=>o.id===v);x.bv.forEach((b,i)=>{if([].concat(b).some(o=>VOLS.findIndex(q=>q.id===o)<=vi))k=i})}const at=pre&&f>=0?f:k+1;x.b.splice(at,0,t);x.bv.splice(at,0,v)}
+for(const [v,m] of Object.entries(PRO))for(const [id,ps] of Object.entries(m)){const x=E.find(y=>y.id===id);if(!x)continue;x.b.unshift(...ps);x.bv.unshift(...ps.map(()=>v));if(!x.e.includes(v))x.e.unshift(v)}
 E.forEach(x=>{const vi=b=>VOLS.findIndex(o=>o.id===[].concat(b)[0]);const z=x.b.map((p,i)=>[p,x.bv[i],i]);z.sort((a,c)=>vi(a[1])-vi(c[1])||a[2]-c[2]);x.b=z.map(a=>a[0]);x.bv=z.map(a=>a[1])});
 
 /* ---------- Rendering ---------- */
@@ -5021,7 +5082,7 @@ $('regions').addEventListener('change',e=>{if(e.target.id!=='regsel')return;regi
 
 const vl=v=>v.lab||('Vol. '+v.n);const av=v=>v.alt?` style="--a:${v.ac}"`:'';const altOf=p=>VOLS.find(v=>v.alt&&p.startsWith(v.pre));
 const drawVols=()=>{$('vols').innerHTML=VOLS.map(v=>v.open
- ?`<button type="button" class="vol${v.alt?' alt':''}" style="--t:${v.tint};--k:${v.col}${v.alt?';--a:'+v.ac:''}" data-v="${v.id}" aria-pressed="${st.era===v.id}"><span class="num">${v.n}</span>${v.alt?'<span class="tag">Alternate timeline</span>':''}<h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><p>${esc(v.d)}</p><span class="foot">${E.filter(x=>x.e.includes(v.id)).length} entries →</span></button>`
+ ?`<button type="button" class="vol${v.alt?' alt':''}" style="--t:${v.tint};--k:${v.col}${v.alt?';--a:'+v.ac:v.pro?';--a:'+v.col:''}" data-v="${v.id}" aria-pressed="${st.era===v.id}"><span class="num">${v.pro?'Age '+v.n:v.n}</span>${v.alt?'<span class="tag">Alternate timeline</span>':v.pro?'<span class="tag">Prologue</span>':''}<h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><p>${esc(v.d)}</p><span class="foot">${E.filter(x=>x.e.includes(v.id)).length} entries →</span></button>`
  :`<div class="vol soon" style="--t:${v.tint}"><span class="num">${v.n}</span><h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><span class="foot" style="color:var(--muted)">Forthcoming</span></div>`).join('')};
 
 $('era').innerHTML=`<option value="all">All volumes</option>`+VOLS.filter(v=>v.open).map(v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`).join('');
@@ -5031,7 +5092,7 @@ const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era))
 const match=x=>{const q=st.q.trim().toLowerCase();return(st.cat==='all'||x.c===st.cat||(st.cat==='pr'&&x.pr)||(st.cat==='inst'&&x.inst&&(st.ity==='all'||x.inst.some(i=>i[1]===st.ity))))&&(st.era==='all'||x.e.includes(st.era))&&(!q||(x.n+' '+x.k+' '+x.s+' '+x.b.join(' ')+' '+(x.inst||[]).map(i=>i[0]).join(' ')).toLowerCase().includes(q))};
 let lim=36;
 const drawGrid=()=>{const list=E.filter(match);$('more').innerHTML=list.length>lim?`<button type="button" class="btn" id="morebtn">Show more · ${list.length-lim} left</button>`:'';$('count').textContent=`${list.length} of ${E.length} entries`;
- $('grid').innerHTML=list.length?list.slice(0,lim).map(x=>`<a class="card ${x.c}" href="#${x.id}"><div class="top">${icon(x.c)}<div><div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div><h3>${esc(x.n)}</h3></div></div><p>${esc(x.s)}</p><div class="eras">${x.pr?`<span class="era race">♟ ${x.pr[0]=='Both'?'Alliance & Horde':x.pr[0]}</span>`:''}${x.inst?[...new Set(x.inst.map(i=>i[1]))].map(t=>`<span class="era play ${t.toLowerCase()}">${PLAY[t]||'⚔'} ${t}</span>`).join(''):''}${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${volById[e].alt?volById[e].n+' '+volById[e].lab:'Vol. '+volById[e].n}</span>`).join('')}</div></a>`).join(''):`<p class="empty">No entries match. Try another word or volume.</p>`};
+ $('grid').innerHTML=list.length?list.slice(0,lim).map(x=>`<a class="card ${x.c}" href="#${x.id}"><div class="top">${icon(x.c)}<div><div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div><h3>${esc(x.n)}</h3></div></div><p>${esc(x.s)}</p><div class="eras">${x.pr?`<span class="era race">♟ ${x.pr[0]=='Both'?'Alliance & Horde':x.pr[0]}</span>`:''}${x.inst?[...new Set(x.inst.map(i=>i[1]))].map(t=>`<span class="era play ${t.toLowerCase()}">${PLAY[t]||'⚔'} ${t}</span>`).join(''):''}${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${volById[e].alt?volById[e].n+' '+volById[e].lab:volById[e].pro?volById[e].lab:'Vol. '+volById[e].n}</span>`).join('')}</div></a>`).join(''):`<p class="empty">No entries match. Try another word or volume.</p>`};
 
 const render=()=>{lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();drawTabs();drawGrid();window.claude?.hot?.snapshot?.(()=>st)};
 
@@ -5041,7 +5102,7 @@ const render=()=>{lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();draw
  const ev=v=>CHRON[v.id]?`<details><summary>${CHRON[v.id].length} key moments</summary><ol>${CHRON[v.id].map(([w,t,d,id])=>`<li><span class="w">${esc(w)}</span><a href="#${id}">${esc(t)}</a><p>${esc(d)}</p></li>`).join('')}</ol></details>`:'';
  const row={};main.forEach((v,i)=>row[v.id]=i+2);
  let h=`<div class="tl-head" style="grid-row:1;grid-column:1">Main timeline</div>`+alts.map(v=>`<div class="tl-head alt" style="grid-row:1;grid-column:${BR[v.id].lane};--a:${v.ac}">${v.n} ${esc(v.lab)} timeline</div>`).join('');
- h+=main.map(v=>`<div class="tl-node${v.open?'':' soon'}" id="tl-${v.id}" style="--t:${v.col||'170,160,140'};grid-row:${row[v.id]};grid-column:1;order:${row[v.id]*2}"><div class="n">Vol. ${v.n} · ${esc(v.y)}</div><h3>${esc(v.t)}</h3><div class="g">${esc(v.open?v.g:'Forthcoming')}</div>${v.open?ev(v):''}</div>`).join('');
+ h+=main.map(v=>`<div class="tl-node${v.open?'':' soon'}" id="tl-${v.id}" style="--t:${v.col||'170,160,140'};grid-row:${row[v.id]};grid-column:1;order:${row[v.id]*2}"><div class="n">${v.pro?esc(v.lab):'Vol. '+v.n} · ${esc(v.y)}</div><h3>${esc(v.t)}</h3><div class="g">${esc(v.open?v.g:'Forthcoming')}</div>${v.open?ev(v):''}</div>`).join('');
  h+=alts.map(v=>{const b=BR[v.id];return `<div class="tl-node alt" id="tl-${v.id}" style="--a:${v.ac};--t:${v.ac};grid-row:${row[b.at]};grid-column:${b.lane};order:${row[b.at]*2+1}"><div class="n">${v.n} ${esc(v.lab)} · alternate timeline</div><h3>${esc(v.t)}</h3><div class="g">${esc(v.g.split(' · ')[0])}</div><p class="br"><b>Branch point.</b> ${esc(b.from)}</p>${ev(v)}${b.back?`<p class="br"><b>Crossing back.</b> ${esc(b.back)}</p>`:''}</div>`}).join('');
  $('tlgrid').innerHTML=h;
  const draw=()=>{const svg=$('tlsvg');if(getComputedStyle(svg).display==='none')return;const box=$('tl').getBoundingClientRect();
@@ -5063,13 +5124,13 @@ const render=()=>{lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();draw
 }
 
 
-$('abstats').innerHTML=`<b>${VOLS.filter(v=>v.open&&!v.alt).length}</b> volumes, <b>${VOLS.filter(v=>v.alt).length}</b> alternate timelines, <b>${E.length}</b> entries, <b>${E.filter(x=>x.inst).length}</b> linked to dungeons, raids and delves.`;
+$('abstats').innerHTML=`<b>${VOLS.filter(v=>v.open&&!v.alt&&!v.pro).length}</b> volumes, a prologue of <b>${VOLS.filter(v=>v.pro).length}</b> age${VOLS.filter(v=>v.pro).length>1?'s':''}, <b>${VOLS.filter(v=>v.alt).length}</b> alternate timelines, <b>${E.length}</b> entries, <b>${E.filter(x=>x.inst).length}</b> linked to dungeons, raids and delves.`;
 $('legend').innerHTML=Object.entries(CATS).map(([k,v])=>`<li class="${k}">${icon(k)}<span><b>${esc(v.l)}</b>: ${esc(v.d)}</span></li>`).join('');
 
 /* Entry text, grouped by the game or expansion where each part happens */
 const byVol=x=>{const gs=[];x.b.forEach((p,i)=>{const vs=[].concat(x.bv[i]||x.e[0]),k=vs.join('+'),g=gs[gs.length-1];if(g&&g.k===k)g.ps.push(p);else gs.push({k,vs:vs.map(v=>volById[v]),ps:[p]})});
  return gs.map(({vs,ps})=>{const v=vs[0],alt=vs.length===1&&v.alt,col=alt?v.ac:(v.col||'232,185,74');
-  const lab=alt?`${v.n} ${v.lab} timeline`:vs.map(v=>v.alt?`${v.n} ${v.lab}`:'Vol. '+v.n).join(' & ')+' · '+vs.map(v=>v.t).join(' & ');
+  const lab=alt?`${v.n} ${v.lab} timeline`:vs.map(v=>v.alt?`${v.n} ${v.lab}`:v.pro?v.lab:'Vol. '+v.n).join(' & ')+' · '+vs.map(v=>v.t).join(' & ');
   const game=[...new Set(vs.map(v=>v.g.split(' · ')[0]))].join(' / ');
   return `<section class="vgrp${alt?' alt':''}" style="--t:${col}"><div class="vhd"><span class="vn">${esc(lab)}</span><span class="vg">${esc(game)}</span></div>${ps.map(p=>{const a=altOf(p);const t=a?p.slice(a.pre.length):p;return`<p>${esc(t.charAt(0).toUpperCase()+t.slice(1))}</p>`}).join('')}</section>`}).join('')};
 

@@ -23,7 +23,7 @@
 
 Know who they were before your character walks in.
 
-**The Azeroth Compendium** gathers the places, peoples, powers and people of Warcraft, volume by volume: one volume for each game and expansion, from the coming of the Horde to the latest World of Warcraft expansion. Every entry tells you what happened in each game it appears in, so you can read the story as it stood at any point, or all of it at once.
+**The Azeroth Compendium** gathers the places, peoples, powers and people of Warcraft, volume by volume: one volume for each game and expansion, from the coming of the Horde to the latest World of Warcraft expansion, after a prologue on the ages before the games. Every entry tells you what happened in each game it appears in, so you can read the story as it stood at any point, or all of it at once.
 
 ## Why you'll like it
 
@@ -38,6 +38,8 @@ Know who they were before your character walks in.
 ## Features
 
 ### Volumes
+
+A prologue, **The Ages Before**, comes first. It tells the history before the games, one age at a time, starting with **Age I · The Shaping of the World**: the titans, the Old Gods, the birth of the Burning Legion and the Ordering of Azeroth. More ages will follow.
 
 | Volume | Title | Game |
 |---|---|---|
