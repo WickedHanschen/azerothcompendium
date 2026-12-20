@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f0c0a;--bg-2:#17120e;--bg-3:#1f1812;--ink:#efe6d6;--muted:#b6a891;--gold:#e8b94a;--gold-2:#f6d98a;--gold-dim:#8a6a2a;--line:rgba(232,185,74,.28);--soft:rgba(232,185,74,.16);--radius:18px;--serif:"EB Garamond",Georgia,serif;--display:"Cinzel","Trajan Pro",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
- --place:232,185,74;--faction:214,84,66;--people:111,168,230;--figure:190,150,240;--artifact:123,227,90;--event:255,154,74;--class:86,204,180}
+ --place:120,212,96;--faction:220,78,64;--people:92,158,242;--figure:186,122,250;--artifact:230,204,128;--event:255,146,46;--class:72,210,192}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;overflow-x:clip;color:var(--ink);font:400 1.1rem/1.6 var(--serif);-webkit-font-smoothing:antialiased;
@@ -75,7 +75,7 @@ h1{margin:.8rem 0 1rem;font:800 clamp(2.3rem,5.4vw,4rem)/1.06 var(--display);let
 .vol{position:relative;display:flex;flex-direction:column;gap:.35rem;padding:1.4rem 1.3rem 1.2rem;border-radius:14px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(var(--t),.28),rgba(var(--t),.06) 45%,rgba(15,12,10,.7)),var(--bg-2);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
 .vol:hover{transform:translateY(-2px);border-color:var(--gold)}
 .vol[aria-pressed=true]{border-color:var(--gold-2);box-shadow:0 0 0 1px var(--gold-2),0 14px 40px rgba(232,185,74,.15)}
-.vol .num{font:800 2.6rem/1 var(--display);color:rgba(246,217,138,.85)}
+.vol{--k:246,217,138;border-top:3px solid rgba(var(--k),.75)}.vol:not(.soon):hover{border-color:rgba(var(--k),.9)}.vol .num{font:800 2.6rem/1 var(--display);color:rgb(var(--k));text-shadow:0 0 24px rgba(var(--k),.35)}.vols .vol:not(.soon) .foot{color:rgb(var(--k))}
 .vol h3{margin:.2rem 0 0;font:800 1.2rem/1.2 var(--display);color:var(--gold-2)}
 .vol .game{font:500 .82rem/1.35 var(--sans);color:var(--muted)}
 .vol p{margin:.4rem 0 .6rem;font-size:1.02rem}
@@ -108,13 +108,13 @@ h1{margin:.8rem 0 1rem;font:800 clamp(2.3rem,5.4vw,4rem)/1.06 var(--display);let
 .era{font:500 .72rem/1 var(--sans);padding:.35rem .55rem;border-radius:999px;color:var(--muted);border:1px solid rgba(232,185,74,.18)}
 .era.alt,.vol.alt,.altnote,.dlg .txt p.alt{--a:168,220,255}
 .era.alt{color:rgb(var(--a));border-color:rgba(var(--a),.45);background:rgba(var(--a),.08)}
-.vol.alt{border-style:dashed;border-color:rgba(var(--a),.45)}
+.vol.alt{border-style:dashed;border-color:rgba(var(--a),.45);border-top:3px dashed rgba(var(--a),.75)}
 .vol.alt .num{color:rgb(var(--a))}
 .vol .tag{align-self:flex-start;font:600 .68rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .5rem;border-radius:999px;color:rgb(var(--a));border:1px solid rgba(var(--a),.45)}
 .dlg .txt p.alt{margin:0 0 .9rem;padding:.7rem .9rem;border-left:3px solid rgb(var(--a));border-radius:0 10px 10px 0;background:rgba(var(--a),.07)}
 .altlab{display:block;margin-bottom:.3rem;font:600 .7rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--a))}
 .altnote{margin:0 0 1rem;padding:.6rem .9rem;border:1px dashed rgba(var(--a),.5);border-radius:10px;font:500 .85rem/1.4 var(--sans);color:rgb(var(--a));background:rgba(var(--a),.06)}
-.place{--c:var(--place)}.faction{--c:var(--faction)}.people{--c:var(--people)}.figure{--c:var(--figure)}.artifact{--c:var(--artifact)}.event{--c:var(--event)}.class{--c:var(--class)}
+.place{--c:var(--place)}.faction{--c:var(--faction)}.people{--c:var(--people)}.figure{--c:var(--figure)}.artifact{--c:var(--artifact)}.event{--c:var(--event)}.class{--c:var(--class)}.dlg.place{--c:var(--place)}.dlg.faction{--c:var(--faction)}.dlg.people{--c:var(--people)}.dlg.figure{--c:var(--figure)}.dlg.artifact{--c:var(--artifact)}.dlg.event{--c:var(--event)}.dlg.class{--c:var(--class)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem}
 
 .view{display:none}.view.on{display:block}
@@ -324,25 +324,25 @@ const W='https://warcraft.wiki.gg/wiki/';
 
 /* ---------- Volumes: add new ages here ---------- */
 const VOLS=[
- {id:'first',n:'I',t:'The First War',g:'Warcraft: Orcs & Humans',y:'1994',tint:'28,58,96',col:'111,168,230',open:true,d:"The orcs cross the Dark Portal and the kingdom of Stormwind falls."},
- {id:'second',n:'II',t:'The Second War',g:'Warcraft II: Tides of Darkness',y:'1995',tint:'110,30,28',col:'214,84,66',open:true,d:"The Alliance of Lordaeron rises and drives the Horde back through the continent."},
- {id:'draenor',n:'III',t:'The Invasion of Draenor',g:'Warcraft II: Beyond the Dark Portal',y:'1996',tint:'40,88,34',col:'123,227,90',open:true,d:"Ner'zhul's new Horde, the Alliance Expedition and the shattering of Draenor."},
- {id:'third',n:'IV',t:'The Third War',g:'Warcraft III: Reign of Chaos',y:'2002',tint:'24,70,84',col:'110,214,224',open:true,d:"The Scourge consumes Lordaeron, the Legion returns, and three peoples make their stand at Mount Hyjal."},
- {id:'throne',n:'V',t:'A Crown of Ice',g:'Warcraft III: The Frozen Throne',y:'2003',tint:'40,40,96',col:'150,156,255',open:true,d:"Illidan hunts the Lich King, the dead of Lordaeron break free, and Arthas takes the throne of ice."},
- {id:'fk',n:'VI',t:'Ashes of Lordaeron',g:'Warcraft III Reforged: Forsaken Kingdom',y:'2026',tint:'52,62,28',col:'184,212,92',open:true,d:"The last day of Lordaeron's capital, and the first years of the Forsaken, told through a guardsman who died and rose again."},
- {id:'wow',n:'VII',t:'Azeroth Reborn',g:'World of Warcraft',y:'2004',tint:'70,50,20',col:'236,170,80',open:true,d:"A fragile peace, a missing king, dragons in disguise and old gods stirring beneath the sand."},
- {id:'forever',n:'∞',lab:'Forever',alt:true,ac:'168,220,255',pre:'In the Forever timeline, ',note:'the alternate timeline of World of Warcraft: Forever',t:'The Endless Year',g:'World of Warcraft: Forever · alternate timeline',y:'2026',tint:'30,70,110',col:'120,200,255',open:true,d:"A branch of history held forever in the first year: the Skyborne return from the sky, and the Forsaken find their footing."},
- {id:'outland',n:'VIII',t:'The Shattered Frontier',g:'World of Warcraft: The Burning Crusade',y:'2007',tint:'56,34,80',col:'196,140,255',open:true,d:"The Dark Portal opens again, and Azeroth's heroes march into Outland against Illidan, Kael'thas and the Legion."},
- {id:'wrath',n:'IX',t:'The Long Winter',g:'World of Warcraft: Wrath of the Lich King',y:'2008',tint:'30,44,64',col:'200,228,255',open:true,d:"Alliance and Horde sail to Northrend to end the Lich King, while dragons and an Old God stir beneath the ice."},
- {id:'cata',n:'X',t:'The World Torn Open',g:'World of Warcraft: Cataclysm',y:'2010',tint:'80,34,18',col:'255,132,60',open:true,d:"Deathwing breaks the world, the elements rise, and the Aspects make their last stand."},
- {id:'mists',n:'XI',t:'The Hidden Continent',g:'World of Warcraft: Mists of Pandaria',y:'2012',tint:'24,60,48',col:'110,220,170',open:true,d:"The mists part over Pandaria, the sha rise, and Garrosh falls in his own capital."},
- {id:'wod',n:'◐',lab:'Draenor',alt:true,ac:'255,182,130',pre:'In the Draenor timeline, ',note:'the alternate Draenor of Warlords of Draenor',t:'The Iron Tide',g:'World of Warcraft: Warlords of Draenor · alternate timeline',y:'2014',tint:'70,40,24',col:'230,150,90',open:true,d:"Garrosh flees into the past and forges an Iron Horde on a Draenor that never fell."},
- {id:'legion',n:'XII',t:'The Burning Return',g:'World of Warcraft: Legion',y:'2016',tint:'30,62,22',col:'130,235,90',open:true,d:"The Burning Legion returns in full, and Azeroth's heroes carry the war to Argus."},
- {id:'bfa',n:'XIII',t:'The Fourth War',g:'World of Warcraft: Battle for Azeroth',y:'2018',tint:'28,44,78',col:'240,190,90',open:true,d:"Teldrassil burns, the Fourth War begins, and an Old God wakes beneath the sea."},
- {id:'shadowlands',n:'XIV',t:'Beyond the Veil',g:'World of Warcraft: Shadowlands',y:'2020',tint:'30,40,54',col:'160,200,235',open:true,d:"The sky breaks open, and the heroes of Azeroth walk among the dead."},
- {id:'dragonflight',n:'XV',t:'Wings over the Isles',g:'World of Warcraft: Dragonflight',y:'2022',tint:'70,40,30',col:'255,170,110',open:true,d:"The dragons return to their ancient home, and the Primal Incarnates wake."},
- {id:'tww',n:'XVI',t:'The World Below',g:'World of Warcraft: The War Within',y:'2024',tint:'44,30,58',col:'200,160,255',open:true,d:"Dalaran falls, and the heroes of Azeroth go down into the world beneath the world."},
- {id:'midnight',n:'XVII',t:'The Sun Sets',g:'World of Warcraft: Midnight',y:'2026',tint:'40,26,60',col:'255,210,120',open:true,d:"The Void comes for the Sunwell, and every elven people marches to save it. Then an old Amani shame wakes on the Coiled Isle."},
+ {id:'first',n:'I',t:'The First War',g:'Warcraft: Orcs & Humans',y:'1994',tint:'64,44,24',col:'204,154,98',open:true,d:"The orcs cross the Dark Portal and the kingdom of Stormwind falls."},
+ {id:'second',n:'II',t:'The Second War',g:'Warcraft II: Tides of Darkness',y:'1995',tint:'20,40,82',col:'98,152,232',open:true,d:"The Alliance of Lordaeron rises and drives the Horde back through the continent."},
+ {id:'draenor',n:'III',t:'The Invasion of Draenor',g:'Warcraft II: Beyond the Dark Portal',y:'1996',tint:'52,22,66',col:'190,104,226',open:true,d:"Ner'zhul's new Horde, the Alliance Expedition and the shattering of Draenor."},
+ {id:'third',n:'IV',t:'The Third War',g:'Warcraft III: Reign of Chaos',y:'2002',tint:'92,24,16',col:'236,84,62',open:true,d:"The Scourge consumes Lordaeron, the Legion returns, and three peoples make their stand at Mount Hyjal."},
+ {id:'throne',n:'V',t:'A Crown of Ice',g:'Warcraft III: The Frozen Throne',y:'2003',tint:'32,38,92',col:'152,170,255',open:true,d:"Illidan hunts the Lich King, the dead of Lordaeron break free, and Arthas takes the throne of ice."},
+ {id:'fk',n:'VI',t:'Ashes of Lordaeron',g:'Warcraft III Reforged: Forsaken Kingdom',y:'2026',tint:'36,56,22',col:'166,208,92',open:true,d:"The last day of Lordaeron's capital, and the first years of the Forsaken, told through a guardsman who died and rose again."},
+ {id:'wow',n:'VII',t:'Azeroth Reborn',g:'World of Warcraft',y:'2004',tint:'80,52,14',col:'246,178,66',open:true,d:"A fragile peace, a missing king, dragons in disguise and old gods stirring beneath the sand."},
+ {id:'forever',n:'∞',lab:'Forever',alt:true,ac:'170,224,255',pre:'In the Forever timeline, ',note:'the alternate timeline of World of Warcraft: Forever',t:'The Endless Year',g:'World of Warcraft: Forever · alternate timeline',y:'2026',tint:'24,58,86',col:'150,214,250',open:true,d:"A branch of history held forever in the first year: the Skyborne return from the sky, and the Forsaken find their footing."},
+ {id:'outland',n:'VIII',t:'The Shattered Frontier',g:'World of Warcraft: The Burning Crusade',y:'2007',tint:'58,22,68',col:'214,124,240',open:true,d:"The Dark Portal opens again, and Azeroth's heroes march into Outland against Illidan, Kael'thas and the Legion."},
+ {id:'wrath',n:'IX',t:'The Long Winter',g:'World of Warcraft: Wrath of the Lich King',y:'2008',tint:'18,46,72',col:'140,214,248',open:true,d:"Alliance and Horde sail to Northrend to end the Lich King, while dragons and an Old God stir beneath the ice."},
+ {id:'cata',n:'X',t:'The World Torn Open',g:'World of Warcraft: Cataclysm',y:'2010',tint:'86,30,10',col:'255,126,46',open:true,d:"Deathwing breaks the world, the elements rise, and the Aspects make their last stand."},
+ {id:'mists',n:'XI',t:'The Hidden Continent',g:'World of Warcraft: Mists of Pandaria',y:'2012',tint:'18,58,44',col:'86,212,162',open:true,d:"The mists part over Pandaria, the sha rise, and Garrosh falls in his own capital."},
+ {id:'wod',n:'◐',lab:'Draenor',alt:true,ac:'240,156,104',pre:'In the Draenor timeline, ',note:'the alternate Draenor of Warlords of Draenor',t:'The Iron Tide',g:'World of Warcraft: Warlords of Draenor · alternate timeline',y:'2014',tint:'66,34,22',col:'214,124,74',open:true,d:"Garrosh flees into the past and forges an Iron Horde on a Draenor that never fell."},
+ {id:'legion',n:'XII',t:'The Burning Return',g:'World of Warcraft: Legion',y:'2016',tint:'22,60,16',col:'118,232,82',open:true,d:"The Burning Legion returns in full, and Azeroth's heroes carry the war to Argus."},
+ {id:'bfa',n:'XIII',t:'The Fourth War',g:'World of Warcraft: Battle for Azeroth',y:'2018',tint:'22,34,70',col:'218,178,90',open:true,d:"Teldrassil burns, the Fourth War begins, and an Old God wakes beneath the sea."},
+ {id:'shadowlands',n:'XIV',t:'Beyond the Veil',g:'World of Warcraft: Shadowlands',y:'2020',tint:'26,36,50',col:'156,198,222',open:true,d:"The sky breaks open, and the heroes of Azeroth walk among the dead."},
+ {id:'dragonflight',n:'XV',t:'Wings over the Isles',g:'World of Warcraft: Dragonflight',y:'2022',tint:'78,36,24',col:'250,144,100',open:true,d:"The dragons return to their ancient home, and the Primal Incarnates wake."},
+ {id:'tww',n:'XVI',t:'The World Below',g:'World of Warcraft: The War Within',y:'2024',tint:'40,28,64',col:'180,136,255',open:true,d:"Dalaran falls, and the heroes of Azeroth go down into the world beneath the world."},
+ {id:'midnight',n:'XVII',t:'The Sun Sets',g:'World of Warcraft: Midnight',y:'2026',tint:'40,24,62',col:'255,214,122',open:true,d:"The Void comes for the Sunwell, and every elven people marches to save it. Then an old Amani shame wakes on the Coiled Isle."},
  {id:'last-titan',n:'XVIII',t:'The Titan Stirs',g:'World of Warcraft: The Last Titan',y:'TBA',tint:'60,60,70',open:false}
 ];
 
@@ -4881,7 +4881,7 @@ $('regions').addEventListener('change',e=>{if(e.target.id!=='regsel')return;regi
 
 const vl=v=>v.lab||('Vol. '+v.n);const av=v=>v.alt?` style="--a:${v.ac}"`:'';const altOf=p=>VOLS.find(v=>v.alt&&p.startsWith(v.pre));
 const drawVols=()=>{$('vols').innerHTML=VOLS.map(v=>v.open
- ?`<button type="button" class="vol${v.alt?' alt':''}" style="--t:${v.tint}${v.alt?';--a:'+v.ac:''}" data-v="${v.id}" aria-pressed="${st.era===v.id}"><span class="num">${v.n}</span>${v.alt?'<span class="tag">Alternate timeline</span>':''}<h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><p>${esc(v.d)}</p><span class="foot">${E.filter(x=>x.e.includes(v.id)).length} entries →</span></button>`
+ ?`<button type="button" class="vol${v.alt?' alt':''}" style="--t:${v.tint};--k:${v.col}${v.alt?';--a:'+v.ac:''}" data-v="${v.id}" aria-pressed="${st.era===v.id}"><span class="num">${v.n}</span>${v.alt?'<span class="tag">Alternate timeline</span>':''}<h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><p>${esc(v.d)}</p><span class="foot">${E.filter(x=>x.e.includes(v.id)).length} entries →</span></button>`
  :`<div class="vol soon" style="--t:${v.tint}"><span class="num">${v.n}</span><h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><span class="foot" style="color:var(--muted)">Forthcoming</span></div>`).join('')};
 
 $('era').innerHTML=`<option value="all">All volumes</option>`+VOLS.filter(v=>v.open).map(v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`).join('');
