@@ -160,7 +160,7 @@ nav a[aria-current=page]{color:var(--gold-2)}
 .tl-legend i.t{border-top-style:dotted;border-color:#ffb682;border-top-width:3px}
 .tl-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(1.6rem,4vw,3.6rem);row-gap:1rem;padding-left:2rem}
 .tl-head{font:600 .72rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:end}
-.tl-head.alt{color:rgb(var(--a))}
+.tl-head.alt{color:rgb(var(--a))} .tl-sep{grid-column:1/-1;margin:.9rem 0 -.2rem;font:700 .74rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);display:flex;align-items:center;gap:.8rem}.tl-sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(232,185,74,.4),transparent)}
 .tl-node{align-self:start;position:relative;padding:.8rem 1rem .85rem;border-radius:12px;background:var(--bg-2);border:1px solid var(--soft);border-left:3px solid rgb(var(--t));color:var(--ink)}
 .tl-node.alt{border:1px dashed rgba(var(--a),.55);border-left:3px solid rgb(var(--a));background:linear-gradient(160deg,rgba(var(--a),.08),var(--bg-2) 60%)}
 .tl-node.soon{opacity:.5;border-left-style:dashed}
@@ -173,7 +173,7 @@ nav a[aria-current=page]{color:var(--gold-2)}
 .tl-node li a:hover,.tl-node li a:focus-visible{border-color:rgb(var(--t))}
 .tl-node .br{margin:.55rem 0 0;font:500 .78rem/1.35 var(--sans);color:rgb(var(--a))}
 @media (max-width:430px){.brand{font-size:.8rem;gap:.45rem;letter-spacing:.05em}.brand svg{width:24px;height:24px}nav ul{gap:.9rem;font-size:.82rem}}
-@media (max-width:760px){.tl-grid{grid-template-columns:minmax(0,1fr);padding-left:0}.tl-head,.tl-lines{display:none}.tl-node.alt{margin-left:1.4rem}.tl-node{grid-row:auto!important;grid-column:auto!important}}
+@media (max-width:760px){.tl-grid{grid-template-columns:minmax(0,1fr);padding-left:0}.tl-head,.tl-lines{display:none}.tl-node.alt{margin-left:1.4rem}.tl-node,.tl-sep{grid-row:auto!important;grid-column:auto!important}}
 .age h3{margin:0 0 1rem;font:800 1.15rem/1.2 var(--display);color:var(--gold-2)}
 .age h3 span{font:500 .82rem/1 var(--sans);color:var(--muted);margin-left:.5rem}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.8rem;counter-reset:s}
@@ -247,7 +247,7 @@ dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:
    AZEROTH COMPENDIUM
   </a>
   <ul>
-   <li><a href="#volumes" data-nav="home">Volumes</a></li>
+   <li><a href="#ages">Ages</a></li> <li><a href="#volumes" data-nav="home">Volumes</a></li>
    <li class="opt"><a href="#codex" data-nav="codex">Codex</a></li>
    <li class="opt"><a href="#timeline" data-nav="timeline">Timeline</a></li>
    <li><a href="#about" data-nav="about">About</a></li>
@@ -288,8 +288,11 @@ dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:
   </figure>
  </header>
 
- <div class="rule" id="volumes"><h2>The volumes</h2></div>
- <p class="intro">Each volume gathers one age of Azeroth's history. Choose a volume to read the codex through that age only. More volumes will follow.</p>
+ <div class="rule" id="ages"><h2>The ages before</h2></div>
+<p class="intro">A prologue to the games. Each age tells a stretch of the history before the Dark Portal, from the shaping of the world to the rise of the Horde. Choose an age to read the codex through it.</p>
+<div class="vols" id="agevols"></div>
+<div class="rule" id="volumes"><h2>The volumes</h2></div>
+ <p class="intro">Each volume follows one game or expansion. Choose a volume to read the codex through that game only. More volumes will follow.</p>
  <div class="vols" id="vols"></div>
 
 </div>
@@ -5333,7 +5336,7 @@ const volById=Object.fromEntries(VOLS.map(v=>[v.id,v]));
 const icon=c=>`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CATS[c].i}</svg></span>`;
 const st=Object.assign({cat:'all',era:'all',q:'',ity:'all'},window.claude?.hot?.data||{});
 
-$('stats').innerHTML=[[E.length,'entries'],[VOLS.filter(v=>v.open).length,'volumes'],[Object.keys(REG).length,'maps']].map(([n,l])=>`<span class="chip"><b>${n}</b> ${esc(l)}</span>`).join('');
+$('stats').innerHTML=[[E.length,'entries'],[VOLS.filter(v=>v.pro).length,'ages'],[VOLS.filter(v=>v.open&&!v.pro).length,'volumes'],[Object.keys(REG).length,'maps']].map(([n,l])=>`<span class="chip"><b>${n}</b> ${esc(l)}</span>`).join('');
 
 let region=(()=>{try{return localStorage.getItem('az-region')||'ek'}catch(e){return 'ek'}})();
 if(!REG[region])region='ek';
@@ -5348,11 +5351,11 @@ drawMap();
 $('regions').addEventListener('change',e=>{if(e.target.id!=='regsel')return;region=e.target.value;try{localStorage.setItem('az-region',region)}catch(_){}drawMap()});
 
 const vl=v=>v.lab||('Vol. '+v.n);const av=v=>v.alt?` style="--a:${v.ac}"`:'';const altOf=p=>VOLS.find(v=>v.alt&&p.startsWith(v.pre));
-const drawVols=()=>{$('vols').innerHTML=VOLS.map(v=>v.open
- ?`<button type="button" class="vol${v.alt?' alt':''}" style="--t:${v.tint};--k:${v.col}${v.alt?';--a:'+v.ac:v.pro?';--a:'+v.col:''}" data-v="${v.id}" aria-pressed="${st.era===v.id}"><span class="num">${v.pro?'Age '+v.n:v.n}</span>${v.alt?'<span class="tag">Alternate timeline</span>':v.pro?'<span class="tag">Prologue</span>':''}<h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><p>${esc(v.d)}</p><span class="foot">${E.filter(x=>x.e.includes(v.id)).length} entries →</span></button>`
- :`<div class="vol soon" style="--t:${v.tint}"><span class="num">${v.n}</span><h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><span class="foot" style="color:var(--muted)">Forthcoming</span></div>`).join('')};
+const volCard=v=>v.open
+ ?`<button type="button" class="vol${v.alt?' alt':''}" style="--t:${v.tint};--k:${v.col}${v.alt?';--a:'+v.ac:v.pro?';--a:'+v.col:''}" data-v="${v.id}" aria-pressed="${st.era===v.id}"><span class="num">${v.pro?'Age '+v.n:v.n}</span>${v.alt?'<span class="tag">Alternate timeline</span>':''}<h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><p>${esc(v.d)}</p><span class="foot">${E.filter(x=>x.e.includes(v.id)).length} entries →</span></button>`
+ :`<div class="vol soon" style="--t:${v.tint}"><span class="num">${v.n}</span><h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><span class="foot" style="color:var(--muted)">Forthcoming</span></div>`; const drawVols=()=>{$('agevols').innerHTML=VOLS.filter(v=>v.pro).map(volCard).join('');$('vols').innerHTML=VOLS.filter(v=>!v.pro).map(volCard).join('')};
 
-$('era').innerHTML=`<option value="all">All volumes</option>`+VOLS.filter(v=>v.open).map(v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`).join('');
+const opt=v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`;$('era').innerHTML=`<option value="all">All ages and volumes</option><optgroup label="The ages before">`+VOLS.filter(v=>v.open&&v.pro).map(opt).join('')+`</optgroup><optgroup label="The volumes">`+VOLS.filter(v=>v.open&&!v.pro).map(opt).join('')+'</optgroup>';
 
 const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML='<div class="tabrow">'+[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons, raids & delves',pool.filter(x=>x.inst).length],['pr','♟ Playable races',pool.filter(x=>x.pr).length]].map(([k,l,n])=>`${k==='inst'?'<span class="tab-sep" aria-hidden="true"></span>':''}<button type="button" data-c="${k}"${CATS[k]?` data-dot style="--dot:var(--${k})"`:''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')+'</div>'+(st.cat==='inst'?`<div class="itys" role="group" aria-label="Instance type">`+[['all','All',pool.filter(x=>x.inst).length],...['Dungeon','Raid','Delve'].map(t=>[t,`${PLAY[t]} ${t}s`,pool.filter(x=>x.inst&&x.inst.some(i=>i[1]===t)).length])].map(([t,l,n])=>`<button type="button" data-t="${t}" class="ity ${t.toLowerCase()}" aria-pressed="${st.ity===t}">${esc(l)}<span>${n}</span></button>`).join('')+'</div>':'');const row=document.querySelector('#tabs .tabrow'),on=row&&row.querySelector('[aria-pressed=true]');if(on&&row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.offsetLeft-24)};
 
@@ -5367,9 +5370,9 @@ const render=()=>{lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();draw
  const BR={forever:{at:'wow',lane:2,from:"Splits away in Year 25, after the Forsaken Kingdom, and never reaches the expansions."},
   wod:{at:'mists',lane:3,from:"Garrosh flees from his trial into the past, about 35 years before the Dark Portal opened.",to:'legion',back:"Gul'dan crosses into the main timeline, and the Burning Legion follows him."}};
  const ev=v=>CHRON[v.id]?`<details><summary>${CHRON[v.id].length} key moments</summary><ol>${CHRON[v.id].map(([w,t,d,id])=>`<li><span class="w">${esc(w)}</span><a href="#${id}">${esc(t)}</a><p>${esc(d)}</p></li>`).join('')}</ol></details>`:'';
- const row={};main.forEach((v,i)=>row[v.id]=i+2);
+ const row={},nPro=main.filter(v=>v.pro).length;main.forEach((v,i)=>row[v.id]=i+3+(v.pro?0:1));
  let h=`<div class="tl-head" style="grid-row:1;grid-column:1">Main timeline</div>`+alts.map(v=>`<div class="tl-head alt" style="grid-row:1;grid-column:${BR[v.id].lane};--a:${v.ac}">${v.n} ${esc(v.lab)} timeline</div>`).join('');
- h+=main.map(v=>`<div class="tl-node${v.open?'':' soon'}" id="tl-${v.id}" style="--t:${v.col||'170,160,140'};grid-row:${row[v.id]};grid-column:1;order:${row[v.id]*2}"><div class="n">${v.pro?esc(v.lab):'Vol. '+v.n} · ${esc(v.y)}</div><h3>${esc(v.t)}</h3><div class="g">${esc(v.open?v.g:'Forthcoming')}</div>${v.open?ev(v):''}</div>`).join('');
+ h+=`<div class="tl-sep" style="grid-row:2;order:4">The ages before</div><div class="tl-sep" style="grid-row:${nPro+3};order:${(nPro+3)*2}">The volumes · from the Dark Portal</div>`;h+=main.map(v=>`<div class="tl-node${v.open?'':' soon'}" id="tl-${v.id}" style="--t:${v.col||'170,160,140'};grid-row:${row[v.id]};grid-column:1;order:${row[v.id]*2}"><div class="n">${v.pro?esc(v.lab):'Vol. '+v.n} · ${esc(v.y)}</div><h3>${esc(v.t)}</h3><div class="g">${esc(v.open?v.g:'Forthcoming')}</div>${v.open?ev(v):''}</div>`).join('');
  h+=alts.map(v=>{const b=BR[v.id];return `<div class="tl-node alt" id="tl-${v.id}" style="--a:${v.ac};--t:${v.ac};grid-row:${row[b.at]};grid-column:${b.lane};order:${row[b.at]*2+1}"><div class="n">${v.n} ${esc(v.lab)} · alternate timeline</div><h3>${esc(v.t)}</h3><div class="g">${esc(v.g.split(' · ')[0])}</div><p class="br"><b>Branch point.</b> ${esc(b.from)}</p>${ev(v)}${b.back?`<p class="br"><b>Crossing back.</b> ${esc(b.back)}</p>`:''}</div>`}).join('');
  $('tlgrid').innerHTML=h;
  const draw=()=>{const svg=$('tlsvg');if(getComputedStyle(svg).display==='none')return;const box=$('tl').getBoundingClientRect();
@@ -5407,11 +5410,11 @@ const open=id=>{const x=byId[id];if(!x)return false;
  $('dbody').className='dlg '+x.c;
  $('dbody').innerHTML=`<div class="top">${icon(x.c)}<div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div></div><h2 id="dname">${esc(x.n)}</h2><p class="sum">${esc(x.s)}</p>${x.e.length===1&&volById[x.e[0]].alt?`<p class="altnote"${av(volById[x.e[0]])}>${volById[x.e[0]].n} This entry belongs only to ${volById[x.e[0]].note}.</p>`:''}<div class="txt">${byVol(x)}</div>${x.pr?`<h4>Play as them in World of Warcraft</h4><div class="inst"><a href="${W}${encodeURI(x.pr[3])}" target="_blank" rel="noopener"><span class="ty pr ${x.pr[0].toLowerCase()}">${x.pr[0]}</span><b>${esc(x.pr[1])} race</b><small>Playable since ${esc(x.pr[2])}</small></a></div>`:''}${x.inst?`<h4>Play it in World of Warcraft</h4><div class="inst">${x.inst.map(([n,t,v,w,d])=>`<a href="${W}${encodeURI(w)}" target="_blank" rel="noopener"><span class="ty${t==='Raid'?' raid':t==='Delve'?' delve':''}">${t}</span><b>${esc(n)}</b><small>${esc(v)} · ${esc(d)}</small></a>`).join('')}</div>`:''}<h4>Appears in</h4><div class="rel">${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${vl(volById[e])} · ${esc(volById[e].t)}</span>`).join('')}</div>${x.r.length?`<h4>Related entries</h4><div class="rel">${x.r.filter(r=>byId[r]).map(r=>`<a href="#${r}">${esc(byId[r].n)}</a>`).join('')}</div>`:''}<a class="btn wiki" href="${W}${encodeURI(x.w)}">Read more on Warcraft Wiki</a>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('dbody').scrollTop=0;return true};
-const VIEWS={'':'home',top:'home',volumes:'home',codex:'codex',timeline:'timeline',about:'about'};
+const VIEWS={'':'home',top:'home',volumes:'home',ages:'home',codex:'codex',timeline:'timeline',about:'about'};
 let cur=null;
 const show=(v,anchor)=>{cur=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(anchor==='volumes')document.getElementById('volumes').scrollIntoView();else window.scrollTo(0,0);
+ if(anchor==='volumes'||anchor==='ages')document.getElementById(anchor).scrollIntoView();else window.scrollTo(0,0);
  if(v==='timeline')requestAnimationFrame(()=>window.__drawTL&&window.__drawTL())};
 const route=()=>{const id=location.hash.slice(1);if(id in VIEWS){if(dlg.open)dlg.close();show(VIEWS[id],id);return}if(byId[id]){if(!cur)show('codex');open(id)}else{if(dlg.open)dlg.close();if(!cur)show('home')}};
 const go=id=>{if(location.hash.slice(1)===id)route();else location.hash=id};
@@ -5423,7 +5426,7 @@ addEventListener('hashchange',route);
 
 /* Controls */
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){st.ity=b.dataset.t}else{st.cat=b.dataset.c;st.ity='all'}render()});
-$('vols').addEventListener('click',e=>{const b=e.target.closest('button.vol');if(!b)return;st.era=st.era===b.dataset.v?'all':b.dataset.v;render();go('codex')});
+['agevols','vols'].forEach(k=>$(k).addEventListener('click',e=>{const b=e.target.closest('button.vol');if(!b)return;st.era=st.era===b.dataset.v?'all':b.dataset.v;render();go('codex')}));
 $('era').addEventListener('change',e=>{st.era=e.target.value;render()});
 $('q').addEventListener('input',e=>{lim=36;st.q=e.target.value;$('hq').value=st.q;drawGrid();window.claude?.hot?.snapshot?.(()=>st)});
 $('hq').addEventListener('input',e=>{lim=36;st.q=e.target.value;$('q').value=st.q;drawGrid()});
