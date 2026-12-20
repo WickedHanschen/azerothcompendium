@@ -3720,7 +3720,15 @@ E.push(
 {id:'labyrinth-of-kindojan',c:'place',n:"The Labyrinth of Kindo'jan",k:'Amani tomb',e:['midnight'],
  s:"An Amani funeral complex, reopened after centuries.",
  b:["This ancient Amani funeral complex in Eversong was sealed for centuries. Now reopened, it draws looters and the Vilebranch hunting for relics, while the spirits buried there defend it."],
- r:['forest-trolls','zulaman','eversong-woods'],w:"Labyrinth_of_Kindo'jan"}
+ r:['forest-trolls','zulaman','eversong-woods'],w:"Labyrinth_of_Kindo'jan"},
+{id:'naigtal',c:'place',n:'Naigtal',k:'World of the mana-bogs',e:['legion','midnight'],
+ s:"A world of giant mushrooms and arcane seas, once settled by the draenei.",
+ b:["Naigtal, \"endless stars on water\", is a world of giant mushrooms, mana-bogs and arcane oceans. Fleeing draenei once settled there and called it Teloru'vil, and their tomb of Vilaldoun still stands. During the war on Argus, the Legion invaded it through an Invasion Point, and the Illidari and adventurers drove the demons back.","In the War of Light and Shadow, the ren'dorei found the Devouring Host working from old Legion worlds. Riftblade Maella led the Illidari and the Lightveil through the Voidstorm to Naigtal, where Salhadaar's Hal'hadar artificers were storing energy taken from Quel'Thalas.","The Hal'hadar were harvesting draenei vigilants and the spirits of Vilaldoun to power their Nullframe warframes. The strike force freed the souls, but the architect Ahl'syraz escaped with several vigilants."],
+ r:['argus','illidari','lightforged-draenei','ethereals','salhadaar','voidstorm','val'],w:'Naigtal'},
+{id:'val',c:'place',n:'Val',k:'Frozen prison world',e:['legion','midnight'],
+ s:"A world of ice and killing storms, where the Legion kept its prisoners.",
+ b:["Val is a world of frozen valleys and hailstorms that can tear through the hulls of Legion ships. Anyone caught in its cold dies in seconds. The demons held prisoners there and sent soldiers as punishment. During the war on Argus, the Illidari sent through its Invasion Point were frozen in place until adventurers freed them.","In the War of Light and Shadow, Riftblade Maella's strike force followed the Devouring Host to Val, where Imperator Pertinax's domanaar were twisting wildlife stolen from Azeroth with Void magic.","The heroes and Baraat the Longshot killed high-ranking domanaar to break their chain of command, and destroyed their main transport portal."],
+ r:['argus','illidari','domanaar','devouring-host','voidstorm','naigtal'],w:'Val'}
 );
 
 {const X=(id,ty,n,inst,where,w,s,b,r)=>E.push({id,c:'event',n,k:ty,e:['midnight'],s,b:[b],r,w,inst:[[inst,ty,'Midnight',w,where]]});const D='Dungeon';
@@ -3820,6 +3828,7 @@ const CHRON={
 /* ---------- Which volume each paragraph belongs to ---------- */
 /* BV: entries whose opening paragraphs span several volumes, one volume id per opening paragraph */
 const BV={
+ 'naigtal':['legion','midnight','midnight'],'val':['legion','midnight','midnight'],
  'stormwind-city':['first','first'],'black-morass':['first',['first','second']],'dark-portal':['first',['second','draenor']],
  'blackrock-mountain':['first',['first','second']],'lordaeron':['second','second'],'dalaran':['second','draenor'],'kul-tiras':['second','second'],
  'draenor':['first',['first','draenor']],'old-horde':['first','second'],'alliance-of-lordaeron':['second',['second','draenor']],
