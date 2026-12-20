@@ -3741,7 +3741,11 @@ E.push(
 {id:'sporefall',c:'event',n:'Sporefall',k:'Raid',e:['midnight'],
  s:"A fungal giant grown far past its time.",
  b:["In Harandar, the fungarians of Sporefall nurtured the fungal giant Rotmire far beyond its natural growth. Its spores make the fungi around it grow into new dangers. Heroes went into Funggor Hollow to bring it down."],
- r:['harandar','haranir'],w:'Sporefall',inst:[['Sporefall','Raid','Midnight','Sporefall','Harandar']]}
+ r:['harandar','haranir'],w:'Sporefall',inst:[['Sporefall','Raid','Midnight','Sporefall','Harandar']]},
+{id:'janalai',c:'figure',n:"Jan'alai",k:'Dragonhawk loa',e:['outland','wrath','cata','midnight'],
+ s:"The fiery dragonhawk loa of the forest trolls, who traces the sun across the sky.",
+ b:["Jan'alai is the dragonhawk loa of the forest trolls: loa of life, death, renewal, fire and magic. The Shadowpine hold her above all, and her season is the Midsummer Fire Festival. As the Amani prepared to attack Quel'Thalas, Malacrass sealed her essence in one of their deadliest warriors. Zul'jin chained her spirit, and unlike the other loa, who were freed when he died, she was killed by him.","Her spirit appeared with the other Amani loa at Zim'Torga, and told Witch Doctor Khufu to save the snow leopard goddess Har'koa from the Drakkari.","When Zul'Aman was rebuilt with the Zandalari's help, Malacrass again made an avatar from her essence and Daakara chained her spirit. She was freed when Daakara fell.","Her flame had been consumed by Malacrass, and most of the Shadowpine had become wanderers. Through Zul'jarra's trial at her temple she was born anew, and she blessed Zul'jarra and sent the Shadowpine to fight beside her.","Restored, she was ready to bring a new clutch of eggs into the world, and Loa Speaker Brek revived the old rites to see her young hatch safely."],
+ r:['zulaman','forest-trolls','zuljin','malacrass','zuljarra','zulaman-raid','zulaman-cata','drakkari'],w:"Jan'alai"}
 );
 
 {const X=(id,ty,n,inst,where,w,s,b,r)=>E.push({id,c:'event',n,k:ty,e:['midnight'],s,b:[b],r,w,inst:[[inst,ty,'Midnight',w,where]]});const D='Dungeon';
@@ -3843,6 +3847,7 @@ const CHRON={
 /* ---------- Which volume each paragraph belongs to ---------- */
 /* BV: entries whose opening paragraphs span several volumes, one volume id per opening paragraph */
 const BV={
+ 'janalai':['outland','wrath','cata','midnight','midnight'],
  'naigtal':['legion','midnight','midnight'],'val':['legion','midnight','midnight'],
  'stormwind-city':['first','first'],'black-morass':['first',['first','second']],'dark-portal':['first',['second','draenor']],
  'blackrock-mountain':['first',['first','second']],'lordaeron':['second','second'],'dalaran':['second','draenor'],'kul-tiras':['second','second'],
