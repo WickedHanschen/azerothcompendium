@@ -1,5 +1,7 @@
 # The Azeroth Compendium
 
+![The Azeroth Compendium: a lore companion to the world of Warcraft](assets/banner.png)
+
 A fan-made compendium of Warcraft lore, arranged in volumes, one for each game or expansion.
 
 **Read it here:** https://wickedhanschen.github.io/azerothcompendium/
@@ -56,7 +58,7 @@ New volumes, entries and patches are added over time. Every paragraph is written
 
 ## Running it locally
 
-The whole site is one file, `index.html`, with no build step and no dependencies. Open it in a browser, or serve the folder with any static server. GitHub Pages publishes it straight from the `main` branch. `apple-touch-icon.png` is the home-screen icon for iPhone.
+The whole site is one file, `index.html`, with no build step and no dependencies. Open it in a browser, or serve the folder with any static server. GitHub Pages publishes it straight from the `main` branch. `apple-touch-icon.png` is the home-screen icon for iPhone, and `assets/banner.png` is the banner at the top of this file.
 
 ## Sources
 
