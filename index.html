@@ -200,7 +200,7 @@ dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(3px)}
 .inst a{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;align-items:center;padding:.65rem .85rem;border-radius:12px;border:1px solid rgba(232,185,74,.22);background:rgba(232,185,74,.04);text-decoration:none;color:var(--ink)}
 .inst a:hover{border-color:var(--gold)}
 .inst .ty{grid-row:span 2;font:700 .66rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.35rem .5rem;border-radius:6px;color:#1a1208;background:var(--gold)}
-.inst .ty.raid{background:#d9643f;color:#fff}
+.inst .ty.raid{background:#d9643f;color:#fff}.inst .ty.delve{background:#6fa8e6;color:#0c1420}
 .inst b{font:600 .92rem/1.2 var(--sans)}
 .inst small{font:400 .8rem/1.3 var(--sans);color:var(--muted)}
 .era.play{color:var(--gold-2);border-color:rgba(232,185,74,.45)}
@@ -296,7 +296,7 @@ dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(3px)}
    <h3>How to read it</h3>
    <ul class="howto">
     <li><b>Volumes</b>: open one to see only the entries it touches.</li>
-    <li><b>Codex</b>: every place, faction, people, figure, artifact and event, with filters, search and a view of dungeons and raids. Inside an entry the text is split by game, so you can see what happens where.</li>
+    <li><b>Codex</b>: every place, faction, people, figure, artifact and event, with filters, search and a view of dungeons, raids and delves. Inside an entry the text is split by game, so you can see what happens where.</li>
     <li><b>Timeline</b>: the volumes in order, with the key moments of each one and the points where the alternate timelines branch off.</li>
    </ul>
    <h3>Alternate timelines</h3>
@@ -3795,6 +3795,42 @@ Object.entries({
  'harandar':"Its fungarians nurtured the fungal giant Rotmire in Sporefall."
 }).forEach(([id,p])=>{const x=E.find(y=>y.id===id);if(!x||!p)return;tagP(x,p,'midnight')});
 
+/* ---------- Delves of The War Within and Midnight ---------- */
+{const V=(vol,exp)=>(id,n,where,w,s,b,r)=>E.push({id,c:'event',n,k:'Delve',e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Delve',exp,w,where]]});
+const T=V('tww','The War Within'),M=V('midnight','Midnight');
+T('earthcrawl-mines',"Earthcrawl Mines","Isle of Dorn","Earthcrawl_Mines","The miners of Freywold under nerubian attack.","The Unbound earthen of Freywold Village work the Earthcrawl Mines. Soon after the nerubians struck the Coreway, another detachment invaded the mines and carried off miners. Brann Bronzebeard and the heroes rescued them, but the attacks went on.",['isle-of-dorn','earthen','nerubians']);
+T('fungal-folly',"Fungal Folly","Isle of Dorn","Fungal_Folly","An abandoned quarry full of fungarians.","Once an earthen quarry, it was abandoned when fungarians overran it. Gnome engineers then used it to test teleportation, and in time Black Blood began to seep in amid a nerubian invasion.",['isle-of-dorn','earthen','black-blood']);
+T('kriegvals-rest',"Kriegval's Rest","Isle of Dorn","Kriegval's_Rest","An earthen tomb overrun by kobolds.","Beneath Mourning Rise, where the Unbound earthen lay their dead, Kriegval's old transport depot became his own resting place. Candlelit kobolds overran it during the war in Khaz Algar.",['isle-of-dorn','earthen']);
+T('waterworks',"The Waterworks","Ringing Deeps","Waterworks_(delve)","The power plant of the Deeps.","This earthen complex powers machines across the cavern. Heroes cleared kobolds from it to restore the Deepforge Golemworks. Later, Darkfuse and the Venture Company built a power plant in its dam for Gallywix.",['ringing-deeps','earthen','gallywix']);
+T('dread-pit',"The Dread Pit","Ringing Deeps","Dread_Pit","A cavern the goblins wanted, and the nerubians took.","A natural cavern on the edge of the Ringing Deeps, it was overrun by nerubians who killed the goblin work teams of Camp Murroch. During the Undermine revolution, goblins moved in after all.",['ringing-deeps','nerubians','goblins']);
+T('excavation-site-9',"Excavation Site 9","Ringing Deeps","Excavation_Site_9","A Black Blood dig gone wrong.","A Darkfuse pumping site for Black Blood, where the goblins dug into a titan facility and the buried forces of the Old Gods. Its workers went mad.",['ringing-deeps','black-blood','gallywix']);
+T('mycomancer-cavern',"Mycomancer Cavern","Hallowfall","Mycomancer_Cavern","Fungarian raiders on the Arathi trade roads.","The fungarian raiders of this cavern harried spice shipments bound for Lorel's Crossing, disrupting Arathi trade.",['hallowfall','hallowfall-arathi']);
+T('nightfall-sanctum',"Nightfall Sanctum","Hallowfall","Nightfall_Sanctum","The hidden base of the Order of Night.","Behind a waterfall beneath the Veneration Grounds lies a hidden airship base of the Order of Night. Some of its cultists came to worship Zekvir, and it later received weapon shipments from Undermine.",['hallowfall','zekvirs-lair','hallowfall-arathi']);
+T('sinkhole',"The Sinkhole","Hallowfall","Sinkhole","The kobyss of the Hungering Pool.","The deepest part of the Hungering Pool is home to kobyss, feared to be planning raids on Hallowfall's coastal villages. Brann and the heroes were hired to stop them.",['hallowfall']);
+T('skittering-breach',"Skittering Breach","Hallowfall","Skittering_Breach","A nerubian temple beneath the Aegis Wall.","The Arathi took this ancient nerubian temple for a shrine to dark gods, but the nerubians had stored the Old Gods' relics there to seal them away. The Sureki, loyal to the Void once more, held dark rites in it with the Order of Night.",['hallowfall','nerubians','hallowfall-arathi']);
+T('spiral-weave',"The Spiral Weave","Azj-Kahet","Spiral_Weave","The war halls of the Siegehold.","Part of the Siegehold, where Azj-Kahet ran its heavy military operations. During the Undermine revolution, after friendlier nerubians had taken it, Darkfuse shredders came to plunder it.",['azj-kahet','nerubians','severed-threads']);
+T('tak-rethan-abyss',"Tak-Rethan Abyss","Azj-Kahet","Tak-Rethan_Abyss","The kobyss of the Salien Gutters.","Its kobyss grew so bold that Widow Arak'nai ordered them purged. Later, Darkfuse ran an underwater pumping operation there for Gallywix.",['azj-kahet','severed-threads','gallywix']);
+T('underkeep',"The Underkeep","Azj-Kahet","Underkeep","The depths of the Transformatory.","The lower level of the Transformatory held hulks from failed ascensions, among them Zekvir, as well as prisoners of war and precious relics.",['azj-kahet','nerubians','zekvirs-lair']);
+T('sidestreet-sluice',"Sidestreet Sluice","Undermine","Sidestreet_Sluice","Darkfuse in Undermine's sewers.","In Undermine's sewers, Darkfuse goblins terrorised the city with theft and kidnapping, and stayed on even after Gallywix fell.",['undermine','gallywix','cartels-of-undermine']);
+T('archival-assault',"Archival Assault","K'aresh","Archival_Assault","The Shadowguard strike the Azure Vault.","Shadowguard ethereals invaded the blue dragonflight's Azure Vault through a portal from K'aresh. The dragons, helped by Brann and heroes of the K'aresh Trust, held off wave after wave.",['karesh','blue-dragonflight','ethereals']);
+T('zekvirs-lair',"Zekvir's Lair","Azj-Kahet","Zekvir's_Lair","The den of the Hand of the Harbinger.","Zekvir, Hand of the Harbinger, made his lair in an old sacrificial pit of the City of Threads. A nerubian hulk who kept his mind through a failed ascension, he was chosen by Xal'atath to erase the memories of the Worldsoul.",['azj-kahet','nerubians','xalatath','underkeep']);
+T('demolition-dome',"The Demolition Dome","Undermine","Demolition_Dome","Where Brann faces the thief of his hat.","In Undermine's great arena waited the Underpin, who had robbed Brann Bronzebeard of his hat and his curios.",['undermine','goblins']);
+T('voidrazor-sanctuary',"Voidrazor Sanctuary","Tazavesh","Voidrazor_Sanctuary","The home of Nexus-Princess Ky'veza.","In Tazavesh, the assassin Nexus-Princess Ky'veza welcomed only the boldest challengers into her home.",['karesh','ethereals']);
+M('atalaman-delve',"Atal'Aman","Zul'Aman","Atal'Aman_(delve)","The Vilebranch in the old temple city.","In Atal'Aman, the Vilebranch spiritflayer Jin'ma kept returning from death. The Vilebranch captured Akil'zon to bind her with hex totems, and seized Spiritpaw cubs for sacrifice.",['zulaman-mid','forest-trolls']);
+M('twilight-crypts',"Twilight Crypts","Zul'Aman","Twilight_Crypts","A loa in Vilebranch shackles.","Beneath the Broken Throne, the Vilebranch shackled a rampaging loa.",['zulaman-mid','forest-trolls','twilights-blade']);
+M('collegiate-calamity',"Collegiate Calamity","Eversong Woods","Collegiate_Calamity","The Twilight's Blade on campus.","At an elven college in Eversong, the Twilight's Blade hid among students and teachers, and the Archchancellor of Void Studies proved to be one of their infiltrators. Lightbloom also ran wild in its labs.",['eversong-woods','twilights-blade']);
+M('darkway',"The Darkway","Eversong Woods","Darkway","A road from Eversong to the Arcway.","Its entrance lies in Eversong, but it leads to the Arcway beneath Suramar. Nightborne in league with the Twilight's Blade helped the cult infiltrate it.",['eversong-woods','nightborne','twilights-blade']);
+M('shadow-enclave',"The Shadow Enclave","Eversong Woods","Shadow_Enclave","Antenorian's last hideout.","After fleeing Tranquillien, the traitor Lord Antenorian regrouped the Twilight's Blade here, and Valeera Sanguinar helped hunt him down.",['eversong-woods','twilights-blade']);
+M('parhelion-plaza',"Parhelion Plaza","Isle of Quel'Danas","Parhelion_Plaza_(delve)","Striking the Host through its own portals.","Grand Artificer Romuul took arcane bombs through the portals here to destroy the Devouring Host's staging grounds in the Void.",['isle-of-queldanas','devouring-host']);
+M('grudge-pit',"The Grudge Pit","Harandar","Grudge_Pit_(delve)","A fungarian fighting pit.","A fungarian fighting pit in Harandar, run by the showman Boletus.",['harandar']);
+M('gulf-of-memory',"The Gulf of Memory","Harandar","Gulf_of_Memory","The journey of the haranir.","The former rootwarden Hagar showed heroes the haranir's long journey through the depths, following Azeroth's song to Harandar past kobolds, nerubians and n'raqi.",['harandar','haranir']);
+M('shadowguard-point',"Shadowguard Point","Voidstorm","Shadowguard_Point_(delve)","The Shadowguard's Void experiments.","The Shadowguard siphoned mana here and ran volatile Void experiments under Chief-Arcanist Patram.",['voidstorm','ethereals']);
+M('sunkiller-sanctum',"Sunkiller Sanctum","Voidstorm","Sunkiller_Sanctum","A domanaar sanctum in the Voidstorm.","Null-Theorist Selune sought cores charged by the Voidspire here, to break the domanaar's control of the sanctum.",['voidstorm','domanaar','voidspire']);
+M('torments-rise',"Torment's Rise","Voidstorm","Torment's_Rise","The lair of Nullaeus.","The domanaar Nullaeus, who ambushed delvers across Azeroth, made his home at Torment's Rise.",['voidstorm','domanaar']);
+M('gnarldor-isle',"Gnarldor Isle","Coiled Isle","Gnarldor_Isle_(delve)","A delve on the Coiled Isle.","One of the delves of the Coiled Isle, opened with the Curse of Ula'tek.",['coiled-isle']);
+M('ring-of-glory',"The Ring of Glory","Coiled Isle","Ring_of_Glory_(delve)","A delve on the Coiled Isle.","One of the delves of the Coiled Isle, opened with the Curse of Ula'tek.",['coiled-isle']);
+M('venomfall-deeps',"Venomfall Deeps","Coiled Isle","Venomfall_Deeps","The lair of Azta'rec.","The serpent Azta'rec, who ambushed delvers with venom and Void toxin, made its home in the Venomfall Deeps.",['coiled-isle','ulatek']);
+}
 /* ---------- Dungeons and raids linked to events ---------- */
 {const C='Classic',B='The Burning Crusade',W='Wrath of the Lich King',K='Cataclysm',D='Dungeon',R='Raid';
 const INST={
@@ -4735,7 +4771,7 @@ const drawVols=()=>{$('vols').innerHTML=VOLS.map(v=>v.open
 
 $('era').innerHTML=`<option value="all">All volumes</option>`+VOLS.filter(v=>v.open).map(v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`).join('');
 
-const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML=[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons & raids',pool.filter(x=>x.inst).length]].map(([k,l,n])=>`<button type="button" data-c="${k}"${k==='inst'?' class="inst-tab"':''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')};
+const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML=[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons, raids & delves',pool.filter(x=>x.inst).length]].map(([k,l,n])=>`<button type="button" data-c="${k}"${k==='inst'?' class="inst-tab"':''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')};
 
 const match=x=>{const q=st.q.trim().toLowerCase();return(st.cat==='all'||x.c===st.cat||(st.cat==='inst'&&x.inst))&&(st.era==='all'||x.e.includes(st.era))&&(!q||(x.n+' '+x.k+' '+x.s+' '+x.b.join(' ')+' '+(x.inst||[]).map(i=>i[0]).join(' ')).toLowerCase().includes(q))};
 let lim=36;
@@ -4772,7 +4808,7 @@ const render=()=>{lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();draw
 }
 
 
-$('abstats').innerHTML=`<b>${VOLS.filter(v=>v.open&&!v.alt).length}</b> volumes, <b>${VOLS.filter(v=>v.alt).length}</b> alternate timelines, <b>${E.length}</b> entries, <b>${E.filter(x=>x.inst).length}</b> linked to dungeons and raids.`;
+$('abstats').innerHTML=`<b>${VOLS.filter(v=>v.open&&!v.alt).length}</b> volumes, <b>${VOLS.filter(v=>v.alt).length}</b> alternate timelines, <b>${E.length}</b> entries, <b>${E.filter(x=>x.inst).length}</b> linked to dungeons, raids and delves.`;
 $('legend').innerHTML=Object.entries(CATS).map(([k,v])=>`<li class="${k}">${icon(k)}<span><b>${esc(v.l)}</b>: ${esc(v.d)}</span></li>`).join('');
 
 /* Entry text, grouped by the game or expansion where each part happens */
@@ -4786,7 +4822,7 @@ const byVol=x=>{const gs=[];x.b.forEach((p,i)=>{const vs=[].concat(x.bv[i]||x.e[
 const dlg=$('dlg');
 const open=id=>{const x=byId[id];if(!x)return false;
  $('dbody').className='dlg '+x.c;
- $('dbody').innerHTML=`<div class="top">${icon(x.c)}<div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div></div><h2 id="dname">${esc(x.n)}</h2><p class="sum">${esc(x.s)}</p>${x.e.length===1&&volById[x.e[0]].alt?`<p class="altnote"${av(volById[x.e[0]])}>${volById[x.e[0]].n} This entry belongs only to ${volById[x.e[0]].note}.</p>`:''}<div class="txt">${byVol(x)}</div>${x.inst?`<h4>Play it in World of Warcraft</h4><div class="inst">${x.inst.map(([n,t,v,w,d])=>`<a href="${W}${encodeURI(w)}" target="_blank" rel="noopener"><span class="ty${t==='Raid'?' raid':''}">${t}</span><b>${esc(n)}</b><small>${esc(v)} · ${esc(d)}</small></a>`).join('')}</div>`:''}<h4>Appears in</h4><div class="rel">${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${vl(volById[e])} · ${esc(volById[e].t)}</span>`).join('')}</div>${x.r.length?`<h4>Related entries</h4><div class="rel">${x.r.filter(r=>byId[r]).map(r=>`<a href="#${r}">${esc(byId[r].n)}</a>`).join('')}</div>`:''}<a class="btn wiki" href="${W}${encodeURI(x.w)}">Read more on Warcraft Wiki</a>`;
+ $('dbody').innerHTML=`<div class="top">${icon(x.c)}<div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div></div><h2 id="dname">${esc(x.n)}</h2><p class="sum">${esc(x.s)}</p>${x.e.length===1&&volById[x.e[0]].alt?`<p class="altnote"${av(volById[x.e[0]])}>${volById[x.e[0]].n} This entry belongs only to ${volById[x.e[0]].note}.</p>`:''}<div class="txt">${byVol(x)}</div>${x.inst?`<h4>Play it in World of Warcraft</h4><div class="inst">${x.inst.map(([n,t,v,w,d])=>`<a href="${W}${encodeURI(w)}" target="_blank" rel="noopener"><span class="ty${t==='Raid'?' raid':t==='Delve'?' delve':''}">${t}</span><b>${esc(n)}</b><small>${esc(v)} · ${esc(d)}</small></a>`).join('')}</div>`:''}<h4>Appears in</h4><div class="rel">${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${vl(volById[e])} · ${esc(volById[e].t)}</span>`).join('')}</div>${x.r.length?`<h4>Related entries</h4><div class="rel">${x.r.filter(r=>byId[r]).map(r=>`<a href="#${r}">${esc(byId[r].n)}</a>`).join('')}</div>`:''}<a class="btn wiki" href="${W}${encodeURI(x.w)}">Read more on Warcraft Wiki</a>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('dbody').scrollTop=0;return true};
 const VIEWS={'':'home',top:'home',volumes:'home',codex:'codex',timeline:'timeline',about:'about'};
 let cur=null;
