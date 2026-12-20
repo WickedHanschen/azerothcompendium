@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f0c0a;--bg-2:#17120e;--bg-3:#1f1812;--ink:#efe6d6;--muted:#b6a891;--gold:#e8b94a;--gold-2:#f6d98a;--gold-dim:#8a6a2a;--line:rgba(232,185,74,.28);--soft:rgba(232,185,74,.16);--radius:18px;--serif:"EB Garamond",Georgia,serif;--display:"Cinzel","Trajan Pro",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
- --place:232,185,74;--faction:214,84,66;--people:111,168,230;--figure:190,150,240;--artifact:123,227,90;--event:255,154,74}
+ --place:232,185,74;--faction:214,84,66;--people:111,168,230;--figure:190,150,240;--artifact:123,227,90;--event:255,154,74;--class:86,204,180}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;overflow-x:clip;color:var(--ink);font:400 1.1rem/1.6 var(--serif);-webkit-font-smoothing:antialiased;
@@ -114,7 +114,7 @@ h1{margin:.8rem 0 1rem;font:800 clamp(2.3rem,5.4vw,4rem)/1.06 var(--display);let
 .dlg .txt p.alt{margin:0 0 .9rem;padding:.7rem .9rem;border-left:3px solid rgb(var(--a));border-radius:0 10px 10px 0;background:rgba(var(--a),.07)}
 .altlab{display:block;margin-bottom:.3rem;font:600 .7rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--a))}
 .altnote{margin:0 0 1rem;padding:.6rem .9rem;border:1px dashed rgba(var(--a),.5);border-radius:10px;font:500 .85rem/1.4 var(--sans);color:rgb(var(--a));background:rgba(var(--a),.06)}
-.place{--c:var(--place)}.faction{--c:var(--faction)}.people{--c:var(--people)}.figure{--c:var(--figure)}.artifact{--c:var(--artifact)}.event{--c:var(--event)}
+.place{--c:var(--place)}.faction{--c:var(--faction)}.people{--c:var(--people)}.figure{--c:var(--figure)}.artifact{--c:var(--artifact)}.event{--c:var(--event)}.class{--c:var(--class)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem}
 
 .view{display:none}.view.on{display:block}
@@ -350,6 +350,7 @@ const CATS={
  place:{l:'Places',s:'Place',i:'<path d="M5 21V10l3-2 3 2v-4l3-3 3 3v4l3-2v13z"/><path d="M10 21v-4h4v4"/>',d:'Cities, regions, fortresses and worlds.'},
  faction:{l:'Factions',s:'Faction',i:'<path d="M6 21V3"/><path d="M6 4h12l-3 4 3 4H6"/>',d:'Armies, orders, clans and cults.'},
  people:{l:'Peoples',s:'People',i:'<path d="M12 3c-4 0-6 3-6 7v4h12v-4c0-4-2-7-6-7z"/><path d="M6 14l-1 4h14l-1-4M12 3v11"/>',d:'The races and kinds of Azeroth and Draenor.'},
+ class:{l:'Classes',s:'Class',i:'<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M12 8v8M8.5 11.5h7"/>',d:'The callings of heroes, from warriors to evokers.'},
  figure:{l:'Figures',s:'Figure',i:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',d:'Rulers, heroes, villains and their pawns.'},
  artifact:{l:'Artifacts',s:'Artifact',i:'<path d="M12 3l7 6-7 12-7-12z"/><path d="M5 9h14M12 3v18"/>',d:'Relics and objects of power.'},
  event:{l:'Events',s:'Event',i:'<path d="M5 19L19 5M15 5h4v4M9 19H5v-4"/><path d="M5 5l5 5M19 19l-5-5"/>',d:'Wars, battles, councils and turning points.'}
@@ -536,10 +537,10 @@ const E=[
  s:"The dragons of life, forced to fight for the Horde.",
  b:["The red dragons serve Alexstrasza, the Aspect charged with protecting all life.","Bound by the Demon Soul, the queen and her children were held at Grim Batol. The orcs bred and rode them into battle."],
  r:['alexstrasza','demon-soul','dragonmaw-clan'],w:'Red_dragonflight'},
-{id:'death-knights',c:'people',n:'Death Knights',k:'Undead warlocks',e:['second','draenor'],
+{id:'death-knights',c:'class',n:'Death Knights',k:'Champions of undeath',e:['second','draenor'],
  s:"The souls of orc warlocks bound into the corpses of human knights.",
  b:["To save his life, Gul'dan promised Doomhammer new warriors to match human magi and clerics. With Cho'gall he placed the spirits of the slain Shadow Council in the bodies of fallen knights.","They used necromancy, not fel magic. The first of them was Teron Gorefiend, who later led them back to Draenor."],
- r:['teron-gorefiend','guldan','shadow-council'],w:'Death_knight'},
+ r:['teron-gorefiend','guldan','shadow-council','arthas','acherus','knights-of-the-ebon-blade'],w:'Death_knight'},
 
 /* Figures */
 {id:'medivh',c:'figure',n:'Medivh',k:'The Last Guardian',e:['first'],
@@ -2728,9 +2729,9 @@ E.push(
  s:"Draenei fused with the Light to fight the Legion.",
  b:["The Lightforged served in the Army of the Light for millennia. After Argus, they joined the Alliance."],
  r:['army-of-the-light','xera','draenei'],w:'Lightforged_draenei'},
-{id:'demon-hunters',c:'people',n:'Demon Hunters',k:"Illidan's warriors",e:['legion'],
+{id:'demon-hunters',c:'class',n:'Demon Hunters',k:"Illidan's warriors",e:['outland','legion'],
  s:"Elves who give up their sight to hunt demons with demon power.",
- b:["Illidan's demon hunters were locked up after the Black Temple. The Legion's return freed them, and they led the attack on its worlds."],
+ b:["Illidan, the first demon hunter, was blinded and marked by Sargeras ten thousand years ago. In Outland he forged new demon hunters from elves bent on vengeance against the Legion. Their training began with slaying a demon, eating its heart and drinking its blood, and few survived it.","Illidan's demon hunters were locked up after the Black Temple. The Legion's return freed them, and they led the attack on its worlds."],
  r:['illidan','illidari','vault-of-the-wardens'],w:'Demon_hunter'},
 
 /* Figures */
@@ -3795,6 +3796,71 @@ Object.entries({
  'harandar':"Its fungarians nurtured the fungal giant Rotmire in Sporefall."
 }).forEach(([id,p])=>{const x=E.find(y=>y.id===id);if(!x||!p)return;tagP(x,p,'midnight')});
 
+/* ---------- Classes ---------- */
+E.push(
+{id:'warriors',c:'class',n:'Warriors',k:'Masters of arms',e:['legion'],
+ s:"Fighters in heavy armour who turn rage into crushing blows.",
+ b:["Long ago, the vrykul Heimir of the Black Fist, king of the Tideskorn, trained the first mortal warriors of Azeroth. He left for generations at a time and came back to teach them new techniques, dreaming that one day they would equal the vrykul.",
+  "When the Legion invaded again, Odyn chose a mortal warrior as his champion, the Battlelord, and gave them command of the Valarjar."],
+ r:['odyn','vrykul','valarjar','halls-of-valor'],w:'Warrior'},
+{id:'paladins',c:'class',n:'Paladins',k:'Holy knights',e:['second','third','wow','legion','midnight'],
+ s:"Knights who fight and heal with the Holy Light.",
+ b:["Archbishop Alonsus Faol saw that the clerics of Northshire, cut down in the First War, were not made for battle. With them he trained the most virtuous knights of Lordaeron in the Light, and under Uther the Lightbringer they became the Knights of the Silver Hand.",
+  "By the Third War the order had been disbanded for refusing to kill townsfolk feared to carry the plague. Some paladins who went to Northrend grew bitter and became death knights of the Lich King.",
+  "After the war, the humans of Stormwind and the dwarves of Ironforge trained paladins of their own in the Silver Hand.",
+  "Against the Legion, the Silver Hand was formally reborn, uniting every paladin order under the Highlord.",
+  "When the Devouring Host struck Quel'Danas, the worldsoul summoned Azeroth's paladins to defend the Sunwell as part of the Vanguard of the Light."],
+ r:['uther','alonsus-faol','silver-hand','death-knights','sunwell','devouring-host'],w:'Paladin'},
+{id:'hunters',c:'class',n:'Hunters',k:'Trackers and beast masters',e:['legion'],
+ s:"Survivors of the wild who fight beside their animal companions.",
+ b:["Hunters track beasts, monsters and people across Azeroth. They study their prey, survive alone in hostile lands by their wits, and draw strength from their bond with the natural world.",
+  "Against the Legion, the hunters united as the Unseen Path under the Huntmaster, with the Trueshot Lodge as their headquarters."],
+ r:['broken-shore'],w:'Hunter'},
+{id:'rogues',c:'class',n:'Rogues',k:'Blades in the shadows',e:['wow','legion'],
+ s:"Assassins, thieves and spies who strike from the dark.",
+ b:["Rogues are assassins, bandits and spies who strike from the shadows with poison and quick blades. The secret order of the Uncrowned watched over the world long before the Legion returned.",
+  "From the Hall of Shadows beneath Dalaran, Lord Jorach Ravenholdt and the Council of Shadows led the Uncrowned against the Legion, and invited a rogue hero to take the last seat among them."],
+ r:['dalaran','defias-brotherhood'],w:'Rogue'},
+{id:'priests',c:'class',n:'Priests',k:'Servants of faith',e:['first','third','legion','midnight'],
+ s:"Healers and preachers of the Light, the moon and the Void.",
+ b:["Humans were the first on Azeroth to discover the Holy Light, and the Church of the Holy Light spread through the human kingdoms. Its Clerics of Northshire healed Stormwind's soldiers in the First War, but they were not made for battle and were nearly wiped out.",
+  "When the elves left the Alliance, some priests of Quel'Thalas stayed in Lordaeron to heal its defenders. Others in Lordaeron lost their faith after years of war and became fallen priests.",
+  "Against the Legion, the priests united as the Conclave under Archbishop Alonsus Faol, with the Netherlight Temple as their home.",
+  "Like the paladins, the priests of Azeroth were summoned by the worldsoul to defend the Sunwell against the Devouring Host."],
+ r:['alonsus-faol','paladins','naaru','sunwell','devouring-host'],w:'Priest'},
+{id:'shaman',c:'class',n:'Shaman',k:'Speakers of the elements',e:['draenor','third','outland','legion'],
+ s:"Mediators between mortals and the elements.",
+ b:["Shamanism is as old as the races that first found the elements: the orcs of Draenor, the tauren and the trolls. Kil'jaeden, wearing the faces of their ancestors, turned the orc shaman against the draenei. The spirits abandoned them, and most became warlocks.",
+  "Thrall, a shaman himself, revived the old ways as Warchief of the New Horde and outlawed the Legion's dark magic.",
+  "In Outland the elements reached out to Nobundo, a Broken draenei, who became a shaman and taught his people. Draenei shaman joined the Earthen Ring to heal the shattered world.",
+  "The Earthen Ring helped raise new lords for the Firelands and Skywall, and convinced the four Elemental Lords to stand together against the Legion."],
+ r:['thrall','earthen-ring','kiljaeden','warlocks','orcs','draenei'],w:'Shaman'},
+{id:'mages',c:'class',n:'Mages',k:'Masters of the arcane',e:['second','legion','tww'],
+ s:"Scholars who bend reality with arcane, fire and frost.",
+ b:["The high elves taught magic to a hundred humans of Arathor to defeat the Amani, and they became the first human magi. Their heirs made Dalaran their haven. After the Conjurers fell in the First War, a new order of mages trained for war in the Violet Citadel.",
+  "Against the Legion, the mages reformed the Tirisgarde in the Hall of the Guardian, with the help of Meryl Felstorm.",
+  "After the nerubians destroyed Dalaran in Khaz Algar, Khadgar vowed that the surviving mages would rebuild. The Kirin Tor turned back to research and teaching instead of meddling in the world's affairs."],
+ r:['kirin-tor','dalaran','high-elves','forest-trolls'],w:'Mage'},
+{id:'warlocks',c:'class',n:'Warlocks',k:'Wielders of fel',e:['first','legion'],
+ s:"Dark casters who command demons and fel fire.",
+ b:["Warlock magic began with the eredar. On Draenor, Kil'jaeden taught it to Gul'dan, who became the most powerful mortal warlock in history and spread fel magic among the orcs through the Shadow Council, slowly killing their world. In the First War, the warlocks were the most powerful of the orcish sects.",
+  "Against the Legion, the warlocks gathered as the Council of the Black Harvest. They claimed the Scepter of Sargeras, the Skull of the Man'ari and Ulthalesh, and conquered the Dreadscar Rift."],
+ r:['guldan','shadow-council','kiljaeden','shaman','sargeras'],w:'Warlock'},
+{id:'druids',c:'class',n:'Druids',k:'Keepers of nature',e:['third','wow','legion'],
+ s:"Shapeshifters who guard the balance of nature.",
+ b:["Cenarius taught the secrets of nature to the yaungol and to a few night elves, but Malfurion Stormrage was the first true mortal druid. After the War of the Satyr he founded the Cenarion Circle to keep druids from going too far.",
+  "After the Third War, Hamuul Runetotem learned from Malfurion and became the first tauren druid in nearly twenty generations, and the tauren were welcomed into the Cenarion Circle.",
+  "The druids gathered in the Dreamgrove in Val'sharah, linked to the Emerald Dream."],
+ r:['malfurion','cenarius','cenarion-circle','emerald-dream','night-elves','tauren'],w:'Druid'},
+{id:'monks',c:'class',n:'Monks',k:'Masters of chi',e:['mists'],
+ s:"Unarmed fighters born of the pandaren revolt.",
+ b:["Twelve thousand years ago, the mogu forbade their pandaren slaves to carry weapons. When the empire began to fray, the pandaren learned to fight with fists and feet, empowered by chi, and these unarmed rebels became the first monks."],
+ r:['mogu','pandaren','pandaria','shado-pan'],w:'Monk'},
+{id:'evokers',c:'class',n:'Evokers',k:'Elite of the dracthyr',e:['dragonflight'],
+ s:"Dracthyr who wield the magic of the dragonflights.",
+ b:["Every dracthyr is a soldier sworn to defend dragonkind, but only a few master the skills of every weyrn and can move between them at will. These elite are the evokers, who can turn their essence to preservation or devastation."],
+ r:['dracthyr'],w:'Evoker'}
+);
 /* ---------- Playable races without an entry of their own ---------- */
 E.push(
 {id:'undead',c:'people',n:'Undead',k:'The Forsaken',e:['throne','wow','cata','bfa','shadowlands','dragonflight'],
@@ -3928,6 +3994,8 @@ const CHRON={
 /* ---------- Which volume each paragraph belongs to ---------- */
 /* BV: entries whose opening paragraphs span several volumes, one volume id per opening paragraph */
 const BV={
+ 'paladins':['second','third','wow','legion','midnight'],'rogues':['wow','legion'],'priests':['first','third','legion','midnight'],'shaman':['draenor','third','outland','legion'],'mages':['second','legion','tww'],'warlocks':['first','legion'],'druids':['third','wow','legion'],
+ 'demon-hunters':['outland','legion'],'warriors':['legion','legion'],'hunters':['legion','legion'],
  'undead':['throne','wow','cata','bfa','shadowlands','dragonflight'],'trolls':['second','third','wow','cata','bfa','midnight'],'dark-iron-dwarves':['wow','bfa'],'kul-tirans':['second','bfa'],'highmountain-tauren':['legion','bfa'],
  'janalai':['outland','wrath','cata','midnight','midnight'],
  'naigtal':['legion','midnight','midnight'],'val':['legion','midnight','midnight'],
