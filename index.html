@@ -86,7 +86,7 @@ h1{margin:.8rem 0 1rem;font:800 clamp(2.3rem,5.4vw,4rem)/1.06 var(--display);let
 
 .bar{position:sticky;top:64px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.8rem 0;background:rgba(15,12,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--soft)}
 @media(max-width:900px){.bar{position:static}}
-.tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem}.tabrow{display:contents}
 .tabs button{min-height:40px;padding:.5rem .9rem;border-radius:999px;border:1px solid rgba(232,185,74,.22);background:rgba(255,255,255,.02);color:var(--muted);font:500 .88rem/1 var(--sans);cursor:pointer}
 .tabs button[aria-pressed=true]{background:linear-gradient(#f6d98a,#e0a93a);color:#2a1a05;border-color:#f2cd6a}
 .tabs button span{opacity:.7;margin-left:.3rem}.tabs button[data-dot]::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.45rem;vertical-align:.08em;background:rgb(var(--dot))}.tabs .tab-sep{width:1px;align-self:stretch;margin:.25rem .2rem;background:var(--soft)}
@@ -208,6 +208,22 @@ dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(3px)}
 .x{position:absolute;top:.8rem;right:.8rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--soft);background:rgba(0,0,0,.35);color:var(--muted);font:400 1.4rem/1 var(--sans);cursor:pointer}
 .x:hover{color:#fff;border-color:var(--gold)}
 .wiki{margin-top:1.4rem}
+/* phones: menu and codex tabs become rows you can swipe sideways, entries open as a sheet from the bottom */
+@media(max-width:720px){
+nav .wrap{flex-wrap:wrap;height:auto;row-gap:.15rem;padding-top:.7rem}
+nav ul{order:3;width:100%;gap:1.4rem;padding:.55rem 0 .75rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav ul::-webkit-scrollbar{display:none}
+nav ul li:not(.opt){display:block}nav ul li{flex:none}
+.find{flex-wrap:wrap;padding:.4rem .4rem .4rem .9rem}.find input{min-width:0}.find .btn{flex:1 1 100%}
+.tabs{flex-direction:column;flex-wrap:nowrap;width:100%;min-width:0;gap:.45rem}
+.tabrow,.itys{display:flex;flex-wrap:nowrap;gap:.4rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative;margin:0 -.75rem;padding:0 .75rem .15rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 .75rem,#000 calc(100% - 2rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 .75rem,#000 calc(100% - 2rem),transparent)}
+.tabrow::-webkit-scrollbar,.itys::-webkit-scrollbar{display:none}
+.tabs button{flex:none;white-space:nowrap}
+.itys{flex-basis:auto}
+#era{flex:1 1 100%}.q{flex:1 1 auto}
+dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0}
+.dlg{padding:1.3rem 1.1rem 1.6rem}.dlg .top{padding-right:3rem}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.vol,.card{transition:none}}
 </style>
 </head>
@@ -4999,7 +5015,7 @@ const drawVols=()=>{$('vols').innerHTML=VOLS.map(v=>v.open
 
 $('era').innerHTML=`<option value="all">All volumes</option>`+VOLS.filter(v=>v.open).map(v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`).join('');
 
-const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML=[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons, raids & delves',pool.filter(x=>x.inst).length],['pr','♟ Playable races',pool.filter(x=>x.pr).length]].map(([k,l,n])=>`${k==='inst'?'<span class="tab-sep" aria-hidden="true"></span>':''}<button type="button" data-c="${k}"${CATS[k]?` data-dot style="--dot:var(--${k})"`:''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')+(st.cat==='inst'?`<div class="itys" role="group" aria-label="Instance type">`+[['all','All',pool.filter(x=>x.inst).length],...['Dungeon','Raid','Delve'].map(t=>[t,`${PLAY[t]} ${t}s`,pool.filter(x=>x.inst&&x.inst.some(i=>i[1]===t)).length])].map(([t,l,n])=>`<button type="button" data-t="${t}" class="ity ${t.toLowerCase()}" aria-pressed="${st.ity===t}">${esc(l)}<span>${n}</span></button>`).join('')+'</div>':'')};
+const drawTabs=()=>{const pool=E.filter(x=>st.era==='all'||x.e.includes(st.era));$('tabs').innerHTML='<div class="tabrow">'+[['all','All',pool.length],...Object.entries(CATS).map(([k,v])=>[k,v.l,pool.filter(x=>x.c===k).length]),['inst','⚔ Dungeons, raids & delves',pool.filter(x=>x.inst).length],['pr','♟ Playable races',pool.filter(x=>x.pr).length]].map(([k,l,n])=>`${k==='inst'?'<span class="tab-sep" aria-hidden="true"></span>':''}<button type="button" data-c="${k}"${CATS[k]?` data-dot style="--dot:var(--${k})"`:''} aria-pressed="${st.cat===k}">${esc(l)}<span>${n}</span></button>`).join('')+'</div>'+(st.cat==='inst'?`<div class="itys" role="group" aria-label="Instance type">`+[['all','All',pool.filter(x=>x.inst).length],...['Dungeon','Raid','Delve'].map(t=>[t,`${PLAY[t]} ${t}s`,pool.filter(x=>x.inst&&x.inst.some(i=>i[1]===t)).length])].map(([t,l,n])=>`<button type="button" data-t="${t}" class="ity ${t.toLowerCase()}" aria-pressed="${st.ity===t}">${esc(l)}<span>${n}</span></button>`).join('')+'</div>':'');const row=document.querySelector('#tabs .tabrow'),on=row&&row.querySelector('[aria-pressed=true]');if(on&&row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,on.offsetLeft-row.offsetLeft-24)};
 
 const match=x=>{const q=st.q.trim().toLowerCase();return(st.cat==='all'||x.c===st.cat||(st.cat==='pr'&&x.pr)||(st.cat==='inst'&&x.inst&&(st.ity==='all'||x.inst.some(i=>i[1]===st.ity))))&&(st.era==='all'||x.e.includes(st.era))&&(!q||(x.n+' '+x.k+' '+x.s+' '+x.b.join(' ')+' '+(x.inst||[]).map(i=>i[0]).join(' ')).toLowerCase().includes(q))};
 let lim=36;
