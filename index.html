@@ -4021,8 +4021,14 @@ E.push({id:'blades-edge-mountains',c:'place',n:"Blade's Edge Mountains",k:'Land 
  r:['ogres','gorgrond','frostfire-ridge','arakkoa','nagrand'],w:"Blade's_Edge_Mountains"});
 const A=(id,vol,exp,n,w,where,s,b,r)=>E.push({id,c:'place',n,k:'Arena',e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Arena',exp,w,where]]});
 const B=(id,n,exp,w,where)=>{const x=E.find(y=>y.id===id);if(x)(x.inst=x.inst||[]).push([n,'Battleground',exp,w,where])};
-B('ashran','Ashran','Warlords of Draenor','Ashran','Alternate Draenor · epic battleground since Battle for Azeroth');
-B('tol-barad','Tol Barad','Cataclysm','Tol_Barad',"PvP zone · Baradin's Wardens against Hellscream's Reach");
+G('battle-for-tol-barad','cata','Cataclysm',"The Battle for Tol Barad","Tol Barad","Tol Barad · PvP zone","Tol_Barad",
+ "Baradin's Wardens and Hellscream's Reach fighting for the island-prison.",
+ ["After the Cataclysm, Tol Barad became a battlefield between the Horde and the Alliance once more. Garrosh Hellscream sent the elite Hellscream's Reach to take the island, and Baradin's Wardens, the army that had long guarded the prison, defended it. Meanwhile something sinister was spreading through Baradin Hold: guards killed each other or freed their prisoners, and the dead rose from their graves.","Like Wintergrasp, Tol Barad is a zone made for PvP. The attackers must hold the Ironclad Garrison, the Slagworks and Warden's Vigil at once, and can win more time by destroying towers with siege engines. The winners control the island's daily quests and the way into Baradin Hold."],
+ ['tol-barad','garrosh-hellscream'])
+G('battle-for-ashran','wod','Warlords of Draenor',"The Battle for Ashran","Ashran","Alternate Draenor · epic battleground since Battle for Azeroth","Ashran",
+ "The Alliance and the Horde at war over the artifacts of an ogre island.",
+ ["Off the coast of Tanaan Jungle lies Ashran, once part of the Gorian Empire, its ruins held by the fire-wielding Ashmaul ogres and the necromancers of the Gor'vosh. Ancient artifacts of great power lie scattered across the island. Harrison Jones leads the Alliance's search for one large artifact said to rival titan technology, while Belloc Brightblade leads the Horde's. Fearing what the Alliance would do with it, the Horde broke the truce and attacked.","Ashran began as a zone of open warfare between the Alliance capital of Stormshield and the Horde's Warspear. It was retired as a PvP zone with Battle for Azeroth and returned in patch 8.2.0 as a simpler epic battleground of forty against forty."],
+ ['ashran','gorian-empire','ogres','iron-horde'])
 B('battle-for-alterac-valley',"Korrak's Revenge",'Battle for Azeroth',"Korrak's_Revenge",'The classic valley · anniversary event');
 A('ring-of-trials','outland','The Burning Crusade',"The Ring of Trials",'Ring_of_Trials','Nagrand',
  "An ancient orc proving ground in Nagrand.",
