@@ -4019,28 +4019,79 @@ E.push({id:'blades-edge-mountains',c:'place',n:"Blade's Edge Mountains",k:'Land 
  s:"The jagged highlands of Outland, ruled by gronn and ogres.",
  b:["When Draenor shattered, Frostfire Ridge and Gorgrond were fused into one land of barren plateaus and knife-sharp spikes. It is the homeland of the ogres, still ruled with an iron fist by the gronn, and arakkoa of the old Apexis civilization still live there. North of Thunderlord Stronghold the ogres keep an arena, the Circle of Blood."],
  r:['ogres','gorgrond','frostfire-ridge','arakkoa','nagrand'],w:"Blade's_Edge_Mountains"});
-const A=(id,n,exp,w,where)=>{const x=E.find(y=>y.id===id);if(x)(x.inst=x.inst||[]).push([n,'Arena',exp,w,where])};
+const A=(id,vol,exp,n,w,where,s,b,r)=>E.push({id,c:'place',n,k:'Arena',e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Arena',exp,w,where]]});
 const B=(id,n,exp,w,where)=>{const x=E.find(y=>y.id===id);if(x)(x.inst=x.inst||[]).push([n,'Battleground',exp,w,where])};
 B('ashran','Ashran','Warlords of Draenor','Ashran','Alternate Draenor · epic battleground since Battle for Azeroth');
 B('tol-barad','Tol Barad','Cataclysm','Tol_Barad',"PvP zone · Baradin's Wardens against Hellscream's Reach");
 B('battle-for-alterac-valley',"Korrak's Revenge",'Battle for Azeroth',"Korrak's_Revenge",'The classic valley · anniversary event');
-A('nagrand','Ring of Trials','The Burning Crusade','Ring_of_Trials','An old orc proving ground in Nagrand');
-A('blades-edge-mountains','Circle of Blood','The Burning Crusade','Circle_of_Blood_Arena',"The ogres' arena");
-A('undercity','Ruins of Lordaeron','The Burning Crusade','Ruins_of_Lordaeron_(arena)',"Lordaeron's ruined capital");
-A('dalaran','Dalaran Arena','Wrath of the Lich King','Dalaran_Arena','The sewers under Dalaran');
-A('orgrimmar','Ring of Valor','Wrath of the Lich King','Ring_of_Valor','Valley of Honor · no longer an arena');
-A('uldum',"Tol'viron Arena",'Mists of Pandaria',"Tol'viron_Arena",'The Ruins of Ammon');
-A('kun-lai-summit',"Tiger's Peak",'Mists of Pandaria',"Tiger's_Peak",'The Shado-Pan training grounds');
-A('valsharah',"Ashamane's Fall",'Legion',"Ashamane's_Fall",'The shrine where the Wild God died');
-A('valsharah','Black Rook Hold Arena','Legion','Black_Rook_Hold_Arena','Before Black Rook Hold');
-A('boralus','Hook Point','Battle for Azeroth','Hook_Point_(arena)','The Ashvane Company Yards');
-A('zuldazar','The Mugambala','Battle for Azeroth','Mugambala','Training ground of the Rastari');
-A('mechagon-island','The Robodrome','Battle for Azeroth','Robodrome','At the gates of Mechagon City');
-A('bastion','Empyrean Domain','Shadowlands','Empyrean_Domain','Sparring grounds of the kyrian');
-A('maldraxxus','Maldraxxus Coliseum','Shadowlands','Maldraxxus_Coliseum','In the Theater of Pain');
-A('zereth-mortis','Enigma Crucible','Shadowlands','Enigma_Crucible','A shifting arena of the Progenitors');
-A('ohnahran-plains','Nokhudon Proving Grounds','Dragonflight','Nokhudon_Proving_Grounds',"Ohn'ahran Plains");
-A('undermine','Cage of Carnage','The War Within','Cage_of_Carnage','The Demolition Dome');
+A('ring-of-trials','outland','The Burning Crusade',"The Ring of Trials",'Ring_of_Trials','Nagrand',
+ "An ancient orc proving ground in Nagrand.",
+ "Southeast of Garadar lies the Ring of Trials, also called the Nagrand Arena. It was an ancient orcish proving ground, though it was built in the style of the ogre empire before Draenor was destroyed. Besides its instanced version, it can also be entered in the open world.",
+ ['nagrand','ogres','gorian-empire'])
+A('circle-of-blood-arena','outland','The Burning Crusade',"The Circle of Blood",'Circle_of_Blood_Arena',"Blade's Edge Mountains",
+ "The ogres' arena in the Blade's Edge Mountains.",
+ "North of Thunderlord Stronghold, the ogres of the Blade's Edge Mountains keep an arena in their own style, with a bridge spanning a pit at its centre. Like the Ring of Trials, it can also be entered in the open world.",
+ ['blades-edge-mountains','ogres'])
+A('ruins-of-lordaeron-arena','outland','The Burning Crusade',"The Ruins of Lordaeron",'Ruins_of_Lordaeron_(arena)','Above the Undercity',
+ "An arena in the ruined capital of Lordaeron.",
+ "The capital of Lordaeron was destroyed by the Scourge after Arthas betrayed his people, and its ruins stand above the Undercity. The arena recreates them with a staging area at each end and a tomb in the middle to fight around. It was the first arena added to the game in a patch.",
+ ['undercity','lordaeron','forsaken','fall-of-lordaeron'])
+A('dalaran-arena','wrath','Wrath of the Lich King',"The Dalaran Arena",'Dalaran_Arena','The Underbelly of Dalaran',
+ "An arena in the sewers beneath the floating city.",
+ "Deep in the Underbelly of Dalaran, the sewers under the city of the Kirin Tor, lies an arena where jets of water flush both teams out of their pipes at the start of a fight. An unused version of it can be seen beneath the Circle of Wills.",
+ ['dalaran','kirin-tor'])
+A('ring-of-valor','wrath','Wrath of the Lich King',"The Ring of Valor",'Ring_of_Valor','Valley of Honor, Orgrimmar',
+ "The coliseum of Orgrimmar, once an arena with moving pillars.",
+ "In the Valley of Honor stands the Ring of Valor, Orgrimmar's coliseum. As an arena its pillars rose and sank during the fight, but bugs led Blizzard to remove it. Its interior is now Brawl'gar Arena, home of the Horde's Brawler's Guild.",
+ ['orgrimmar'])
+A('tolviron-arena','mists','Mists of Pandaria',"The Tol'viron Arena","Tol'viron_Arena",'Uldum',
+ "An arena in the Ruins of Ammon in Uldum.",
+ "The Tol'viron Arena is a heavily changed version of the Ruins of Ammon, in the desert of Uldum. It was the first new arena since Dalaran, built on the simple layout of the Ring of Trials.",
+ ['uldum','tolvir'])
+A('tigers-peak','mists','Mists of Pandaria',"Tiger's Peak","Tiger's_Peak",'Kun-Lai Summit',
+ "The training grounds of the Shado-Pan, high in Kun-Lai.",
+ "Atop Kun-Lai Summit, in the Shado-Pan Monastery, gladiators test themselves in the training grounds of the Shado-Pan, among great tiger statues and fenced platforms.",
+ ['kun-lai-summit','shado-pan'])
+A('ashamanes-fall','legion','Legion',"Ashamane's Fall","Ashamane's_Fall","Val'sharah",
+ "The shrine where the Wild God Ashamane died in the War of the Ancients.",
+ "In the War of the Ancients the Wild God Ashamane fought the demon Ronokon and killed him, but the fel energy that burst from his body killed her too and scarred the land. A shrine was built where she fell, her fangs were laid there, and the druids called the Ashen keep watch over it. It is also an arena.",
+ ['valsharah','war-of-the-ancients','druids'])
+A('black-rook-hold-arena','legion','Legion',"Black Rook Hold Arena",'Black_Rook_Hold_Arena',"Raven's Glory, Val'sharah",
+ "An arena before the haunted walls of Black Rook Hold.",
+ "Outside Black Rook Hold in Val'sharah, in the area called Raven's Glory, fights are watched by ghostly spectators, risen archers and sabers of the dead.",
+ ['valsharah'])
+A('hook-point-arena','bfa','Battle for Azeroth',"Hook Point",'Hook_Point_(arena)','Ashvane Company Yards, Boralus',
+ "An arena in the workshops of House Ashvane in Boralus.",
+ "Hook Point lies in the Ashvane Company Yards, the workshops of House Ashvane and its trading company in Boralus, where the Alliance's Dueler's Guild has its headquarters.",
+ ['boralus','kul-tiras'])
+A('mugambala','bfa','Battle for Azeroth',"The Mugambala",'Mugambala','Zuldazar',
+ "The arena where the Rastari train at the foot of Mount Mugamba.",
+ "Je'stry the Untamed set up the Mugambala at the foot of sacred Mount Mugamba to train the Rastari. Seeing how useful they proved, the Horde sent soldiers under High Warlord Volrath to train alongside their Zandalari allies. It is also the home of the Horde's Dueler's Guild.",
+ ['zuldazar','zandalari'])
+A('robodrome','bfa','Battle for Azeroth',"The Robodrome",'Robodrome','Mechagon',
+ "An arena at the gates of Mechagon City.",
+ "The Robodrome stands at the entrance to Mechagon City, just past the Junkwatt Depot. Adventurers fought their way through it into the lost city during Operation: Mechagon.",
+ ['mechagon-island'])
+A('empyrean-domain','shadowlands','Shadowlands',"The Empyrean Domain",'Empyrean_Domain','Bastion',
+ "The sparring grounds of the kyrian in Bastion.",
+ "In Bastion, the Empyrean Domain is where kyrian Aspirants and Ascended spar.",
+ ['bastion','kyrian'])
+A('maldraxxus-coliseum','shadowlands','Shadowlands',"The Maldraxxus Coliseum",'Maldraxxus_Coliseum','Maldraxxus',
+ "An arena in the Theater of Pain.",
+ "The Maldraxxus Coliseum lies within the Theater of Pain, the great arena of the realm of war.",
+ ['maldraxxus','necrolords'])
+A('enigma-crucible','shadowlands','Shadowlands',"The Enigma Crucible",'Enigma_Crucible','Zereth Mortis',
+ "An ever-changing arena built by the Progenitors.",
+ "On the north side of Zereth Mortis, near the gateway to the Sepulcher of the First Ones, the Progenitors made the Enigma Crucible as a battlefield that is always changing. The broker Zo'sorg hosts the fights, on which his cartel places bets.",
+ ['zereth-mortis','first-ones','sepulcher-of-the-first-ones'])
+A('nokhudon-proving-grounds','dragonflight','Dragonflight',"The Nokhudon Proving Grounds",'Nokhudon_Proving_Grounds',"Ohn'ahran Plains",
+ "A centaur arena in the Ohn'ahran Plains.",
+ "The Nokhudon Proving Grounds are a version of the arena in Nokhud Hold. Its host, Malicia, says the fights are for her entertainment, then corrects herself: they are for proving yourself.",
+ ['ohnahran-plains','centaur-clans'])
+A('cage-of-carnage','tww','The War Within',"The Cage of Carnage",'Cage_of_Carnage','Undermine',
+ "An arena in the Demolition Dome of Undermine.",
+ "The Cage of Carnage is fought in the Demolition Dome, the arena of the goblin city of Undermine.",
+ ['undermine','cartels-of-undermine'])
 }
 /* ---------- Delves of The War Within and Midnight ---------- */
 {const V=(vol,exp)=>(id,n,where,w,s,b,r)=>E.push({id,c:'event',n,k:'Delve',e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Delve',exp,w,where]]});
