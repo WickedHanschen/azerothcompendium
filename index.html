@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0f0c0a;--bg-2:#17120e;--bg-3:#1f1812;--ink:#efe6d6;--muted:#b6a891;--gold:#e8b94a;--gold-2:#f6d98a;--gold-dim:#8a6a2a;--line:rgba(232,185,74,.28);--soft:rgba(232,185,74,.16);--radius:18px;--serif:"EB Garamond",Georgia,serif;--display:"Cinzel","Trajan Pro",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
- --place:120,212,96;--faction:220,78,64;--people:92,158,242;--figure:186,122,250;--artifact:230,204,128;--event:255,146,46;--class:72,210,192;--profession:214,150,96}
+ --place:120,212,96;--faction:220,78,64;--people:92,158,242;--figure:186,122,250;--artifact:230,204,128;--event:255,146,46;--class:72,210,192;--profession:214,150,96;--arena:226,102,143;--delve:178,192,222}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;overflow-x:clip;color:var(--ink);font:400 1.1rem/1.6 var(--serif);-webkit-font-smoothing:antialiased;
@@ -102,7 +102,7 @@ h1{margin:.8rem 0 1rem;font:800 clamp(2.3rem,5.4vw,4rem)/1.06 var(--display);let
 .tabs button[aria-pressed=true]{background:linear-gradient(#f6d98a,#e0a93a);color:#2a1a05;border-color:#f2cd6a}
 .tabs button span{opacity:.7;margin-left:.3rem}.tabs button[data-dot]::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.45rem;vertical-align:.08em;background:rgb(var(--dot))}.tabs .tab-sep{width:1px;align-self:stretch;margin:.25rem .2rem;background:var(--soft)}
 
-.itys{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.4rem;padding:.2rem 0 0 .2rem}.tabs .itys button{min-height:34px;padding:.4rem .8rem;font-size:.82rem}.tabs .ity.raid{color:#f08a63;border-color:rgba(217,100,63,.5)}.tabs .ity.delve{color:#8fbcf0;border-color:rgba(111,168,230,.5)}.tabs .ity.dungeon{color:var(--gold-2);border-color:rgba(232,185,74,.45)}.tabs .ity.raid[aria-pressed=true]{background:#d9643f;color:#fff;border-color:#d9643f}.tabs .ity.delve[aria-pressed=true]{background:#6fa8e6;color:#0c1420;border-color:#6fa8e6}.tabs .ity.battleground{color:#c3a6f5;border-color:rgba(160,120,232,.5)}.tabs .ity.battleground[aria-pressed=true]{background:#9a74e0;color:#fff;border-color:#9a74e0}.tabs .ity.arena{color:#f2a0bf;border-color:rgba(226,112,156,.5)}.tabs .ity.arena[aria-pressed=true]{background:#d9668f;color:#fff;border-color:#d9668f}.tabs .ity.dungeon[aria-pressed=true]{color:#2a1a05}
+.itys{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.4rem;padding:.2rem 0 0 .2rem}.tabs .itys button{min-height:34px;padding:.4rem .8rem;font-size:.82rem}.tabs .ity.raid{color:#f08a63;border-color:rgba(217,100,63,.5)}.tabs .ity.delve{color:#c9d4ee;border-color:rgba(178,192,222,.5)}.tabs .ity.dungeon{color:var(--gold-2);border-color:rgba(232,185,74,.45)}.tabs .ity.raid[aria-pressed=true]{background:#d9643f;color:#fff;border-color:#d9643f}.tabs .ity.delve[aria-pressed=true]{background:#b2c0de;color:#0c1420;border-color:#b2c0de}.tabs .ity.battleground{color:#c3a6f5;border-color:rgba(160,120,232,.5)}.tabs .ity.battleground[aria-pressed=true]{background:#9a74e0;color:#fff;border-color:#9a74e0}.tabs .ity.arena{color:#f2a0bf;border-color:rgba(226,112,156,.5)}.tabs .ity.arena[aria-pressed=true]{background:#d9668f;color:#fff;border-color:#d9668f}.tabs .ity.dungeon[aria-pressed=true]{color:#2a1a05}
 .bar select,.bar .q{min-height:40px;border-radius:10px;border:1px solid rgba(232,185,74,.25);background:var(--bg-3);color:var(--ink);font:400 16px/1 var(--sans);padding:0 .7rem}
 .bar .q{flex:1 1 200px}
 .count{font:500 .85rem/1 var(--sans);color:var(--muted);margin-left:auto}
@@ -125,7 +125,7 @@ h1{margin:.8rem 0 1rem;font:800 clamp(2.3rem,5.4vw,4rem)/1.06 var(--display);let
 .dlg .txt p.alt{margin:0 0 .9rem;padding:.7rem .9rem;border-left:3px solid rgb(var(--a));border-radius:0 10px 10px 0;background:rgba(var(--a),.07)}
 .altlab{display:block;margin-bottom:.3rem;font:600 .7rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--a))}
 .altnote{margin:0 0 1rem;padding:.6rem .9rem;border:1px dashed rgba(var(--a),.5);border-radius:10px;font:500 .85rem/1.4 var(--sans);color:rgb(var(--a));background:rgba(var(--a),.06)}
-.place{--c:var(--place)}.faction{--c:var(--faction)}.people{--c:var(--people)}.figure{--c:var(--figure)}.artifact{--c:var(--artifact)}.event{--c:var(--event)}.class{--c:var(--class)}.dlg.place{--c:var(--place)}.dlg.faction{--c:var(--faction)}.dlg.people{--c:var(--people)}.dlg.figure{--c:var(--figure)}.dlg.artifact{--c:var(--artifact)}.dlg.event{--c:var(--event)}.dlg.class{--c:var(--class)}.profession{--c:var(--profession)}.dlg.profession{--c:var(--profession)}
+.place{--c:var(--place)}.faction{--c:var(--faction)}.people{--c:var(--people)}.figure{--c:var(--figure)}.artifact{--c:var(--artifact)}.event{--c:var(--event)}.class{--c:var(--class)}.dlg.place{--c:var(--place)}.dlg.faction{--c:var(--faction)}.dlg.people{--c:var(--people)}.dlg.figure{--c:var(--figure)}.dlg.artifact{--c:var(--artifact)}.dlg.event{--c:var(--event)}.dlg.class{--c:var(--class)}.profession{--c:var(--profession)}.dlg.profession{--c:var(--profession)}.arena{--c:var(--arena)}.dlg.arena{--c:var(--arena)}.delve{--c:var(--delve)}.dlg.delve{--c:var(--delve)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem}
 
 .view{display:none}.view.on{display:block}
@@ -211,10 +211,10 @@ dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(3px)}
 .inst a{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;align-items:center;padding:.65rem .85rem;border-radius:12px;border:1px solid rgba(232,185,74,.22);background:rgba(232,185,74,.04);text-decoration:none;color:var(--ink)}
 .inst a:hover{border-color:var(--gold)}
 .inst .ty{grid-row:span 2;font:700 .66rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.35rem .5rem;border-radius:6px;color:#1a1208;background:var(--gold)}
-.inst .ty.raid{background:#d9643f;color:#fff}.inst .ty.delve{background:#6fa8e6;color:#0c1420}.inst .ty.battleground{background:#9a74e0;color:#fff}.inst .ty.arena{background:#d9668f;color:#fff}.inst .ty.pr.alliance{background:#3f6fd9;color:#fff}.inst .ty.pr.horde{background:#b8322a;color:#fff}.era.race{color:var(--ink);border-color:rgba(232,185,74,.45)}
+.inst .ty.raid{background:#d9643f;color:#fff}.inst .ty.delve{background:#b2c0de;color:#0c1420}.inst .ty.battleground{background:#9a74e0;color:#fff}.inst .ty.arena{background:#d9668f;color:#fff}.inst .ty.pr.alliance{background:#3f6fd9;color:#fff}.inst .ty.pr.horde{background:#b8322a;color:#fff}.era.race{color:var(--ink);border-color:rgba(232,185,74,.45)}
 .inst b{font:600 .92rem/1.2 var(--sans)}
 .inst small{font:400 .8rem/1.3 var(--sans);color:var(--muted)}
-.era.play{color:var(--gold-2);border-color:rgba(232,185,74,.45)}.era.play.raid{color:#f08a63;border-color:rgba(217,100,63,.6);background:rgba(217,100,63,.1)}.era.play.delve{color:#8fbcf0;border-color:rgba(111,168,230,.55);background:rgba(111,168,230,.08)}.era.play.battleground{color:#c3a6f5;border-color:rgba(160,120,232,.55);background:rgba(160,120,232,.1)}.era.play.arena{color:#f2a0bf;border-color:rgba(226,112,156,.55);background:rgba(226,112,156,.1)}
+.era.play{color:var(--gold-2);border-color:rgba(232,185,74,.45)}.era.play.raid{color:#f08a63;border-color:rgba(217,100,63,.6);background:rgba(217,100,63,.1)}.era.play.delve{color:#c9d4ee;border-color:rgba(178,192,222,.55);background:rgba(178,192,222,.08)}.era.play.battleground{color:#c3a6f5;border-color:rgba(160,120,232,.55);background:rgba(160,120,232,.1)}.era.play.arena{color:#f2a0bf;border-color:rgba(226,112,156,.55);background:rgba(226,112,156,.1)}
 .rel a:hover{border-color:var(--gold);color:var(--gold-2)}
 .x{position:absolute;top:.8rem;right:.8rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--soft);background:rgba(0,0,0,.35);color:var(--muted);font:400 1.4rem/1 var(--sans);cursor:pointer}
 .x:hover{color:#fff;border-color:var(--gold)}
@@ -346,7 +346,7 @@ dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:
 </main>
 
 <footer>
- <div class="wrap">The Azeroth Compendium is a fan project, not affiliated with Blizzard Entertainment. Warcraft and World of Warcraft are trademarks of Blizzard Entertainment.<br>Content summarised from <a href="https://warcraft.wiki.gg/">warcraft.wiki.gg</a>, available under CC BY-SA.</div>
+ <div class="wrap">The Azeroth Compendium is a fan project, not affiliated with Blizzard Entertainment. Warcraft and World of Warcraft are trademarks of Blizzard Entertainment.<br>Content summarised from <a href="https://warcraft.wiki.gg/" target="_blank" rel="noopener">warcraft.wiki.gg</a>, available under CC BY-SA.</div>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dname"><button class="x" id="close" type="button" aria-label="Close">×</button><div class="dlg" id="dbody"></div></dialog>
@@ -392,7 +392,9 @@ const CATS={
  profession:{l:'Professions',s:'Profession',i:'<path d="M4 20l9-9"/><path d="M12 4l5 5-3 3-5-5z"/><path d="M14 14l6 6"/>',d:'The trades of Azeroth, from mining to archaeology.'},
  figure:{l:'Figures',s:'Figure',i:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',d:'Rulers, heroes, villains and their pawns.'},
  artifact:{l:'Artifacts',s:'Artifact',i:'<path d="M12 3l7 6-7 12-7-12z"/><path d="M5 9h14M12 3v18"/>',d:'Relics and objects of power.'},
- event:{l:'Events',s:'Event',i:'<path d="M5 19L19 5M15 5h4v4M9 19H5v-4"/><path d="M5 5l5 5M19 19l-5-5"/>',d:'Wars, battles, councils and turning points.'}
+ event:{l:'Events',s:'Event',i:'<path d="M5 19L19 5M15 5h4v4M9 19H5v-4"/><path d="M5 5l5 5M19 19l-5-5"/>',d:'Wars, battles, councils and turning points.'},
+ arena:{l:'Arenas',s:'Arena',i:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 15.5l7-7M15.5 15.5l-7-7M7 14l3 3M17 14l-3 3"/>',d:'Rings where champions fight each other.'},
+ delve:{l:'Delves',s:'Delve',i:'<path d="M3 21h18"/><path d="M5 21v-6a7 7 0 0 1 14 0v6"/><path d="M10 21v-4h4v4"/><path d="M12 4v3M8 5.5l1 2M16 5.5l-1 2"/>',d:'Small adventures underground, alone or in a few.'}
 };
 
 /* ---------- Entries: id, cat, name, kind, eras, summary, body, related, wiki page, map pin ---------- */
@@ -4019,7 +4021,7 @@ E.push({id:'blades-edge-mountains',c:'place',n:"Blade's Edge Mountains",k:'Land 
  s:"The jagged highlands of Outland, ruled by gronn and ogres.",
  b:["When Draenor shattered, Frostfire Ridge and Gorgrond were fused into one land of barren plateaus and knife-sharp spikes. It is the homeland of the ogres, still ruled with an iron fist by the gronn, and arakkoa of the old Apexis civilization still live there. North of Thunderlord Stronghold the ogres keep an arena, the Circle of Blood."],
  r:['ogres','gorgrond','frostfire-ridge','arakkoa','nagrand'],w:"Blade's_Edge_Mountains"});
-const A=(id,vol,exp,n,w,where,s,b,r)=>E.push({id,c:'place',n,k:'Arena',e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Arena',exp,w,where]]});
+const A=(id,vol,exp,n,w,where,s,b,r)=>E.push({id,c:'arena',n,k:exp,e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Arena',exp,w,where]]});
 const B=(id,n,exp,w,where)=>{const x=E.find(y=>y.id===id);if(x)(x.inst=x.inst||[]).push([n,'Battleground',exp,w,where])};
 G('battle-for-tol-barad','cata','Cataclysm',"The Battle for Tol Barad","Tol Barad","Tol Barad · PvP zone","Tol_Barad",
  "Baradin's Wardens and Hellscream's Reach fighting for the island-prison.",
@@ -4100,7 +4102,7 @@ A('cage-of-carnage','tww','The War Within',"The Cage of Carnage",'Cage_of_Carnag
  ['undermine','cartels-of-undermine'])
 }
 /* ---------- Delves of The War Within and Midnight ---------- */
-{const V=(vol,exp)=>(id,n,where,w,s,b,r)=>E.push({id,c:'event',n,k:'Delve',e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Delve',exp,w,where]]});
+{const V=(vol,exp)=>(id,n,where,w,s,b,r)=>E.push({id,c:'delve',n,k:exp,e:[vol],s,b:[b],r,w,inst:[[n.replace(/^The /,''),'Delve',exp,w,where]]});
 const T=V('tww','The War Within'),M=V('midnight','Midnight');
 T('earthcrawl-mines',"Earthcrawl Mines","Isle of Dorn","Earthcrawl_Mines","The miners of Freywold under nerubian attack.","The Unbound earthen of Freywold Village work the Earthcrawl Mines. Soon after the nerubians struck the Coreway, another detachment invaded the mines and carried off miners. Brann Bronzebeard and the heroes rescued them, but the attacks went on.",['isle-of-dorn','earthen','nerubians']);
 T('fungal-folly',"Fungal Folly","Isle of Dorn","Fungal_Folly","An abandoned quarry full of fungarians.","Once an earthen quarry, it was abandoned when fungarians overran it. Gnome engineers then used it to test teleportation, and in time Black Blood began to seep in amid a nerubian invasion.",['isle-of-dorn','earthen','black-blood']);
@@ -5565,7 +5567,7 @@ const byVol=x=>{const gs=[];x.b.forEach((p,i)=>{const vs=[].concat(x.bv[i]||x.e[
 const dlg=$('dlg');
 const open=id=>{const x=byId[id];if(!x)return false;
  $('dbody').className='dlg '+x.c;
- $('dbody').innerHTML=`<div class="top">${icon(x.c)}<div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div></div><h2 id="dname">${esc(x.n)}</h2><p class="sum">${esc(x.s)}</p>${x.e.length===1&&volById[x.e[0]].alt?`<p class="altnote"${av(volById[x.e[0]])}>${volById[x.e[0]].n} This entry belongs only to ${volById[x.e[0]].note}.</p>`:''}<div class="txt">${byVol(x)}</div>${x.pr?`<h4>Play as them in World of Warcraft</h4><div class="inst"><a href="${W}${encodeURI(x.pr[3])}" target="_blank" rel="noopener"><span class="ty pr ${x.pr[0].toLowerCase()}">${x.pr[0]}</span><b>${esc(x.pr[1])} race</b><small>Playable since ${esc(x.pr[2])}</small></a></div>`:''}${x.inst?`<h4>Play it in World of Warcraft</h4><div class="inst">${x.inst.map(([n,t,v,w,d])=>`<a href="${W}${encodeURI(w)}" target="_blank" rel="noopener"><span class="ty${t==='Dungeon'?'':' '+t.toLowerCase()}">${t}</span><b>${esc(n)}</b><small>${esc(v)} · ${esc(d)}</small></a>`).join('')}</div>`:''}<h4>Appears in</h4><div class="rel">${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${vl(volById[e])} · ${esc(volById[e].t)}</span>`).join('')}</div>${x.r.length?`<h4>Related entries</h4><div class="rel">${x.r.filter(r=>byId[r]).map(r=>`<a href="#${r}">${esc(byId[r].n)}</a>`).join('')}</div>`:''}<a class="btn wiki" href="${W}${encodeURI(x.w)}">Read more on Warcraft Wiki</a>`;
+ $('dbody').innerHTML=`<div class="top">${icon(x.c)}<div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div></div><h2 id="dname">${esc(x.n)}</h2><p class="sum">${esc(x.s)}</p>${x.e.length===1&&volById[x.e[0]].alt?`<p class="altnote"${av(volById[x.e[0]])}>${volById[x.e[0]].n} This entry belongs only to ${volById[x.e[0]].note}.</p>`:''}<div class="txt">${byVol(x)}</div>${x.pr?`<h4>Play as them in World of Warcraft</h4><div class="inst"><a href="${W}${encodeURI(x.pr[3])}" target="_blank" rel="noopener"><span class="ty pr ${x.pr[0].toLowerCase()}">${x.pr[0]}</span><b>${esc(x.pr[1])} race</b><small>Playable since ${esc(x.pr[2])}</small></a></div>`:''}${x.inst?`<h4>Play it in World of Warcraft</h4><div class="inst">${x.inst.map(([n,t,v,w,d])=>`<a href="${W}${encodeURI(w)}" target="_blank" rel="noopener"><span class="ty${t==='Dungeon'?'':' '+t.toLowerCase()}">${t}</span><b>${esc(n)}</b><small>${esc(v)} · ${esc(d)}</small></a>`).join('')}</div>`:''}<h4>Appears in</h4><div class="rel">${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${vl(volById[e])} · ${esc(volById[e].t)}</span>`).join('')}</div>${x.r.length?`<h4>Related entries</h4><div class="rel">${x.r.filter(r=>byId[r]).map(r=>`<a href="#${r}">${esc(byId[r].n)}</a>`).join('')}</div>`:''}<a class="btn wiki" href="${W}${encodeURI(x.w)}" target="_blank" rel="noopener">Read more on Warcraft Wiki</a>`;
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('dbody').scrollTop=0;return true};
 const VIEWS={'':'home',top:'home',volumes:'home',ages:'home','world-of-warcraft':'home',codex:'codex',timeline:'timeline',about:'about'};
 let cur=null;
