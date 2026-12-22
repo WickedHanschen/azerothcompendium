@@ -61,3 +61,14 @@ nav ul{justify-content:space-between;gap:8px;font-size:13px}
 html{overflow-x:clip}
 #night{mask-image:linear-gradient(90deg,transparent,#000 22%,#000 85%,transparent)}
 @media(max-width:850px){#night{mask-image:none}}
+.vols .vol{overflow:hidden}
+.vol .scene{display:block;flex:none;width:calc(100% + 48px);margin:-24px -24px 12px;max-width:none;aspect-ratio:5/2}
+.vols .vol:not(.soon):after{background:#08131cce;border-radius:50%;width:30px;line-height:30px;text-align:center;right:12px;top:12px}
+.vols .vol.soon{--k:177,193,201;opacity:.8}
+#cover:not([hidden]){display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:32px 0;background:var(--bg-2);border-radius:6px;overflow:hidden}
+#cover .scene{width:100%;height:auto;aspect-ratio:5/2;background:#0a1321}
+#cover>div{padding:24px}
+#cover h2{font:400 clamp(26px,3vw,44px)/1.1 Georgia;margin:12px 0}
+#cover p{line-height:1.4;margin:0;color:var(--muted)}
+#cover:not([hidden])+.rule,#cover:not([hidden])+.rule+.intro{display:none}
+@media(max-width:900px){#cover:not([hidden]){grid-template-columns:1fr}#cover .scene{height:auto}}

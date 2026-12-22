@@ -237,7 +237,7 @@ dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.vol,.card{transition:none}}
 </style>
-<link rel="stylesheet" href="design.css"><script defer src="atlas.js"></script></head>
+<link rel="stylesheet" href="design.css"><script src="volumes.js"></script><script defer src="atlas.js"></script></head>
 <body id="top">
 
 <nav aria-label="Main"><div class="wrap">
@@ -273,7 +273,7 @@ dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:
 
 </div>
 <div class="view" data-view="codex">
- <div class="rule" id="codex"><h2>The codex</h2></div>
+ <div id="cover" hidden></div><div class="rule" id="codex"><h2>The codex</h2></div>
  <p class="intro">Every entry opens in full, with links to related entries and to its page on Warcraft Wiki.</p>
  <div class="bar">
   <div class="tabs" id="tabs" role="group" aria-label="Category"></div>
@@ -5502,8 +5502,8 @@ $('regions').addEventListener('change',e=>{if(e.target.id!=='regsel')return;regi
 
 const vl=v=>v.lab||('Vol. '+v.n);const SER=[['age','The ages before'],['rts','Warcraft'],['wow','World of Warcraft']];const ser=v=>v.pro?'age':/^World of Warcraft/.test(v.g)?'wow':'rts';const av=v=>v.alt?` style="--a:${v.ac}"`:'';const altOf=p=>VOLS.find(v=>v.alt&&p.startsWith(v.pre));
 const volCard=v=>v.open
- ?`<button type="button" class="vol${v.alt?' alt':''}" style="--t:${v.tint};--k:${v.col}${v.alt?';--a:'+v.ac:v.pro?';--a:'+v.col:''}" data-v="${v.id}" aria-pressed="${st.era===v.id}"><span class="num">${v.pro?'Age '+v.n:v.n}</span>${v.alt?'<span class="tag">Alternate timeline</span>':''}<h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><p>${esc(v.d)}</p><span class="foot">${E.filter(x=>x.e.includes(v.id)).length} entries →</span></button>`
- :`<div class="vol soon" style="--t:${v.tint}"><span class="num">${v.n}</span><h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><span class="foot" style="color:var(--muted)">Forthcoming</span></div>`; const drawVols=()=>{[['agevols','age'],['vols','rts'],['wowvols','wow']].forEach(([k,c])=>{$(k).innerHTML=VOLS.filter(v=>ser(v)===c).map(volCard).join('')})};
+ ?`<button type="button" class="vol${v.alt?' alt':''}" style="--t:${v.tint};--k:${v.col}${v.alt?';--a:'+v.ac:v.pro?';--a:'+v.col:''}" data-v="${v.id}" aria-pressed="${st.era===v.id}">${volumeArt(v.id)}<span class="num">${v.pro?'Age '+v.n:v.n}</span>${v.alt?'<span class="tag">Alternate timeline</span>':''}<h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><p>${esc(v.d)}</p><span class="foot">${E.filter(x=>x.e.includes(v.id)).length} entries →</span></button>`
+ :`<div class="vol soon" style="--t:${v.tint}">${volumeArt(v.id)}<span class="num">${v.n}</span><h3>${esc(v.t)}</h3><span class="game">${esc(v.g)} · ${v.y}</span><span class="foot" style="color:var(--muted)">Forthcoming</span></div>`; const drawVols=()=>{[['agevols','age'],['vols','rts'],['wowvols','wow']].forEach(([k,c])=>{$(k).innerHTML=VOLS.filter(v=>ser(v)===c).map(volCard).join('')})};
 
 const opt=v=>`<option value="${v.id}">${vl(v)} · ${esc(v.t)}</option>`;$('era').innerHTML=`<option value="all">All ages and volumes</option>`+SER.map(([c,l])=>`<optgroup label="${l}">`+VOLS.filter(v=>v.open&&ser(v)===c).map(opt).join('')+'</optgroup>').join('');
 
@@ -5514,7 +5514,13 @@ let lim=36;
 const drawGrid=()=>{const list=E.filter(match);$('more').innerHTML=list.length>lim?`<button type="button" class="btn" id="morebtn">Show more · ${list.length-lim} left</button>`:'';$('count').textContent=`${list.length} of ${E.length} entries`;
  $('grid').innerHTML=list.length?list.slice(0,lim).map(x=>`<a class="card ${x.c}" href="#${x.id}"><div class="top">${icon(x.c)}<div><div class="kind">${esc(CATS[x.c].s)} · ${esc(x.k)}</div><h3>${esc(x.n)}</h3></div></div><p>${esc(x.s)}</p><div class="eras">${x.pr?`<span class="era race">♟ ${x.pr[0]=='Both'?'Alliance & Horde':x.pr[0]}</span>`:''}${x.inst?[...new Set(x.inst.map(i=>i[1]))].map(t=>`<span class="era play ${t.toLowerCase()}">${PLAY[t]||'⚔'} ${t}</span>`).join(''):''}${x.e.map(e=>`<span class="era${volById[e].alt?' alt':''}"${av(volById[e])}>${volById[e].alt?volById[e].n+' '+volById[e].lab:volById[e].pro?volById[e].lab:'Vol. '+volById[e].n}</span>`).join('')}</div></a>`).join(''):`<p class="empty">No entries match. Try another word or volume.</p>`};
 
-const render=()=>{lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();drawTabs();drawGrid();window.claude?.hot?.snapshot?.(()=>st)};
+function drawCover(){
+ const cover=$('cover'), v=volById[st.era];
+ cover.hidden=!v;
+ cover.innerHTML=v?volumeArt(v.id).replaceAll('sky-','banner-')+
+ `<div><div class="over">${esc(v.g)} · ${v.y}</div><h2>${esc(v.t)}</h2><p>${esc(v.d)}</p></div>`:'';
+}
+const render=()=>{drawCover();lim=36;$('era').value=st.era;$('q').value=st.q;drawVols();drawTabs();drawGrid();window.claude?.hot?.snapshot?.(()=>st)};
 
 {const main=VOLS.filter(v=>!v.alt),alts=VOLS.filter(v=>v.alt);
  const BR={forever:{at:'wow',lane:2,from:"Splits away in Year 25, after the Forsaken Kingdom, and never reaches the expansions."},
