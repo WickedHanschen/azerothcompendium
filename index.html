@@ -5491,7 +5491,8 @@ E.forEach(x=>{const vi=b=>VOLS.findIndex(o=>o.id===[].concat(b)[0]);const z=x.b.
 const $=id=>document.getElementById(id);
 const PLAY={Dungeon:'⚔',Raid:'♜',Delve:'⛏︎',Battleground:'⚑',Arena:'◎'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const byId=Object.fromEntries(E.map(x=>[x.id,x]));
+const byId=Object.create(null);
+for(const x of E)byId[x.id]=x;
 const volById=Object.fromEntries(VOLS.map(v=>[v.id,v]));
 const icon=c=>`<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CATS[c].i}</svg></span>`;
 const st=Object.assign({cat:'all',era:'all',q:'',ity:'all'},window.claude?.hot?.data||{});
@@ -5499,7 +5500,7 @@ const st=Object.assign({cat:'all',era:'all',q:'',ity:'all'},window.claude?.hot?.
 $('stats').innerHTML=[[E.length,'entries'],[VOLS.filter(v=>v.pro).length,'ages'],[VOLS.filter(v=>v.open&&!v.pro).length,'volumes'],[Object.keys(REG).length,'maps']].map(([n,l])=>`<span class="chip"><b>${n}</b> ${esc(l)}</span>`).join('');
 
 let region=(()=>{try{return localStorage.getItem('az-region')||'ek'}catch(e){return 'ek'}})();
-if(!REG[region])region='ek';
+if(!Object.hasOwn(REG,region))region='ek';
 const drawMap=()=>{
  $('landg').innerHTML=REG[region].svg;
  $('maplab').textContent=REG[region].cap;
@@ -5576,9 +5577,9 @@ const show=(v,anchor)=>{cur=v;document.querySelectorAll('.view').forEach(e=>e.cl
  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(['ages','volumes','world-of-warcraft'].includes(anchor))document.getElementById(anchor).scrollIntoView();else window.scrollTo(0,0);
  if(v==='timeline')requestAnimationFrame(()=>window.__drawTL&&window.__drawTL())};
-const route=()=>{const id=location.hash.slice(1);if(id in VIEWS){if(dlg.open)dlg.close();show(VIEWS[id],id);return}if(byId[id]){if(!cur)show('codex');open(id)}else{if(dlg.open)dlg.close();if(!cur)show('home')}};
+const route=()=>{const id=location.hash.slice(1);if(Object.hasOwn(VIEWS,id)){if(dlg.open)dlg.close();show(VIEWS[id],id);return}if(byId[id]){if(!cur)show('codex');open(id)}else{if(dlg.open)dlg.close();if(!cur)show('home')}};
 const go=id=>{if(location.hash.slice(1)===id)route();else location.hash=id};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id in VIEWS){e.preventDefault();go(id)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(Object.hasOwn(VIEWS,id)){e.preventDefault();go(id)}});
 dlg.addEventListener('close',()=>{if(byId[location.hash.slice(1)]){try{history.replaceState(null,'','#'+(cur&&cur!=='home'?cur:'top'))}catch(e){}}});
 $('close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
